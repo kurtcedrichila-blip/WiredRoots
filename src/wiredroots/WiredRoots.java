@@ -1,6 +1,7 @@
 package wiredroots;
 
 import javax.swing.SwingUtilities;
+import javax.swing.JOptionPane;
 import wiredroots.controller.GameController;
 import wiredroots.model.Choice;
 import wiredroots.model.GameState;
@@ -11,8 +12,22 @@ import wiredroots.view.GameWindow;
 public class WiredRoots {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            // Temporary story data
+            // Create and validate story data
             StoryData storyData = createDemoStory();
+
+            try {
+                storyData.validateDestinations();
+
+            } catch (IllegalArgumentException e) {
+
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Story validation failed:\n" + e.getMessage(),
+                        "Story Error",
+                        JOptionPane.ERROR_MESSAGE);
+
+                return;
+            }
             // Initialize player state
             GameState gameState = new GameState("S01");
             // Initialize controller

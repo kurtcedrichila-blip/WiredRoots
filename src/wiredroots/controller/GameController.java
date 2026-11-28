@@ -1,84 +1,71 @@
 package wiredroots.controller;
 
-import wiredroots.model.Choice;
-import wiredroots.model.GameState;
-import wiredroots.model.StoryData;
-import wiredroots.model.StoryNode;
+import wiredroots.model.*;
 
 public class GameController {
     private StoryData storyData;
     private GameState gameState;
 
-    public GameController(StoryData storyData, GameState gameState) {
-        this.storyData = storyData;
-        this.gameState = gameState;
+    public GameController(StoryData data,GameState state){
+        storyData=data;gameState=state;
     }
 
-    // Returns the currently displayed dialogue node
-    public StoryNode getCurrentScene() {
+    public StoryNode getCurrentScene(){
         return storyData.getScene(gameState.getCurrentSceneId());
     }
 
-    // Handles automatic dialogue progression
-    public boolean advanceToNextScene() {
-        StoryNode currentScene = getCurrentScene();
-        if (currentScene == null) {
+    public boolean advanceToNextScene(){
+        StoryNode s=getCurrentScene();
+        
+        if(s==null||!s.getChoices().isEmpty()){
             return false;
         }
-        // A node with choices must wait for player input
-        if (!currentScene.getChoices().isEmpty()) {
+        
+        String next=s.getNextSceneId();
+        
+        if(next==null||next.isEmpty()){
             return false;
         }
-        String nextSceneId = currentScene.getNextSceneId();
-        // No next scene means this sequence has ended
-        if (nextSceneId == null || nextSceneId.isEmpty()) {
-            return false;
-        }
-        return moveToScene(nextSceneId);
+        
+        return moveToScene(next);
     }
 
-    // Handles player choice selection
-    
-    public boolean selectChoice(int choiceIndex) {
-        StoryNode currentScene = getCurrentScene();
-        if (currentScene == null) {
+    public boolean selectChoice(int index){
+        StoryNode s=getCurrentScene();
+        
+        if(s==null){
             return false;
         }
-        // Choices and automatic progression cannot coexist
-        if (currentScene.getNextSceneId() != null
-                && !currentScene.getNextSceneId().isEmpty()) {
+
+        if(s.getNextSceneId()!=null&&!s.getNextSceneId().isEmpty()){
             return false;
         }
-        if (choiceIndex < 0
-                || choiceIndex >= currentScene.getChoices().size()) {
+
+        if(index<0||index>=s.getChoices().size()){
             return false;
         }
-        Choice selectedChoice = currentScene.getChoices().get(choiceIndex);
-        if (selectedChoice == null) {
+
+        Choice c=s.getChoices().get(index);
+
+        if(c==null){
             return false;
         }
-        // Move to the destination first
-        boolean moved = moveToScene(selectedChoice.getNextSceneId());
-        if (!moved) {
+        if(!moveToScene(c.getNextSceneId())){
             return false;
         }
-        // Record the decision if one was assigned
-        String decisionId = selectedChoice.getDecisionId();
-        if (decisionId != null && !decisionId.isEmpty()) {
-            gameState.addDecision(decisionId);
+        
+        String d=c.getDecisionId();
+
+        if(d!=null&&!d.isEmpty()){
+            gameState.addDecision(d);
         }
         return true;
     }
 
-    // Validates the destination before changing the current scene
-    private boolean moveToScene(String sceneId) {
-        if (sceneId == null || sceneId.isEmpty()) {
+    private boolean moveToScene(String id){
+        if(id==null||id.isEmpty()||!storyData.hasScene(id))
             return false;
-        }
-        if (!storyData.hasScene(sceneId)) {
-            return false;
-        }
-        gameState.setCurrentSceneId(sceneId);
+        gameState.setCurrentSceneId(id);
         return true;
     }
 }

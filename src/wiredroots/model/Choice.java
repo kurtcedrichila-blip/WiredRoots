@@ -1,29 +1,23 @@
 package wiredroots.model;
 
 public class Choice {
-    private String choiceText;
-    private String nextSceneId;
-    private String decisionId;
+    private String choiceText, nextSceneId, decisionId;
 
-    // Constructor for choices without a recorded decision
-    public Choice(String choiceText, String nextSceneId) {
-        this(choiceText, nextSceneId, null);
+    public Choice(String text,String next){
+        this(text,next,null);
     }
 
-    // Constructor for choices with a recorded decision
-    public Choice(String choiceText, String nextSceneId, String decisionId) {
-        this.choiceText = choiceText;
-        this.nextSceneId = nextSceneId;
-        this.decisionId = decisionId;
+    public Choice(String text,String next,String decision){
+        choiceText=text;nextSceneId=next;decisionId=decision;
     }
 
-    public String getChoiceText() {
+    public String getChoiceText(){
         return choiceText;
     }
-    public String getNextSceneId() {
+    public String getNextSceneId(){
         return nextSceneId;
     }
-    public String getDecisionId() {
+    public String getDecisionId(){
         return decisionId;
     }
 }

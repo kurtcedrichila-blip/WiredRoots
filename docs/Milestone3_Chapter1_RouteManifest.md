@@ -75,7 +75,9 @@ No other Chapter 1 section contains an explicit destination ID. In particular, t
 
 Chapter 1 contains no parsed `STATE_CHANGE` or `CONDITION` events. The protagonist selection and personality choices do not name game-state keys or assignments in this chapter.
 
-Later chapters do contain assignments such as `cooperation = true`, `independentVerification = partial`, and `credibility = weak`. Their values are not consistently boolean. Route requirements are written as bullet lists and prose under markers such as `[GAME STATE CHECK]` and `<NEUTRAL ROUTE CONDITION>`. Those are preserved as non-executable condition records. The current manifest does not evaluate them or treat words such as `partial`, `increased`, or `weak` as booleans.
+The complete source contains 29 assignment lines across 11 keys: `independentVerification`, `cooperation`, `publicSupport`, `credibility`, `credibleNegotiation`, `publicRecords`, `evidenceGathered`, `investigationConclusion`, `documentedEvidence`, `verifiedFindings`, and `unsupportedAccusations`. Values include `true`, `false`, `partial`, `increased`, `divided`, `limited`, `inconclusive`, `damaged`, and `weak`; one assignment also uses the compound value `false (support withdrawn)`. A future state model must therefore not assume every variable is a boolean.
+
+Route requirements are written as bullet lists and prose under markers such as `[GAME STATE CHECK]` and `<NEUTRAL ROUTE CONDITION>`. The manifest preserves them as non-executable condition records. The existing `GameState` still stores evidence and decisions in lists; these new assignment values are not yet wired into it.
 
 A condition block is associated with a following transition only when the condition marker/text block is immediately followed by that transition in the parsed event stream. Even then, the edge remains non-executable until its destination and condition grammar are defined.
 
@@ -93,6 +95,16 @@ Chapter 1 has no repeated scene source IDs. The complete story does contain repe
 A transition such as `[CONTINUE TO S43]` cannot safely select one of the four S43 variants. It is reported as ambiguous and remains unresolved. The builder never picks the first match.
 
 The source also contains a reference such as `[CONTINUE TO TRAP ENDING: A VOICE WITHOUT PROOF]`. The current parser's target pattern recognizes numbered scene IDs, not this ending label. The manifest records the navigation instruction as lacking a parseable destination ID; no ending alias is guessed.
+
+### Whole-story destination-reference audit
+
+Across the complete structured source, 34 `CONTINUE TO`, `CONTINUE:`, or `TRANSITION TO` references were found:
+
+- **4 references resolve uniquely:** S11, S42D, S51B, and S53A.
+- **27 references are ambiguous:** S43 (9 references), S52 (8), S54 (7), S51A (2), and S44 (1).
+- **3 references have no parseable numbered destination:** all point textually to the Trap Ending “A Voice Without Proof.”
+
+There are also **7 `[SCENE TRANSITION]` markers with no destination ID**. The builder records these as missing destination identifiers. These counts describe source references, not successful playable routes; only a story-author mapping can safely disambiguate the repeated variants and ending aliases.
 
 ## Route-manifest architecture
 

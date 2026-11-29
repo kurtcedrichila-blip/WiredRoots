@@ -18,6 +18,8 @@ public class RouteManifestTest {
                 "CHAPTER 1: A RETURN TO SAN ISIDRO");
 
         testChapterOneSectionOrder(chapterOne);
+        testChapterOneChoiceAndEdgeTotals(chapterOne);
+        testActualRepeatedSourceIds(story);
         testNoImplicitAutomaticProgression(chapterOne);
         testChoiceOptionsAndConsequences(chapterOne);
         testBranchConvergence(chapterOne);
@@ -48,6 +50,32 @@ public class RouteManifestTest {
 
         check(expected.equals(manifest.getSectionOrder()),
                 "Chapter 1 contains the ten expected unique scene sections in source order.");
+    }
+
+    private static void testChapterOneChoiceAndEdgeTotals(RouteManifest manifest) {
+        int choiceCount = 0;
+        int edgeCount = 0;
+
+        for (String sectionId : manifest.getSectionOrder()) {
+            choiceCount += manifest.getChoices(sectionId).size();
+            edgeCount += manifest.getEdges(sectionId).size();
+        }
+
+        check(choiceCount == 14,
+                "Chapter 1 should preserve all fourteen player-choice prompts.");
+        check(edgeCount == 1,
+                "S10 to S11 should be the only explicit section edge in Chapter 1.");
+    }
+
+    private static void testActualRepeatedSourceIds(EventStoryData story) {
+        check(story.getSectionsBySourceId("S43").size() == 4,
+                "The complete source should retain all four S43 variants.");
+
+        List<String> issues = story.validateExplicitDestinations();
+        check(containsText(
+                        issues,
+                        "Ambiguous destination 'S43'"),
+                "The complete source's S43 references should remain ambiguous until route variants are mapped.");
     }
 
     private static void testNoImplicitAutomaticProgression(RouteManifest manifest) {
@@ -322,6 +350,17 @@ public class RouteManifestTest {
 
         section.append("[/CONTENT]\n[/SECTION]\n");
         return section.toString();
+    }
+
+    private static boolean containsText(
+            List<String> values,
+            String expectedText) {
+        for (String value : values) {
+            if (value.contains(expectedText)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean containsDialogue(

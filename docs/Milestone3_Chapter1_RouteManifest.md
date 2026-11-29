@@ -10,7 +10,7 @@ This manifest was built from the current `milestone-2-event-parser` branch and t
 
 The complete story and conversion outputs remain unchanged. The manifest is an analysis layer over `EventStoryData`; it does not change the launcher, Swing window, pilot loader, existing controller, or `GameState`.
 
-**Important distinction:** the section order below is the order in which the author wrote the sections. It is not automatically treated as a sequence of executable transitions. A route edge is created only when the source provides a destination reference that can be resolved, or when a choice option already contains a destination reference.
+**Important distinction:** the section order below is the order in which the author wrote the sections. It is not automatically treated as a sequence of executable transitions. An edge record is created only when the source contains an explicit navigation directive or a choice option contains a destination reference. The edge is considered resolved only when that reference matches exactly one internal section ID.
 
 ## Chapter 1 section index
 
@@ -33,7 +33,7 @@ The source-order list is therefore:
 
 `S01__V01, S02__V01, S03__V01, S04__V01, S10__V01, S11__V01, S12__V01, S13__V01, S14__V01, S15__V01`
 
-This list is useful for inspection and reporting only. It does not create ten automatic edges.
+Chapter 1 contains **14 player-choice prompts**. Only one inter-section route edge is explicitly named: `S10__V01 → S11__V01`. The source-order list is useful for inspection and reporting only; it does not create automatic edges.
 
 ## Choice inventory
 

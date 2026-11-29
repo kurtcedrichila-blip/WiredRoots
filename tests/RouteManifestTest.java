@@ -19,7 +19,7 @@ public class RouteManifestTest {
 
         testChapterOneSectionOrder(chapterOne);
         testChapterOneChoiceAndEdgeTotals(chapterOne);
-        testActualRepeatedSourceIds(story);
+        testActualRepeatedSourceIds(story, chapterOne);
         testNoImplicitAutomaticProgression(chapterOne);
         testChoiceOptionsAndConsequences(chapterOne);
         testBranchConvergence(chapterOne);
@@ -50,6 +50,14 @@ public class RouteManifestTest {
 
         check(expected.equals(manifest.getSectionOrder()),
                 "Chapter 1 contains the ten expected unique scene sections in source order.");
+        check(manifest.getSections().size() == 10,
+                "The manifest should retain metadata for all ten Chapter 1 scene sections.");
+
+        RouteManifest.RouteSection first = manifest.getSection("S01__V01");
+        check(first != null
+                        && "S01".equals(first.getSourceId())
+                        && "SELECT PROTAGONIST".equals(first.getTitle()),
+                "A route section should retain both its unique internal ID and original source ID.");
     }
 
     private static void testChapterOneChoiceAndEdgeTotals(RouteManifest manifest) {
@@ -67,9 +75,17 @@ public class RouteManifestTest {
                 "S10 to S11 should be the only explicit section edge in Chapter 1.");
     }
 
-    private static void testActualRepeatedSourceIds(EventStoryData story) {
+    private static void testActualRepeatedSourceIds(
+            EventStoryData story,
+            RouteManifest manifest) {
         check(story.getSectionsBySourceId("S43").size() == 4,
                 "The complete source should retain all four S43 variants.");
+
+        List<String> manifestVariants = manifest.getInternalIdsBySourceId("S43");
+        check(manifestVariants.size() == 4
+                        && manifestVariants.contains("S43__V01")
+                        && manifestVariants.contains("S43__V04"),
+                "The Chapter 1 manifest should expose all repeated S43 internal variants from the complete story.");
 
         List<String> issues = story.validateExplicitDestinations();
         check(containsText(

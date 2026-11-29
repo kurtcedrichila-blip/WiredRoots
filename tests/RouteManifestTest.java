@@ -85,6 +85,12 @@ public class RouteManifestTest {
 
         check(manifest.getChoices("S04__V01").size() == 2,
                 "S04 should preserve its two separate choice prompts.");
+
+        RouteManifest.RouteChoice protagonistSelection =
+                manifest.getChoices("S01__V01").get(0);
+        check(protagonistSelection.getOptions().size() == 2
+                        && !protagonistSelection.isSourceGroupingResolved(),
+                "S01 should preserve both protagonist options but flag their missing explicit branch mapping.");
     }
 
     private static void testBranchConvergence(RouteManifest manifest) {
@@ -125,12 +131,22 @@ public class RouteManifestTest {
                 "S12 should preserve its outer choice prompt and three nested prompts separately.");
 
         for (RouteManifest.RouteChoice choice : choices) {
-            check(choice.getOptions().isEmpty(),
-                    "S12 nested choice prompts must not be flattened into guessed option groups.");
+            check(!choice.isSourceGroupingResolved()
+                            && !choice.hasExplicitConvergence(),
+                    "Every S12 prompt should remain unresolved inside the nested outer choice.");
         }
 
-        check(manifest.getUnresolvedBranchOptions("S12__V01").size() == 12,
-                "All twelve S12 outer and inner option lines should remain available for author review.");
+        check(choices.get(3).getOptions().size() == 3,
+                "The final Mayor prompt's visible options should remain inspectable.");
+        for (RouteManifest.RouteOption option : choices.get(3).getOptions()) {
+            check(option.getConsequences().isEmpty() && !option.hasDestination(),
+                    "The apparent Mayor option responses must not be trusted as independent consequences or destinations.");
+        }
+
+        check(manifest.getUnresolvedChoices("S12__V01").size() == 4,
+                "All four S12 prompts, including the parser's apparent final flat group, should be marked unresolved.");
+        check(manifest.getUnresolvedBranchOptions("S12__V01").size() == 9,
+                "The nine ungrouped S12 option lines should remain available for author review.");
         check(manifest.getEdges("S12__V01").isEmpty(),
                 "S12 must not receive invented destinations for its nested options.");
         check(manifest.hasIssue(RouteManifest.IssueType.UNRESOLVED_CHOICE_STRUCTURE),

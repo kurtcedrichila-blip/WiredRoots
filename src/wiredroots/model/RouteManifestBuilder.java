@@ -50,6 +50,7 @@ public final class RouteManifestBuilder {
         List<StoryEvent> events = section.getEvents();
         ArrayList<String> pendingConditionTexts = new ArrayList<String>();
         boolean pendingConditionBlock = false;
+        boolean insideUnresolvedChoiceBlock = false;
 
         for (int i = 0; i < events.size(); i++) {
             StoryEvent event = events.get(i);
@@ -58,6 +59,66 @@ public final class RouteManifestBuilder {
             if (type == StoryEvent.Type.CHOICE) {
                 pendingConditionTexts.clear();
                 pendingConditionBlock = false;
+
+                /*
+                 * The parser can recognize the final prompt inside a nested block as
+                 * a flat choice because it sees the outer convergence marker next.
+                 * Once an outer choice is unresolved, do not trust later grouped
+                 * prompts until that outer block reaches its convergence marker.
+                 */
+                boolean nestedOrAmbiguous =
+                        insideUnresolvedChoiceBlock
+                        || !event.isBranchMappingResolved();
+
+                if (event.getOptions().isEmpty()) {
+                    manifest.addChoice(new RouteManifest.RouteChoice(
+                            section.getInternalId(),
+                            event.getText(),
+                            event.getSourceLine(),
+                            new ArrayList<RouteManifest.RouteOption>(),
+                            false,
+                            -1));
+                    manifest.addUnresolvedChoice(section.getInternalId(), event);
+                    manifest.addIssue(new RouteManifest.RouteIssue(
+                            RouteManifest.IssueType.UNRESOLVED_CHOICE_STRUCTURE,
+                            section.getInternalId(),
+                            event.getSourceLine(),
+                            "Choice prompt has no safely grouped options. Preserve its raw branch-option events for author review."));
+                    insideUnresolvedChoiceBlock = true;
+                    continue;
+                }
+
+                if (nestedOrAmbiguous) {
+                    ArrayList<RouteManifest.RouteOption> visibleOptions =
+                            new ArrayList<RouteManifest.RouteOption>();
+
+                    for (StoryEvent.ChoiceOption option : event.getOptions()) {
+                        // Keep option labels/text, but do not trust consequence grouping
+                        // or create route edges while an outer choice remains unresolved.
+                        visibleOptions.add(new RouteManifest.RouteOption(
+                                option.getLabel(),
+                                option.getText(),
+                                null,
+                                null,
+                                new ArrayList<StoryEvent>()));
+                    }
+
+                    manifest.addChoice(new RouteManifest.RouteChoice(
+                            section.getInternalId(),
+                            event.getText(),
+                            event.getSourceLine(),
+                            visibleOptions,
+                            false,
+                            -1));
+                    manifest.addUnresolvedChoice(section.getInternalId(), event);
+                    manifest.addIssue(new RouteManifest.RouteIssue(
+                            RouteManifest.IssueType.UNRESOLVED_CHOICE_STRUCTURE,
+                            section.getInternalId(),
+                            event.getSourceLine(),
+                            "Choice appears inside an unresolved outer choice block. Its apparent option/consequence grouping is not accepted as an independent route."));
+                    insideUnresolvedChoiceBlock = true;
+                    continue;
+                }
 
                 int convergenceLine = -1;
                 if (i + 1 < events.size()
@@ -100,30 +161,13 @@ public final class RouteManifestBuilder {
                             option.getConsequences()));
                 }
 
-                RouteManifest.RouteChoice routeChoice =
-                        new RouteManifest.RouteChoice(
-                                section.getInternalId(),
-                                event.getText(),
-                                event.getSourceLine(),
-                                routeOptions,
-                                event.isBranchMappingResolved(),
-                                convergenceLine);
-                manifest.addChoice(routeChoice);
-
-                if (event.getOptions().isEmpty()) {
-                    manifest.addUnresolvedChoice(section.getInternalId(), event);
-                    manifest.addIssue(new RouteManifest.RouteIssue(
-                            RouteManifest.IssueType.UNRESOLVED_CHOICE_STRUCTURE,
-                            section.getInternalId(),
-                            event.getSourceLine(),
-                            "Choice prompt has no safely grouped options. Preserve its raw branch-option events for author review."));
-                } else if (!event.isBranchMappingResolved()) {
-                    manifest.addIssue(new RouteManifest.RouteIssue(
-                            RouteManifest.IssueType.UNRESOLVED_CHOICE_STRUCTURE,
-                            section.getInternalId(),
-                            event.getSourceLine(),
-                            "Visible options were parsed, but the source does not explicitly establish their branch/convergence mapping."));
-                }
+                manifest.addChoice(new RouteManifest.RouteChoice(
+                        section.getInternalId(),
+                        event.getText(),
+                        event.getSourceLine(),
+                        routeOptions,
+                        true,
+                        convergenceLine));
                 continue;
             }
 
@@ -134,6 +178,7 @@ public final class RouteManifestBuilder {
 
             if (type == StoryEvent.Type.CONVERGENCE) {
                 manifest.addConvergence(section.getInternalId(), event);
+                insideUnresolvedChoiceBlock = false;
                 continue;
             }
 

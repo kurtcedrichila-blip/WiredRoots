@@ -46,14 +46,16 @@ This list is useful for inspection and reporting only. It does not create ten au
 | S04, prompt 2 | A: might attend; B: ask whether Mika is going; C: see what happens | Each option has its own dialogue sequence | Explicit convergence |
 | S10 | A: meeting is a big deal; B: surprised by turnout; C: listen first | Each option has its own protagonist response | Explicit convergence |
 | S11 | A: presentation sounds promising; B: not convinced; C: hear other perspectives | Each option has its own protagonist response | Explicit convergence |
-| S12 | Outer choice: talk to Elias / Adrian / Mayor; each branch contains a second dialogue-choice prompt with three numbered questions | The three outer branches have distinct character dialogue. The inner prompts say each option has a different response, but the source does not provide clearly delimited response text for each numbered option | One final `[ALL ROUTES CONVERGE]`; nested structure remains unresolved |
+| S12 | Outer choice: talk to Elias / Adrian / Mayor; each branch contains a second dialogue-choice prompt with three numbered questions | The three outer branches have distinct character dialogue. The inner prompts say each option has a different response, but the source does not provide clearly delimited response text for each numbered option | One final `[ALL ROUTES CONVERGE]`; all four prompts remain unresolved |
 | S13 | A: ask why report was not mentioned; B: ask what it contained; C: check for it | Each option has its own response | Explicit convergence |
 | S14 | A: maybe another document; B: why not included; C: take note | Each option has its own response | Explicit convergence |
 | S15 | A: investigate; B: unsure what to believe; C: vacation became an investigation | Each option has its own response | Explicit convergence |
 
 ### S12 nested-choice warning
 
-S12 contains four choice prompts in total: one outer prompt and three nested dialogue prompts. It contains twelve visible option lines: three outer options and nine numbered question options. The current parser deliberately leaves these prompts ungrouped and preserves the option lines as `BRANCH_OPTION` events.
+S12 contains four choice prompts in total: one outer prompt and three nested dialogue prompts. It contains twelve visible option lines: three outer options and nine numbered question options.
+
+The event parser groups the final Mayor question prompt because the global `[ALL ROUTES CONVERGE]` marker follows it and no later prompt interrupts it. That grouping is structurally unsafe: the convergence belongs to the enclosing Elias/Adrian/Mayor route block, not necessarily to the Mayor's numbered question alone. The route-manifest builder therefore detects that it is still inside an unresolved outer choice and demotes that apparent flat group. It keeps the visible Mayor option labels/text but does not trust their consequences or create destinations.
 
 The phrase `[Each option receives a different response.]` is not followed by nine distinct response blocks. Instead, each character branch has a shared response passage. The manifest therefore does not claim which numbered question owns which response and does not invent destinations for Elias, Adrian, or the Mayor branches.
 
@@ -107,7 +109,7 @@ Edge types are:
 - `CONDITIONAL_TRANSITION` — a transition immediately following an explicit source condition block; its conditions remain descriptive text.
 - `CHOICE` — a choice option with an explicit destination supplied by the model.
 
-A choice with no safe grouping is retained as an unresolved prompt plus its original `BRANCH_OPTION` events. A convergence marker is recorded separately. This preserves nested choices rather than flattening them.
+A choice with no safe grouping is retained as an unresolved prompt plus its original `BRANCH_OPTION` events. If the parser groups a prompt while it is still inside an unresolved outer choice, the builder demotes that group: it preserves visible labels/text but discards the untrusted consequence association from the executable manifest. A convergence marker is recorded separately. This preserves nested choices rather than flattening them.
 
 ## Files added
 
@@ -115,6 +117,8 @@ A choice with no safe grouping is retained as an unresolved prompt plus its orig
 - `src/wiredroots/model/RouteManifestBuilder.java`
 - `tests/RouteManifestTest.java`
 - `docs/Milestone3_Chapter1_RouteManifest.md`
+
+The CI workflow was also updated to execute `RouteManifestTest` after compilation and the event-parser regression test.
 
 No existing parser, pilot, controller, GUI, or story-source file is replaced.
 
@@ -127,7 +131,7 @@ No existing parser, pilot, controller, GUI, or story-source file is replaced.
 3. Choice options and option-specific consequences.
 4. Explicit convergence markers.
 5. S10→S11 explicit transition resolution.
-6. S12 nested-choice preservation and unresolved status.
+6. S12 nested-choice preservation, including the parser's apparent final flat group.
 7. Absence of Chapter 1 state changes/conditions.
 8. Resolution of a choice-specific destination when supplied by the model.
 9. State-change and prose-condition preservation.

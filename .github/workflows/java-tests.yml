@@ -1,0 +1,33 @@
+name: Java compile and story tests
+
+on:
+  push:
+    branches:
+      - milestone-2-event-parser
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile source and test files
+        run: |
+          mkdir -p out
+          javac -encoding UTF-8 -d out $(find src tests -name '*.java' -print)
+
+      - name: Test event-based parser
+        run: java -cp out wiredroots.model.EventStoryLoaderTest
+
+      - name: Test existing pilot loader and controller
+        run: java -cp out wiredroots.model.StoryLoaderTest

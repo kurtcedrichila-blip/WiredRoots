@@ -11,6 +11,58 @@ import java.util.List;
  * This class describes routes. It does not execute the story or change GameState.
  */
 public class RouteManifest {
+    /**
+     * Identifies a source section without confusing its original ID with its
+     * unique internal ID. Repeated source IDs can therefore have several variants.
+     */
+    public static class RouteSection {
+        private final String internalId;
+        private final String sourceId;
+        private final String kind;
+        private final String title;
+        private final String chapter;
+        private final int startLine;
+        private final int endLine;
+
+        RouteSection(StorySection section) {
+            this.internalId = section.getInternalId();
+            this.sourceId = section.getSourceId();
+            this.kind = section.getKind();
+            this.title = section.getTitle();
+            this.chapter = section.getChapter();
+            this.startLine = section.getStartLine();
+            this.endLine = section.getEndLine();
+        }
+
+        public String getInternalId() {
+            return internalId;
+        }
+
+        public String getSourceId() {
+            return sourceId;
+        }
+
+        public String getKind() {
+            return kind;
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
+        public String getChapter() {
+            return chapter;
+        }
+
+        public int getStartLine() {
+            return startLine;
+        }
+
+        public int getEndLine() {
+            return endLine;
+        }
+    }
+
     public enum EdgeType {
         EXPLICIT_TRANSITION,
         CONDITIONAL_TRANSITION,
@@ -316,6 +368,11 @@ public class RouteManifest {
     }
 
     private final ArrayList<String> sectionOrder = new ArrayList<String>();
+    private final HashMap<String, RouteSection> sectionsByInternalId =
+            new HashMap<String, RouteSection>();
+    private final ArrayList<RouteSection> sections = new ArrayList<RouteSection>();
+    private final HashMap<String, ArrayList<String>> internalIdsBySourceId =
+            new HashMap<String, ArrayList<String>>();
     private final HashMap<String, ArrayList<RouteEdge>> edgesBySection =
             new HashMap<String, ArrayList<RouteEdge>>();
     private final HashMap<String, ArrayList<RouteChoice>> choicesBySection =
@@ -332,8 +389,33 @@ public class RouteManifest {
             new HashMap<String, ArrayList<StoryEvent>>();
     private final ArrayList<RouteIssue> issues = new ArrayList<RouteIssue>();
 
-    void addSection(String internalId) {
+    void addSection(StorySection section) {
+        if (section == null) {
+            throw new IllegalArgumentException("Route section cannot be null.");
+        }
+
+        String internalId = section.getInternalId();
+        if (internalId == null || internalId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Route section internal ID cannot be empty.");
+        }
+        if (sectionsByInternalId.containsKey(internalId)) {
+            throw new IllegalArgumentException("Duplicate route section internal ID: " + internalId);
+        }
+
+        RouteSection routeSection = new RouteSection(section);
         sectionOrder.add(internalId);
+        sections.add(routeSection);
+        sectionsByInternalId.put(internalId, routeSection);
+    }
+
+    void addSourceVariant(String sourceId, String internalId) {
+        if (sourceId == null || sourceId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Route section source ID cannot be empty.");
+        }
+        if (internalId == null || internalId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Route section internal ID cannot be empty.");
+        }
+        addToMap(internalIdsBySourceId, sourceId, internalId);
     }
 
     void addEdge(RouteEdge edge) {
@@ -370,6 +452,22 @@ public class RouteManifest {
 
     public List<String> getSectionOrder() {
         return Collections.unmodifiableList(sectionOrder);
+    }
+
+    public List<RouteSection> getSections() {
+        return Collections.unmodifiableList(sections);
+    }
+
+    public RouteSection getSection(String internalId) {
+        return sectionsByInternalId.get(internalId);
+    }
+
+    /**
+     * Returns every internal variant of an original source ID across the
+     * complete parsed story, not only the chapter selected for this manifest.
+     */
+    public List<String> getInternalIdsBySourceId(String sourceId) {
+        return readOnlyList(internalIdsBySourceId, sourceId);
     }
 
     public List<RouteEdge> getEdges(String sectionInternalId) {

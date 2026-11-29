@@ -4,11 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * A uniquely identified section from EntireStory.story.
- * sourceId may repeat; internalId is unique and includes the converter's
- * occurrence suffix (for example, S43__V02).
- */
 public class StorySection {
     private final String internalId;
     private final String sourceId;
@@ -58,44 +53,33 @@ public class StorySection {
     public String getInternalId() {
         return internalId;
     }
-
     public String getSourceId() {
         return sourceId;
     }
-
     public String getKind() {
         return kind;
     }
-
     public String getTitle() {
         return title;
     }
-
     public String getChapter() {
         return chapter;
     }
-
     public int getStartLine() {
         return startLine;
     }
-
     public int getEndLine() {
         return endLine;
     }
-
     public int getDeclaredContentLines() {
         return declaredContentLines;
     }
-
-    /** Original section lines are retained even when an event is not recognized. */
     public List<String> getRawContentLines() {
         return Collections.unmodifiableList(rawContentLines);
     }
-
     public List<StoryEvent> getEvents() {
         return Collections.unmodifiableList(events);
     }
-
     public List<String> getWarnings() {
         return Collections.unmodifiableList(warnings);
     }

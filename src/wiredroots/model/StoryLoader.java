@@ -16,15 +16,11 @@ public class StoryLoader {
         int lineNumber = 0;
         int loadedNodeCount = 0;
 
-        try (BufferedReader reader = Files.newBufferedReader(
-                Paths.get(filePath), StandardCharsets.UTF_8)) {
-
+        try (BufferedReader reader = Files.newBufferedReader(Paths.get(filePath), StandardCharsets.UTF_8)) {
             String line;
-
             while ((line = reader.readLine()) != null) {
                 lineNumber++;
                 String trimmed = line.trim();
-
                 if (currentNode == null) {
                     if (trimmed.isEmpty() || trimmed.startsWith("#")) {
                         continue;
@@ -69,8 +65,7 @@ public class StoryLoader {
 
                 if (trimmed.equals("dialogue<<")) {
                     if (currentNode.dialogueStarted) {
-                        throw formatError(lineNumber,
-                                "A scene can only have one dialogue block.");
+                        throw formatError(lineNumber, "A scene can only have one dialogue block.");
                     }
                     currentNode.dialogueStarted = true;
                     readingDialogue = true;
@@ -79,8 +74,7 @@ public class StoryLoader {
 
                 int equalsIndex = trimmed.indexOf('=');
                 if (equalsIndex < 0) {
-                    throw formatError(lineNumber,
-                            "Expected a property in key=value format.");
+                    throw formatError(lineNumber, "Expected a property in key=value format.");
                 }
 
                 String key = trimmed.substring(0, equalsIndex).trim();
@@ -95,16 +89,14 @@ public class StoryLoader {
 
                 } else if (key.equals("background")) {
                     if (currentNode.backgroundSeen) {
-                        throw formatError(lineNumber,
-                                "Duplicate background property.");
+                        throw formatError(lineNumber, "Duplicate background property.");
                     }
                     currentNode.backgroundSeen = true;
                     currentNode.backgroundPath = value;
 
                 } else if (key.equals("character")) {
                     if (currentNode.characterSeen) {
-                        throw formatError(lineNumber,
-                                "Duplicate character property.");
+                        throw formatError(lineNumber, "Duplicate character property.");
                     }
                     currentNode.characterSeen = true;
                     currentNode.characterName = value;
@@ -120,57 +112,43 @@ public class StoryLoader {
                     addChoice(currentNode, value, lineNumber);
 
                 } else {
-                    throw formatError(lineNumber,
-                            "Unknown property: " + key);
+                    throw formatError(lineNumber, "Unknown property: " + key);
                 }
             }
         }
 
         if (readingDialogue) {
-            throw formatError(lineNumber,
-                    "Dialogue block was not closed with >>DIALOGUE.");
+            throw formatError(lineNumber, "Dialogue block was not closed with >>DIALOGUE.");
         }
 
         if (currentNode != null) {
-            throw formatError(lineNumber,
-                    "Scene block was not closed with [/NODE].");
+            throw formatError(lineNumber, "Scene block was not closed with [/NODE].");
         }
 
         if (loadedNodeCount == 0) {
-            throw new IllegalArgumentException(
-                    "Story file does not contain any [NODE] blocks.");
+            throw new IllegalArgumentException("Story file does not contain any [NODE] blocks.");
         }
 
-        // Check every automatic and choice destination after all nodes exist.
         storyData.validateDestinations();
 
         return storyData;
     }
 
-    private static void addNode(
-            StoryData storyData, NodeBuilder builder, int lineNumber) {
-
+    private static void addNode(StoryData storyData, NodeBuilder builder, int lineNumber) {
         if (!builder.idSeen || builder.sceneId.isEmpty()) {
-            throw formatError(lineNumber,
-                    "Every scene must have a non-empty id property.");
+            throw formatError(lineNumber, "Every scene must have a non-empty id property.");
         }
 
         if (!builder.characterSeen || builder.characterName.isEmpty()) {
-            throw formatError(lineNumber,
-                    "Scene " + builder.sceneId
-                    + " must have a non-empty character property.");
+            throw formatError(lineNumber, "Scene " + builder.sceneId + " must have a non-empty character property.");
         }
 
         if (!builder.dialogueStarted) {
-            throw formatError(lineNumber,
-                    "Scene " + builder.sceneId
-                    + " must contain a dialogue<< block.");
+            throw formatError(lineNumber, "Scene " + builder.sceneId + " must contain a dialogue<< block.");
         }
 
         if (!builder.choices.isEmpty() && builder.nextSceneId != null) {
-            throw formatError(lineNumber,
-                    "Scene " + builder.sceneId
-                    + " cannot have both choices and an automatic next scene.");
+            throw formatError(lineNumber, "Scene " + builder.sceneId + " cannot have both choices and an automatic next scene.");
         }
 
         StoryNode node = new StoryNode(
@@ -192,14 +170,11 @@ public class StoryLoader {
         }
     }
 
-    private static void addChoice(
-            NodeBuilder builder, String value, int lineNumber) {
-
+    private static void addChoice(NodeBuilder builder, String value, int lineNumber) {
         String[] parts = value.split("\\|", -1);
 
         if (parts.length < 2 || parts.length > 3) {
-            throw formatError(lineNumber,
-                    "Choice format must be text|destination|optionalDecisionId.");
+            throw formatError(lineNumber, "Choice format must be text|destination|optionalDecisionId.");
         }
 
         String choiceText = parts[0].trim();
@@ -207,24 +182,18 @@ public class StoryLoader {
         String decisionId = parts.length == 3 ? parts[2].trim() : null;
 
         if (choiceText.isEmpty() || destinationId.isEmpty()) {
-            throw formatError(lineNumber,
-                    "Choice text and destination ID cannot be empty.");
+            throw formatError(lineNumber, "Choice text and destination ID cannot be empty.");
         }
 
         if (decisionId != null && decisionId.isEmpty()) {
             decisionId = null;
         }
 
-        builder.choices.add(
-                new Choice(choiceText, destinationId, decisionId)
-        );
+        builder.choices.add(new Choice(choiceText, destinationId, decisionId));
     }
 
-    private static IllegalArgumentException formatError(
-            int lineNumber, String message) {
-        return new IllegalArgumentException(
-                "Story file line " + lineNumber + ": " + message
-        );
+    private static IllegalArgumentException formatError(int lineNumber, String message) {
+        return new IllegalArgumentException("Story file line " + lineNumber + ": " + message);
     }
 
     private static class NodeBuilder {

@@ -4,17 +4,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-/**
- * Parsed story sections, indexed by unique internal ID.
- * A second index preserves repeated source IDs without overwriting variants.
- */
 public class EventStoryData {
-    private final HashMap<String, StorySection> sectionsByInternalId =
-            new HashMap<String, StorySection>();
-    private final HashMap<String, ArrayList<StorySection>> sectionsBySourceId =
-            new HashMap<String, ArrayList<StorySection>>();
-    private final ArrayList<StorySection> orderedSections =
-            new ArrayList<StorySection>();
+    private final HashMap<String, StorySection> sectionsByInternalId = new HashMap<String, StorySection>();
+    private final HashMap<String, ArrayList<StorySection>> sectionsBySourceId = new HashMap<String, ArrayList<StorySection>>();
+    private final ArrayList<StorySection> orderedSections = new ArrayList<StorySection>();
 
     void addSection(StorySection section) {
         if (section == null) {
@@ -26,8 +19,7 @@ public class EventStoryData {
             throw new IllegalArgumentException("Section internal ID cannot be empty.");
         }
         if (sectionsByInternalId.containsKey(internalId)) {
-            throw new IllegalArgumentException(
-                    "Duplicate section internal ID: " + internalId);
+            throw new IllegalArgumentException("Duplicate section internal ID: " + internalId);
         }
 
         sectionsByInternalId.put(internalId, section);
@@ -58,9 +50,6 @@ public class EventStoryData {
         return new ArrayList<StorySection>(orderedSections);
     }
 
-    /**
-     * Returns every variant with this source ID. Never silently chooses one.
-     */
     public ArrayList<StorySection> getSectionsBySourceId(String sourceId) {
         ArrayList<StorySection> matches = sectionsBySourceId.get(sourceId);
         if (matches == null) {
@@ -88,27 +77,18 @@ public class EventStoryData {
         return count;
     }
 
-    /**
-     * Checks only explicit transition references found in the source.
-     * Missing targets are reported. Repeated source IDs are reported as
-     * ambiguous and are not automatically connected to a variant.
-     */
     public ArrayList<String> validateExplicitDestinations() {
         ArrayList<String> issues = new ArrayList<String>();
-
         for (StorySection section : orderedSections) {
             validateEvents(section, section.getEvents(), issues);
         }
-
         return issues;
     }
 
-    private void validateEvents(
-            StorySection owner,
-            List<StoryEvent> events,
-            ArrayList<String> issues) {
+    private void validateEvents(StorySection owner, List<StoryEvent> events, ArrayList<String> issues) {
         for (StoryEvent event : events) {
             String target = event.getTargetSourceId();
+
             if (target != null && !target.isEmpty()) {
                 ArrayList<StorySection> matches = getSectionsBySourceId(target);
 
@@ -128,22 +108,18 @@ public class EventStoryData {
                             + owner.getInternalId() + "' at source line "
                             + event.getSourceLine() + ". Matches: " + variants + ".");
                 } else {
-                    event.setResolvedTargetInternalId(
-                            matches.get(0).getInternalId());
+                    event.setResolvedTargetInternalId(matches.get(0).getInternalId());
                 }
             }
 
             for (StoryEvent.ChoiceOption option : event.getOptions()) {
                 String optionTarget = option.getDestinationSourceId();
                 if (optionTarget != null && !optionTarget.isEmpty()) {
-                    ArrayList<StorySection> matches =
-                            getSectionsBySourceId(optionTarget);
+                    ArrayList<StorySection> matches = getSectionsBySourceId(optionTarget);
                     if (matches.isEmpty()) {
-                        issues.add("Missing choice destination '" + optionTarget
-                                + "' in section '" + owner.getInternalId() + "'.");
+                        issues.add("Missing choice destination '" + optionTarget + "' in section '" + owner.getInternalId() + "'.");
                     } else if (matches.size() > 1) {
-                        issues.add("Ambiguous choice destination '" + optionTarget
-                                + "' in section '" + owner.getInternalId() + "'.");
+                        issues.add("Ambiguous choice destination '" + optionTarget + "' in section '" + owner.getInternalId() + "'.");
                     }
                 }
                 validateEvents(owner, option.getConsequences(), issues);

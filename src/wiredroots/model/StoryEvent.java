@@ -4,14 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * One ordered instruction or piece of content inside a story section.
- *
- * The event model is deliberately separate from StoryNode. StoryNode remains
- * the model used by the currently working pilot and GameController.
- */
 public class StoryEvent {
-
     public enum Type {
         HEADING,
         METADATA,
@@ -31,10 +24,6 @@ public class StoryEvent {
         RAW
     }
 
-    /**
-     * A selectable option. A destination is null unless the source explicitly
-     * provides one; the parser never invents a route target.
-     */
     public static class ChoiceOption {
         private final String label;
         private final String text;
@@ -103,40 +92,44 @@ public class StoryEvent {
 
     static StoryEvent simple(Type type, String text, int sourceLine) {
         return new StoryEvent(
-                type, text, null, null, null, null,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            type, text, null, null, null, null,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
     static StoryEvent value(Type type, String value, int sourceLine) {
         return new StoryEvent(
-                type, value, null, null, value, null,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            type, value, null, null, value, null,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
-    static StoryEvent dialogue(
-            Type type, String speaker, String text, int sourceLine) {
+    static StoryEvent dialogue(Type type, String speaker, String text, int sourceLine) {
         return new StoryEvent(
-                type, text, speaker, null, null, null,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            type, text, speaker, null, null, null,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
     static StoryEvent metadata(String key, String value, int sourceLine) {
         return new StoryEvent(
-                Type.METADATA, value, null, key, value, null,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            Type.METADATA, value, null, key, value, null,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
     static StoryEvent stateChange(String key, String value, int sourceLine) {
         return new StoryEvent(
-                Type.STATE_CHANGE, key + " = " + value, null, key, value, null,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            Type.STATE_CHANGE, key + " = " + value, null, key, value, null,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
-    static StoryEvent transition(
-            String text, String targetSourceId, int sourceLine) {
+    static StoryEvent transition(String text, String targetSourceId, int sourceLine) {
         return new StoryEvent(
-                Type.TRANSITION, text, null, null, null, targetSourceId,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            Type.TRANSITION, text, null, null, null, targetSourceId,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
     static StoryEvent choice(
@@ -145,15 +138,16 @@ public class StoryEvent {
             boolean branchMappingResolved,
             int sourceLine) {
         return new StoryEvent(
-                Type.CHOICE, prompt, null, null, null, null,
-                sourceLine, options, branchMappingResolved);
+            Type.CHOICE, prompt, null, null, null, null,
+            sourceLine, options, branchMappingResolved
+        );
     }
 
-    static StoryEvent branchOption(
-            String label, String text, int sourceLine) {
+    static StoryEvent branchOption(String label, String text, int sourceLine) {
         return new StoryEvent(
-                Type.BRANCH_OPTION, text, null, label, null, null,
-                sourceLine, new ArrayList<ChoiceOption>(), false);
+            Type.BRANCH_OPTION, text, null, label, null, null,
+            sourceLine, new ArrayList<ChoiceOption>(), false
+        );
     }
 
     public Type getType() {
@@ -168,12 +162,10 @@ public class StoryEvent {
         return speaker;
     }
 
-    /** Used for metadata keys, game-state variable names, and option labels. */
     public String getKey() {
         return key;
     }
 
-    /** Used for background/sprite descriptors and metadata/state values. */
     public String getValue() {
         return value;
     }
@@ -182,10 +174,6 @@ public class StoryEvent {
         return targetSourceId;
     }
 
-    /**
-     * Populated only when a source-ID target matches exactly one section.
-     * Duplicate source IDs intentionally remain unresolved.
-     */
     public String getResolvedTargetInternalId() {
         return resolvedTargetInternalId;
     }
@@ -202,10 +190,6 @@ public class StoryEvent {
         return Collections.unmodifiableList(options);
     }
 
-    /**
-     * True means the source supplied a simple option/consequence/convergence
-     * structure. It does not mean the option's destination is known.
-     */
     public boolean isBranchMappingResolved() {
         return branchMappingResolved;
     }

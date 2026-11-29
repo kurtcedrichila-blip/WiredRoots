@@ -29,6 +29,12 @@ public final class RouteManifestBuilder {
         RouteManifest manifest = new RouteManifest();
 
         for (StorySection section : data.getAllSections()) {
+            // Keep the complete source-ID index so repeated variants outside
+            // this chapter are still visible when a destination is resolved.
+            manifest.addSourceVariant(
+                    section.getSourceId(),
+                    section.getInternalId());
+
             if (!chapterName.equals(section.getChapter())) {
                 continue;
             }
@@ -36,7 +42,7 @@ public final class RouteManifestBuilder {
                 continue;
             }
 
-            manifest.addSection(section.getInternalId());
+            manifest.addSection(section);
             buildSection(data, section, manifest);
         }
 

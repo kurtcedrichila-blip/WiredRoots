@@ -1,0 +1,139 @@
+# Milestone 3 — Chapter 1 Route Manifest
+
+## Scope and safety boundary
+
+This manifest was built from the current `milestone-2-event-parser` branch and the committed source artifacts:
+
+- `assets/story/EntireStory.txt`
+- `assets/story/EntireStory.story`
+- `assets/story/StoryConversionReport.txt`
+
+The complete story and conversion outputs remain unchanged. The manifest is an analysis layer over `EventStoryData`; it does not change the launcher, Swing window, pilot loader, existing controller, or `GameState`.
+
+**Important distinction:** the section order below is the order in which the author wrote the sections. It is not automatically treated as a sequence of executable transitions. A route edge is created only when the source provides a destination reference that can be resolved, or when a choice option already contains a destination reference.
+
+## Chapter 1 section index
+
+The conversion report identifies these ten scene sections in Chapter 1:
+
+| Source ID | Internal ID | Source lines | Title |
+|---|---|---:|---|
+| S01 | `S01__V01` | 14–34 | Select Protagonist |
+| S02 | `S02__V01` | 35–65 | Arrival in San Isidro |
+| S03 | `S03__V01` | 66–115 | Reunion with Mika |
+| S04 | `S04__V01` | 116–177 | How Do You Respond to Mika? |
+| S10 | `S10__V01` | 178–224 | The Town Meeting |
+| S11 | `S11__V01` | 225–255 | Project Presentation |
+| S12 | `S12__V01` | 256–322 | Whom Do You Approach After the Presentation? |
+| S13 | `S13__V01` | 323–356 | Mika Notices Something |
+| S14 | `S14__V01` | 357–386 | The Unusual Document |
+| S15 | `S15__V01` | 387–411 | Chapter 1 End |
+
+The source-order list is therefore:
+
+`S01__V01, S02__V01, S03__V01, S04__V01, S10__V01, S11__V01, S12__V01, S13__V01, S14__V01, S15__V01`
+
+This list is useful for inspection and reporting only. It does not create ten automatic edges.
+
+## Choice inventory
+
+| Section | Choice structure | Consequences | Convergence / destination |
+|---|---|---|---|
+| S01 | Male protagonist / Female protagonist | No separate response block or destination is specified for either option | No explicit convergence marker; unresolved |
+| S02 | A: familiar town; B: missed the town; C: wonder what changed | Each option has its own protagonist response | Explicit `[All choices converge.]`; no section destination |
+| S03 | A: college kept protagonist busy; B: teasing Mika; C: needed a break | Each option has its own protagonist response | Explicit convergence; no section destination |
+| S04, prompt 1 | A: ask about local concerns; B: ask who supports the project; C: dismiss the topic | Each option has its own dialogue sequence | Explicit convergence |
+| S04, prompt 2 | A: might attend; B: ask whether Mika is going; C: see what happens | Each option has its own dialogue sequence | Explicit convergence |
+| S10 | A: meeting is a big deal; B: surprised by turnout; C: listen first | Each option has its own protagonist response | Explicit convergence |
+| S11 | A: presentation sounds promising; B: not convinced; C: hear other perspectives | Each option has its own protagonist response | Explicit convergence |
+| S12 | Outer choice: talk to Elias / Adrian / Mayor; each branch contains a second dialogue-choice prompt with three numbered questions | The three outer branches have distinct character dialogue. The inner prompts say each option has a different response, but the source does not provide clearly delimited response text for each numbered option | One final `[ALL ROUTES CONVERGE]`; nested structure remains unresolved |
+| S13 | A: ask why report was not mentioned; B: ask what it contained; C: check for it | Each option has its own response | Explicit convergence |
+| S14 | A: maybe another document; B: why not included; C: take note | Each option has its own response | Explicit convergence |
+| S15 | A: investigate; B: unsure what to believe; C: vacation became an investigation | Each option has its own response | Explicit convergence |
+
+### S12 nested-choice warning
+
+S12 contains four choice prompts in total: one outer prompt and three nested dialogue prompts. It contains twelve visible option lines: three outer options and nine numbered question options. The current parser deliberately leaves these prompts ungrouped and preserves the option lines as `BRANCH_OPTION` events.
+
+The phrase `[Each option receives a different response.]` is not followed by nine distinct response blocks. Instead, each character branch has a shared response passage. The manifest therefore does not claim which numbered question owns which response and does not invent destinations for Elias, Adrian, or the Mayor branches.
+
+## Explicit transitions and progression
+
+| From | Source instruction | Manifest result |
+|---|---|---|
+| S10 | `[SCREEN TRANSITION TO S11]` | Resolved edge: `S10__V01 → S11__V01` |
+| S01 | `[SCREEN TRANSITION]`, `[FADE TO BLACK]` | Presentation cues only; no destination |
+| S02 | `[SCREEN TRANSITION]` | Presentation cue only; no destination |
+| S04 | `[SCREEN FADES TO BLACK]` | Presentation cue only; no destination |
+| S15 | `[SCREEN FADES TO BLACK]` and `END OF CHAPTER 1` | Chapter-ending presentation; no next-section destination |
+
+No other Chapter 1 section contains an explicit destination ID. In particular, the manifest does not infer S01→S02, S02→S03, S03→S04, S04→S10, S11→S12, S12→S13, S13→S14, or S14→S15 merely from source order.
+
+## Game state and conditions
+
+Chapter 1 contains no parsed `STATE_CHANGE` or `CONDITION` events. The protagonist selection and personality choices do not name game-state keys or assignments in this chapter.
+
+Later chapters do contain assignments such as `cooperation = true`, `independentVerification = partial`, and `credibility = weak`. Their values are not consistently boolean. Route requirements are written as bullet lists and prose under markers such as `[GAME STATE CHECK]` and `<NEUTRAL ROUTE CONDITION>`. Those are preserved as non-executable condition records. The current manifest does not evaluate them or treat words such as `partial`, `increased`, or `weak` as booleans.
+
+A condition block is associated with a following transition only when the condition marker/text block is immediately followed by that transition in the parsed event stream. Even then, the edge remains non-executable until its destination and condition grammar are defined.
+
+## Repeated IDs and ambiguous references
+
+Chapter 1 has no repeated scene source IDs. The complete story does contain repeated source IDs, including:
+
+- `S41` — 6 variants
+- `S43`, `S44`, and `S45` — 4 variants each
+- `S50` — 5 variants
+- `S51` — 5 variants
+- `S52`, `S53`, and `S54` — 4 variants each
+- `TRAP_ENDING` — 6 variants
+
+A transition such as `[CONTINUE TO S43]` cannot safely select one of the four S43 variants. It is reported as ambiguous and remains unresolved. The builder never picks the first match.
+
+The source also contains a reference such as `[CONTINUE TO TRAP ENDING: A VOICE WITHOUT PROOF]`. The current parser's target pattern recognizes numbered scene IDs, not this ending label. The manifest records the navigation instruction as lacking a parseable destination ID; no ending alias is guessed.
+
+## Route-manifest architecture
+
+The implementation adds two classes:
+
+- `RouteManifest` — stores section source order, route edges, choices/options and their consequences, convergence markers, state changes, condition records, and unresolved issues.
+- `RouteManifestBuilder` — reads `EventStoryData`, resolves a source ID only when exactly one section matches, and records missing or ambiguous references.
+
+The manifest uses `HashMap<String, ArrayList<...>>` indexes for per-section lookups. An `ArrayList` separately preserves source order because a `HashMap` does not guarantee iteration order. Returned collections are read-only views or copies. The builder does not mutate the source story.
+
+Edge types are:
+
+- `EXPLICIT_TRANSITION` — a source transition with a resolvable or unresolved destination reference.
+- `CONDITIONAL_TRANSITION` — a transition immediately following an explicit source condition block; its conditions remain descriptive text.
+- `CHOICE` — a choice option with an explicit destination supplied by the model.
+
+A choice with no safe grouping is retained as an unresolved prompt plus its original `BRANCH_OPTION` events. A convergence marker is recorded separately. This preserves nested choices rather than flattening them.
+
+## Files added
+
+- `src/wiredroots/model/RouteManifest.java`
+- `src/wiredroots/model/RouteManifestBuilder.java`
+- `tests/RouteManifestTest.java`
+- `docs/Milestone3_Chapter1_RouteManifest.md`
+
+No existing parser, pilot, controller, GUI, or story-source file is replaced.
+
+## Validation tests
+
+`RouteManifestTest` covers:
+
+1. Chapter 1 source-order inventory.
+2. No automatic edge inferred from adjacent sections.
+3. Choice options and option-specific consequences.
+4. Explicit convergence markers.
+5. S10→S11 explicit transition resolution.
+6. S12 nested-choice preservation and unresolved status.
+7. Absence of Chapter 1 state changes/conditions.
+8. Resolution of a choice-specific destination when supplied by the model.
+9. State-change and prose-condition preservation.
+10. Conditional transition classification without condition evaluation.
+11. Missing destination source ID.
+12. Missing destination identifier.
+13. Ambiguous repeated source ID.
+
+The existing `EventStoryLoaderTest` and `StoryLoaderTest` remain part of the CI regression suite. The launcher continues to use `Chapter1_Pilot.story`.

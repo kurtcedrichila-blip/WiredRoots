@@ -98,10 +98,10 @@ The source also contains a reference such as `[CONTINUE TO TRAP ENDING: A VOICE 
 
 The implementation adds two classes:
 
-- `RouteManifest` — stores section source order, route edges, choices/options and their consequences, convergence markers, state changes, condition records, and unresolved issues.
-- `RouteManifestBuilder` — reads `EventStoryData`, resolves a source ID only when exactly one section matches, and records missing or ambiguous references.
+- `RouteManifest` — stores Chapter 1 section metadata (unique internal ID, original source ID, kind, title, chapter, and source line span), route edges, choices/options and their consequences, convergence markers, state changes, condition records, and unresolved issues.
+- `RouteManifestBuilder` — reads `EventStoryData`, keeps a complete source-ID-to-internal-ID index for all 110 sections, resolves a source ID only when exactly one section matches, and records missing or ambiguous references.
 
-The manifest uses `HashMap<String, ArrayList<...>>` indexes for per-section lookups. An `ArrayList` separately preserves source order because a `HashMap` does not guarantee iteration order. Returned collections are read-only views or copies. The builder does not mutate the source story.
+The manifest uses `HashMap<String, ArrayList<...>>` indexes for per-section lookups and for repeated source-ID variants. An `ArrayList` separately preserves Chapter 1 source order because a `HashMap` does not guarantee iteration order. This means the Chapter 1 manifest can still report all four internal variants of a later `S43` reference without adding those later sections to Chapter 1's section sequence. Returned collections are read-only views or copies. The builder does not mutate the source story.
 
 Edge types are:
 

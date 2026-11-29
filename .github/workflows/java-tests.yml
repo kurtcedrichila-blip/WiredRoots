@@ -29,5 +29,8 @@ jobs:
       - name: Test event-based parser
         run: java -cp out wiredroots.model.EventStoryLoaderTest
 
+      - name: Test Chapter 1 route manifest
+        run: java -cp out wiredroots.model.RouteManifestTest
+
       - name: Test existing pilot loader and controller
         run: java -cp out wiredroots.model.StoryLoaderTest

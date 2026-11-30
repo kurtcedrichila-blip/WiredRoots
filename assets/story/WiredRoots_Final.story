@@ -27,7 +27,7 @@ id=S01_LINE2
 background=
 character=Narrator
 dialogue<<
-After a semester away, the protagonist returns to San Isidro, a small town surrounded by forests, farms, and familiar faces.
+After a semester away, you return to San Isidro, a small town surrounded by forests, farms, and familiar faces.
 >>DIALOGUE
 next=S01_LINE3
 [/NODE]
@@ -47,7 +47,7 @@ id=S01_SELECT
 background=
 character=Protagonist
 dialogue<<
-Before the journey begins, decide how the protagonist will be presented.
+Before the journey begins, decide how I will be presented.
 >>DIALOGUE
 
 [CHOICE]
@@ -72,7 +72,7 @@ id=S01_MALE
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
-The protagonist steps off the bus, adjusts a backpack, and looks toward the familiar road leading into town.
+I step off the bus, adjust my backpack, and look towards the familiar road leading into town.
 >>DIALOGUE
 next=S01_MALE_LINE2
 [/NODE]
@@ -92,7 +92,7 @@ id=S01_FEMALE
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
-The protagonist steps off the bus, adjusts a backpack, and looks toward the familiar road leading into town.
+I step off the bus, adjust my backpack, and look towards the familiar road leading into town.
 >>DIALOGUE
 next=S01_FEMALE_LINE2
 [/NODE]
@@ -543,7 +543,7 @@ id=S10
 background=
 character=Narrator
 dialogue<<
-That evening, the protagonist reviews the public project summary.
+That evening, you review the public project summary.
 >>DIALOGUE
 next=S10_LINE2
 [/NODE]
@@ -636,7 +636,7 @@ id=S12_WATER
 background=
 character=Narrator
 dialogue<<
-The protagonist reads about cooling systems.
+You read about cooling systems.
 >>DIALOGUE
 next=S12_WATER_LINE2
 [/NODE]
@@ -686,7 +686,7 @@ id=S12_POWER
 background=
 character=Narrator
 dialogue<<
-The protagonist examines the facility's projected electricity demand.
+You examine the facility's projected electricity demand.
 >>DIALOGUE
 next=S12_POWER_LINE2
 [/NODE]
@@ -756,7 +756,7 @@ id=S12_ECO_LINE2
 background=
 character=Narrator
 dialogue<<
-The protagonist reads about environmental impact assessments and baseline studies.
+You read about environmental impact assessments and baseline studies.
 >>DIALOGUE
 next=S12_ECO_D2
 [/NODE]
@@ -869,7 +869,7 @@ id=S14
 background=
 character=Narrator
 dialogue<<
-The next day, the protagonist meets Adrian outside the community development office.
+The next day, you meet Adrian outside the community development office.
 >>DIALOGUE
 next=S14_D2
 [/NODE]
@@ -979,7 +979,7 @@ id=S16
 background=
 character=Narrator
 dialogue<<
-The protagonist organizes the findings into three groups.
+You organize the findings into three groups.
 >>DIALOGUE
 next=S16_LINE2
 [/NODE]
@@ -1132,7 +1132,7 @@ id=S19
 background=
 character=Narrator
 dialogue<<
-The protagonist presents the findings.
+You present the findings.
 >>DIALOGUE
 next=S19_D2
 [/NODE]
@@ -1222,7 +1222,7 @@ id=S20_LINE2
 background=
 character=Protagonist
 dialogue<<
-The protagonist knows that each option carries consequences.
+I know that each option carries consequences.
 >>DIALOGUE
 next=S20_LINE3
 [/NODE]
@@ -1345,7 +1345,7 @@ id=E03_D6
 background=
 character=Narrator
 dialogue<<
-The protagonist's imprisonment becomes a warning: public interest does not make every method responsible.
+Your imprisonment becomes a warning: public interest does not make every method responsible.
 >>DIALOGUE
 next=E03_D6_LINE2
 [/NODE]
@@ -1785,7 +1785,7 @@ id=S_TRAP_HEARING_LINE2
 background=
 character=Protagonist
 dialogue<<
-The restricted, unredacted working annex is still in the protagonist's possession. It contains preliminary estimates as well as staff names and personal contact details.
+The restricted, unredacted working annex is still in the my possession. It contains preliminary estimates as well as staff names and personal contact details.
 >>DIALOGUE
 next=S_TRAP_HEARING_LINE3
 [/NODE]
@@ -1855,7 +1855,7 @@ id=S_TRAP_02_LINE5
 background=
 character=Narrator
 dialogue<<
-The evidence connects the unauthorized access or release to the protagonist, who knew the material had not been cleared for public distribution.
+The evidence connects the unauthorized access or release to you, who knew the material had not been cleared for public distribution.
 >>DIALOGUE
 next=S_TRAP_02_LINE6
 [/NODE]
@@ -1865,7 +1865,7 @@ id=S_TRAP_02_LINE6
 background=
 character=Narrator
 dialogue<<
-The protagonist's original questions about water, electricity, and environmental safeguards are pushed aside.
+Your original questions about water, electricity, and environmental safeguards are pushed aside.
 >>DIALOGUE
 next=S_TRAP_02_LINE7
 [/NODE]
@@ -1885,7 +1885,7 @@ id=S_TRAP_02_LINE8
 background=
 character=Narrator
 dialogue<<
-Months later, after legal proceedings, the protagonist is sentenced to imprisonment.
+Months later, after legal proceedings, you are sentenced to imprisonment.
 >>DIALOGUE
 next=S_TRAP_02_LINE9
 [/NODE]

@@ -1,20 +1,20 @@
 package wiredroots;
 
-import javax.swing.SwingUtilities;
-import javax.swing.JOptionPane;
 import java.io.IOException;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import wiredroots.controller.GameController;
 import wiredroots.model.GameState;
 import wiredroots.model.StoryData;
-import wiredroots.view.GameWindow;
 import wiredroots.model.StoryLoader;
+import wiredroots.view.GameWindow;
 
 public class WiredRoots {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             StoryData storyData;
             try {
-                storyData = StoryLoader.load("assets/story/Chapter1_Pilot.story");
+                storyData = StoryLoader.load("assets/story/WiredRoots_Final.story");
                 if (!storyData.hasScene("S01")) {
                     throw new IllegalArgumentException("Story is missing starting scene S01.");
                 }

@@ -139,7 +139,7 @@ id=S02_P2
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"Wait... Is that you? You're finally back!"
+Wait... Is that you? You're finally back!
 >>DIALOGUE
 
 [CHOICE]
@@ -156,7 +156,7 @@ id=S02_P4
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"An entire semester away. I was beginning to think you had forgotten San Isidro."
+An entire semester away. I was beginning to think you had forgotten San Isidro.
 >>DIALOGUE
 
 [CHOICE]
@@ -173,7 +173,7 @@ id=S02_P6
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"Quite a lot, actually. A company wants to build a data center near the forest."
+Quite a lot, actually. A company wants to build a data center near the forest.
 >>DIALOGUE
 
 [CHOICE]
@@ -190,7 +190,7 @@ id=S03
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"Some people see jobs and better infrastructure. Others worry about water, electricity, and the land around it."
+Some people see jobs and better infrastructure. Others worry about water, electricity, and the land around it.
 >>DIALOGUE
 
 [CHOICE]
@@ -223,7 +223,7 @@ id=S04
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"The town is holding a public meeting tomorrow. The company will explain its proposal, and residents can ask questions."
+The town is holding a public meeting tomorrow. The company will explain its proposal, and residents can ask questions.
 >>DIALOGUE
 next=S04_LINE2
 [/NODE]
@@ -233,7 +233,7 @@ id=S04_LINE2
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"That's what the mayor promised. Whether the answers will satisfy everyone is another matter."
+That's what the mayor promised. Whether the answers will satisfy everyone is another matter.
 >>DIALOGUE
 
 [CHOICE]
@@ -250,7 +250,7 @@ id=S04_M2
 background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-"Good. Come with me. You can decide what you think after listening to both sides."
+Good. Come with me. You can decide what you think after listening to both sides.
 >>DIALOGUE
 next=S05
 [/NODE]
@@ -310,7 +310,7 @@ id=S06
 background=
 character=Adrian Cruz
 dialogue<<
-"Thank you for giving us the opportunity to present our proposal."
+Thank you for giving us the opportunity to present our proposal.
 >>DIALOGUE
 next=S06_LINE2
 [/NODE]
@@ -320,7 +320,7 @@ id=S06_LINE2
 background=
 character=Adrian Cruz
 dialogue<<
-"Our data center would store and process digital information used by online services, businesses, and institutions."
+Our data center would store and process digital information used by online services, businesses, and institutions.
 >>DIALOGUE
 next=S06_LINE3
 [/NODE]
@@ -330,7 +330,7 @@ id=S06_LINE3
 background=
 character=Adrian Cruz
 dialogue<<
-"The project could create construction and technical jobs, increase local investment, and improve supporting infrastructure."
+The project could create construction and technical jobs, increase local investment, and improve supporting infrastructure.
 >>DIALOGUE
 next=S06_LINE4
 [/NODE]
@@ -340,7 +340,7 @@ id=S06_LINE4
 background=
 character=Adrian Cruz
 dialogue<<
-"We also recognize that a facility like this requires substantial resources.
+We also recognize that a facility like this requires substantial resources.
 >>DIALOGUE
 next=S06_LINE5
 [/NODE]
@@ -350,7 +350,7 @@ id=S06_LINE5
 background=
 character=Adrian Cruz
 dialogue<<
-Our proposal includes cooling systems, a reliable electricity supply, and environmental management measures."
+Our proposal includes cooling systems, a reliable electricity supply, and environmental management measures.
 >>DIALOGUE
 next=S06_D2
 [/NODE]
@@ -360,7 +360,7 @@ id=S06_D2
 background=
 character=Protagonist (Thought)
 dialogue<<
-"The benefits sound significant. But the resource requirements could be significant too."
+The benefits sound significant. But the resource requirements could be significant too.
 >>DIALOGUE
 next=S07
 [/NODE]
@@ -370,7 +370,7 @@ id=S07
 background=
 character=Elias Navarro
 dialogue<<
-"Nobody here is saying that technology has no value. We use it every day."
+Nobody here is saying that technology has no value. We use it every day.
 >>DIALOGUE
 next=S07_LINE2
 [/NODE]
@@ -380,7 +380,7 @@ id=S07_LINE2
 background=
 character=Elias Navarro
 dialogue<<
-"But a data center does not exist in the cloud. It occupies land, consumes electricity, produces heat, and may require water for cooling."
+But a data center does not exist in the cloud. It occupies land, consumes electricity, produces heat, and may require water for cooling.
 >>DIALOGUE
 next=S07_LINE3
 [/NODE]
@@ -390,7 +390,7 @@ id=S07_LINE3
 background=
 character=Elias Navarro
 dialogue<<
-"Our town already experiences dry periods. Before we welcome a project of this scale, we need to know what it will demand from the resources we share."
+Our town already experiences dry periods. Before we welcome a project of this scale, we need to know what it will demand from the resources we share.
 >>DIALOGUE
 next=S07_D2
 [/NODE]
@@ -400,7 +400,7 @@ id=S07_D2
 background=
 character=Adrian Cruz
 dialogue<<
-"Those are reasonable questions. The company is prepared to discuss its plans."
+Those are reasonable questions. The company is prepared to discuss its plans.
 >>DIALOGUE
 next=S07_D3
 [/NODE]
@@ -410,7 +410,7 @@ id=S07_D3
 background=
 character=Elias Navarro
 dialogue<<
-"Then let's discuss actual figures and enforceable safeguards, not promises alone."
+Then let's discuss actual figures and enforceable safeguards, not promises alone.
 >>DIALOGUE
 next=S08
 [/NODE]
@@ -420,7 +420,7 @@ id=S08
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"Both the potential benefits and the concerns deserve serious consideration."
+Both the potential benefits and the concerns deserve serious consideration.
 >>DIALOGUE
 next=S08_LINE2
 [/NODE]
@@ -430,7 +430,7 @@ id=S08_LINE2
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"The proposal has not received final approval. The local government must evaluate the available documents and hear from the community."
+The proposal has not received final approval. The local government must evaluate the available documents and hear from the community.
 >>DIALOGUE
 next=S08_D2
 [/NODE]
@@ -440,7 +440,7 @@ id=S08_D2
 background=
 character=Protagonist
 dialogue<<
-"What information should we ask for first?"
+What information should we ask for first?
 >>DIALOGUE
 next=S08_D3
 [/NODE]
@@ -450,7 +450,7 @@ id=S08_D3
 background=
 character=Mika Reyes
 dialogue<<
-"That depends on what matters most to you. But don't settle for a confident presentation. Ask how the claims can be checked."
+That depends on what matters most to you. But don't settle for a confident presentation. Ask how the claims can be checked.
 >>DIALOGUE
 
 [CHOICE]
@@ -493,7 +493,7 @@ id=S09_D2
 background=
 character=Mika Reyes
 dialogue<<
-"I noticed something in the project summary. It refers to a supplementary technical report, but I didn't see it in the documents handed out."
+I noticed something in the project summary. It refers to a supplementary technical report, but I didn't see it in the documents handed out.
 >>DIALOGUE
 next=S09_D3
 [/NODE]
@@ -503,7 +503,7 @@ id=S09_D3
 background=
 character=Protagonist
 dialogue<<
-"Could it have been a separate attachment?"
+Could it have been a separate attachment?
 >>DIALOGUE
 next=S09_D4
 [/NODE]
@@ -513,7 +513,7 @@ id=S09_D4
 background=
 character=Mika Reyes
 dialogue<<
-"Possibly. Or perhaps it hasn't been released with the public summary."
+Possibly. Or perhaps it hasn't been released with the public summary.
 >>DIALOGUE
 next=S09_D5
 [/NODE]
@@ -523,7 +523,7 @@ id=S09_D5
 background=
 character=Protagonist
 dialogue<<
-"Then we shouldn't assume it was deliberately hidden. But we should find out whether it exists and what it says."
+Then we shouldn't assume it was deliberately hidden. But we should find out whether it exists and what it says.
 >>DIALOGUE
 next=S09_D6
 [/NODE]
@@ -533,7 +533,7 @@ id=S09_D6
 background=
 character=Mika Reyes
 dialogue<<
-"There's a public records desk at the municipal office. We can start there tomorrow."
+There's a public records desk at the municipal office. We can start there tomorrow.
 >>DIALOGUE
 next=S10
 [/NODE]
@@ -563,7 +563,7 @@ id=S10_D2
 background=
 character=Protagonist
 dialogue<<
-"I have a summary, but not enough detail to evaluate the claims."
+I have a summary, but not enough detail to evaluate the claims.
 >>DIALOGUE
 next=S10_D2_LINE2
 [/NODE]
@@ -573,7 +573,7 @@ id=S10_D2_LINE2
 background=
 character=Protagonist
 dialogue<<
-"Before I decide whether this project is good or bad, I need to understand what the numbers actually mean."
+Before I decide whether this project is good or bad, I need to understand what the numbers actually mean.
 >>DIALOGUE
 next=S11
 [/NODE]
@@ -656,7 +656,7 @@ id=S12_WATER_D2
 background=
 character=Protagonist
 dialogue<<
-"Water use isn't just one number. I need to know the cooling design, the source of the water, and how much is consumed rather than returned."
+Water use isn't just one number. I need to know the cooling design, the source of the water, and how much is consumed rather than returned.
 >>DIALOGUE
 next=S12_WATER_D2_LINE2
 [/NODE]
@@ -706,7 +706,7 @@ id=S12_POWER_D2
 background=
 character=Protagonist
 dialogue<<
-"I should ask how much power the facility needs, where that power comes from, and what happens during peak demand."
+I should ask how much power the facility needs, where that power comes from, and what happens during peak demand.
 >>DIALOGUE
 next=S12_POWER_D2_LINE2
 [/NODE]
@@ -766,7 +766,7 @@ id=S12_ECO_D2
 background=
 character=Protagonist
 dialogue<<
-"To measure change, we need to know what the site is like before construction."
+To measure change, we need to know what the site is like before construction.
 >>DIALOGUE
 next=S12_ECO_D2_LINE2
 [/NODE]
@@ -806,7 +806,7 @@ id=S13_D2
 background=
 character=Records Clerk
 dialogue<<
-"The public version can be requested through the records process. Some internal working materials are restricted because they contain preliminary figures and personal information."
+The public version can be requested through the records process. Some internal working materials are restricted because they contain preliminary figures and personal information.
 >>DIALOGUE
 next=S13_D3
 [/NODE]
@@ -816,7 +816,7 @@ id=S13_D3
 background=
 character=Mika Reyes
 dialogue<<
-"So there is more information. We just need to obtain the version we're allowed to review."
+So there is more information. We just need to obtain the version we're allowed to review.
 >>DIALOGUE
 next=S13_D4
 [/NODE]
@@ -826,7 +826,7 @@ id=S13_D4
 background=
 character=Protagonist
 dialogue<<
-"That may take time. The hearing is approaching."
+That may take time. The hearing is approaching.
 >>DIALOGUE
 next=S13_D5
 [/NODE]
@@ -836,7 +836,7 @@ id=S13_D5
 background=
 character=Mika Reyes
 dialogue<<
-"We have to decide how to handle this."
+We have to decide how to handle this.
 >>DIALOGUE
 
 [CHOICE]
@@ -879,7 +879,7 @@ id=S14_D2
 background=
 character=Protagonist
 dialogue<<
-"I found a reference to a supplementary annex. Can the company provide the version intended for public review?"
+I found a reference to a supplementary annex. Can the company provide the version intended for public review?
 >>DIALOGUE
 next=S14_D3
 [/NODE]
@@ -889,7 +889,7 @@ id=S14_D3
 background=
 character=Adrian Cruz
 dialogue<<
-"I can ask our team to confirm which documents have been cleared for release. Some working drafts contain preliminary estimates that may change."
+I can ask our team to confirm which documents have been cleared for release. Some working drafts contain preliminary estimates that may change.
 >>DIALOGUE
 next=S14_D4
 [/NODE]
@@ -899,7 +899,7 @@ id=S14_D4
 background=
 character=Protagonist
 dialogue<<
-"Then the public should be able to distinguish preliminary figures from final commitments."
+Then the public should be able to distinguish preliminary figures from final commitments.
 >>DIALOGUE
 next=S14_D5
 [/NODE]
@@ -909,7 +909,7 @@ id=S14_D5
 background=
 character=Adrian Cruz
 dialogue<<
-"That's fair. But please don't treat an unfinished estimate as proof of an actual impact."
+That's fair. But please don't treat an unfinished estimate as proof of an actual impact.
 >>DIALOGUE
 next=S14_D6
 [/NODE]
@@ -919,7 +919,7 @@ id=S14_D6
 background=
 character=Protagonist
 dialogue<<
-"I won't. I want to compare what is confirmed, what is projected, and what remains unanswered."
+I won't. I want to compare what is confirmed, what is projected, and what remains unanswered.
 >>DIALOGUE
 next=S15
 [/NODE]
@@ -929,7 +929,7 @@ id=S15
 background=
 character=Elias Navarro
 dialogue<<
-"I heard you're reviewing the technical side. What have you found?"
+I heard you're reviewing the technical side. What have you found?
 >>DIALOGUE
 next=S15_D2
 [/NODE]
@@ -939,7 +939,7 @@ id=S15_D2
 background=
 character=Protagonist
 dialogue<<
-"Some important details still need clarification. But I can't honestly say the project will cause a specific amount of damage without reliable figures."
+Some important details still need clarification. But I can't honestly say the project will cause a specific amount of damage without reliable figures.
 >>DIALOGUE
 next=S15_D3
 [/NODE]
@@ -949,7 +949,7 @@ id=S15_D3
 background=
 character=Elias Navarro
 dialogue<<
-"I agree that we need evidence. But uncertainty should not automatically count in the company's favor either."
+I agree that we need evidence. But uncertainty should not automatically count in the company's favor either.
 >>DIALOGUE
 next=S15_D4
 [/NODE]
@@ -959,7 +959,7 @@ id=S15_D4
 background=
 character=Protagonist
 dialogue<<
-"Then we should ask who carries the risk while the information is incomplete."
+Then we should ask who carries the risk while the information is incomplete.
 >>DIALOGUE
 next=S15_D5
 [/NODE]
@@ -969,7 +969,7 @@ id=S15_D5
 background=
 character=Elias Navarro
 dialogue<<
-"Exactly. Residents depend on the same water, land, and power infrastructure. The company should explain how it will avoid placing those resources under unreasonable pressure."
+Exactly. Residents depend on the same water, land, and power infrastructure. The company should explain how it will avoid placing those resources under unreasonable pressure.
 >>DIALOGUE
 next=S16
 [/NODE]
@@ -1022,7 +1022,7 @@ id=S16_D2
 background=
 character=Protagonist
 dialogue<<
-"I need to present all three categories. If I exaggerate, people may dismiss the real concerns. If I ignore the gaps, the town may make a decision without understanding the risks."
+I need to present all three categories. If I exaggerate, people may dismiss the real concerns. If I ignore the gaps, the town may make a decision without understanding the risks.
 >>DIALOGUE
 next=S17
 [/NODE]
@@ -1032,7 +1032,7 @@ id=S17
 background=
 character=Mika Reyes
 dialogue<<
-"Are you ready for the hearing?"
+Are you ready for the hearing?
 >>DIALOGUE
 next=S17_D2
 [/NODE]
@@ -1042,7 +1042,7 @@ id=S17_D2
 background=
 character=Protagonist
 dialogue<<
-"Almost. I have to decide how to present the findings."
+Almost. I have to decide how to present the findings.
 >>DIALOGUE
 next=S17_D3
 [/NODE]
@@ -1052,7 +1052,7 @@ id=S17_D3
 background=
 character=Mika Reyes
 dialogue<<
-"People may want a simple answer: build it or don't build it."
+People may want a simple answer: build it or don't build it.
 >>DIALOGUE
 next=S17_D4
 [/NODE]
@@ -1062,7 +1062,7 @@ id=S17_D4
 background=
 character=Protagonist
 dialogue<<
-"But the evidence isn't always simple. We can explain what is known, identify what is missing, and recommend what should happen next."
+But the evidence isn't always simple. We can explain what is known, identify what is missing, and recommend what should happen next.
 >>DIALOGUE
 next=S17_D5
 [/NODE]
@@ -1072,7 +1072,7 @@ id=S17_D5
 background=
 character=Mika Reyes
 dialogue<<
-"Then make sure the residents understand why those missing details matter."
+Then make sure the residents understand why those missing details matter.
 >>DIALOGUE
 next=S18
 [/NODE]
@@ -1092,7 +1092,7 @@ id=S18_D2
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"Today's hearing will consider the company's proposal, the residents' concerns, and the information gathered during the review."
+Today's hearing will consider the company's proposal, the residents' concerns, and the information gathered during the review.
 >>DIALOGUE
 next=S18_D3
 [/NODE]
@@ -1102,7 +1102,7 @@ id=S18_D3
 background=
 character=Adrian Cruz
 dialogue<<
-"We believe the project can bring employment and improve digital infrastructure. We are prepared to comply with the applicable environmental requirements."
+We believe the project can bring employment and improve digital infrastructure. We are prepared to comply with the applicable environmental requirements.
 >>DIALOGUE
 next=S18_D4
 [/NODE]
@@ -1112,7 +1112,7 @@ id=S18_D4
 background=
 character=Elias Navarro
 dialogue<<
-"Compliance is a starting point, not a substitute for transparency. We need clear limits, independent monitoring, and a way for residents to report problems."
+Compliance is a starting point, not a substitute for transparency. We need clear limits, independent monitoring, and a way for residents to report problems.
 >>DIALOGUE
 next=S18_D5
 [/NODE]
@@ -1122,7 +1122,7 @@ id=S18_D5
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"We will hear the findings before deciding how to proceed."
+We will hear the findings before deciding how to proceed.
 >>DIALOGUE
 next=S19
 [/NODE]
@@ -1142,7 +1142,7 @@ id=S19_D2
 background=
 character=Protagonist
 dialogue<<
-"A data center can provide real economic and technological benefits. It can also place demands on water, electricity, land, and local infrastructure."
+A data center can provide real economic and technological benefits. It can also place demands on water, electricity, land, and local infrastructure.
 >>DIALOGUE
 next=S19_D2_LINE2
 [/NODE]
@@ -1152,7 +1152,7 @@ id=S19_D2_LINE2
 background=
 character=Protagonist
 dialogue<<
-"The information currently available does not establish that severe environmental damage is inevitable.
+The information currently available does not establish that severe environmental damage is inevitable.
 >>DIALOGUE
 next=S19_D2_LINE3
 [/NODE]
@@ -1162,7 +1162,7 @@ id=S19_D2_LINE3
 background=
 character=Protagonist
 dialogue<<
-But it also does not give the community enough detail to independently verify every important claim."
+But it also does not give the community enough detail to independently verify every important claim.
 >>DIALOGUE
 next=S19_D2_LINE4
 [/NODE]
@@ -1172,7 +1172,7 @@ id=S19_D2_LINE4
 background=
 character=Protagonist
 dialogue<<
-"We should distinguish an estimate from a measured result, a proposed safeguard from an enforceable requirement, and a company's assurance from independent monitoring."
+We should distinguish an estimate from a measured result, a proposed safeguard from an enforceable requirement, and a company's assurance from independent monitoring.
 >>DIALOGUE
 next=S19_D3
 [/NODE]
@@ -1182,7 +1182,7 @@ id=S19_D3
 background=
 character=Adrian Cruz
 dialogue<<
-"We are willing to answer specific questions and discuss additional conditions."
+We are willing to answer specific questions and discuss additional conditions.
 >>DIALOGUE
 next=S19_D4
 [/NODE]
@@ -1192,7 +1192,7 @@ id=S19_D4
 background=
 character=Elias Navarro
 dialogue<<
-"Then those conditions must be decided before construction, not after problems appear."
+Then those conditions must be decided before construction, not after problems appear.
 >>DIALOGUE
 next=S19_D5
 [/NODE]
@@ -1202,7 +1202,7 @@ id=S19_D5
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"Thank you. We need your final recommendation."
+Thank you. We need your final recommendation.
 >>DIALOGUE
 next=S20
 [/NODE]
@@ -1295,7 +1295,7 @@ id=E03
 background=
 character=Mika Reyes
 dialogue<<
-"I know you wanted people to see what was missing."
+I know you wanted people to see what was missing.
 >>DIALOGUE
 next=E03_D2
 [/NODE]
@@ -1305,7 +1305,7 @@ id=E03_D2
 background=
 character=Protagonist
 dialogue<<
-"I thought exposing everything would force them to answer."
+I thought exposing everything would force them to answer.
 >>DIALOGUE
 next=E03_D3
 [/NODE]
@@ -1315,7 +1315,7 @@ id=E03_D3
 background=
 character=Mika Reyes
 dialogue<<
-"But the file contained information that wasn't ours to release. And some of the numbers weren't even final."
+But the file contained information that wasn't ours to release. And some of the numbers weren't even final.
 >>DIALOGUE
 next=E03_D4
 [/NODE]
@@ -1325,7 +1325,7 @@ id=E03_D4
 background=
 character=Protagonist
 dialogue<<
-"I wanted to protect the town. Instead, the discussion became about what I did."
+I wanted to protect the town. Instead, the discussion became about what I did.
 >>DIALOGUE
 next=E03_D5
 [/NODE]
@@ -1335,7 +1335,7 @@ id=E03_D5
 background=
 character=Mika Reyes
 dialogue<<
-"The questions still matter. But how we pursue the answers matters too."
+The questions still matter. But how we pursue the answers matters too.
 >>DIALOGUE
 next=E03_D6
 [/NODE]
@@ -1465,7 +1465,7 @@ id=E02_FINAL
 background=
 character=Elias Navarro
 dialogue<<
-"They told us the safeguards would be enough."
+They told us the safeguards would be enough.
 >>DIALOGUE
 next=E02_FINAL_D2
 [/NODE]
@@ -1475,7 +1475,7 @@ id=E02_FINAL_D2
 background=
 character=Protagonist
 dialogue<<
-"Some of them may be working. But we don't have the information to know where the problems are coming from."
+Some of them may be working. But we don't have the information to know where the problems are coming from.
 >>DIALOGUE
 next=E02_FINAL_D3
 [/NODE]
@@ -1485,7 +1485,7 @@ id=E02_FINAL_D3
 background=
 character=Mika Reyes
 dialogue<<
-"And now that construction is finished, changing the plan will be harder."
+And now that construction is finished, changing the plan will be harder.
 >>DIALOGUE
 next=E02_FINAL_D4
 [/NODE]
@@ -1495,7 +1495,7 @@ id=E02_FINAL_D4
 background=
 character=Adrian Cruz
 dialogue<<
-"The company remains committed to meeting its requirements. We are open to reviewing documented concerns."
+The company remains committed to meeting its requirements. We are open to reviewing documented concerns.
 >>DIALOGUE
 next=E02_FINAL_D5
 [/NODE]
@@ -1505,7 +1505,7 @@ id=E02_FINAL_D5
 background=
 character=Protagonist
 dialogue<<
-"We should have required clearer limits and independent monitoring before the project began."
+We should have required clearer limits and independent monitoring before the project began.
 >>DIALOGUE
 next=E02_FINAL_D6
 [/NODE]
@@ -1555,7 +1555,7 @@ id=E01
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"After reviewing the presentation and the public comments, the council has decided not to approve the current proposal."
+After reviewing the presentation and the public comments, the council has decided not to approve the current proposal.
 >>DIALOGUE
 next=E01_LINE2
 [/NODE]
@@ -1565,7 +1565,7 @@ id=E01_LINE2
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"The company may submit a new proposal in the future, but it must first provide complete and independently verifiable information about water demand, electricity requirements, site impacts, and enforceable environmental safeguards."
+The company may submit a new proposal in the future, but it must first provide complete and independently verifiable information about water demand, electricity requirements, site impacts, and enforceable environmental safeguards.
 >>DIALOGUE
 next=E01_D2
 [/NODE]
@@ -1575,7 +1575,7 @@ id=E01_D2
 background=
 character=Adrian Cruz
 dialogue<<
-"We are disappointed, but we understand that the current submission has not answered every concern. We will review the council's requirements."
+We are disappointed, but we understand that the current submission has not answered every concern. We will review the council's requirements.
 >>DIALOGUE
 next=E01_D3
 [/NODE]
@@ -1585,7 +1585,7 @@ id=E01_D3
 background=
 character=Elias Navarro
 dialogue<<
-"This does not mean every data center is harmful. It means this proposal has not yet demonstrated that it can operate responsibly in this location."
+This does not mean every data center is harmful. It means this proposal has not yet demonstrated that it can operate responsibly in this location.
 >>DIALOGUE
 next=E01_D4
 [/NODE]
@@ -1595,7 +1595,7 @@ id=E01_D4
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-"The town must not trade away resources it cannot replace simply because a project promises immediate benefits."
+The town must not trade away resources it cannot replace simply because a project promises immediate benefits.
 >>DIALOGUE
 next=E01_FINAL
 [/NODE]
@@ -1615,7 +1615,7 @@ id=E01_FINAL_D2
 background=
 character=Mika Reyes
 dialogue<<
-"So that's it? The project isn't happening?"
+So that's it? The project isn't happening?
 >>DIALOGUE
 next=E01_FINAL_D3
 [/NODE]
@@ -1625,7 +1625,7 @@ id=E01_FINAL_D3
 background=
 character=Protagonist
 dialogue<<
-"Not under the proposal they submitted. They can return with a better plan, but the town doesn't have to accept one that leaves important questions unanswered."
+Not under the proposal they submitted. They can return with a better plan, but the town doesn't have to accept one that leaves important questions unanswered.
 >>DIALOGUE
 next=E01_FINAL_D4
 [/NODE]
@@ -1635,7 +1635,7 @@ id=E01_FINAL_D4
 background=
 character=Elias Navarro
 dialogue<<
-"We still need to protect the forest and monitor our water supply. Rejecting this proposal doesn't end that responsibility."
+We still need to protect the forest and monitor our water supply. Rejecting this proposal doesn't end that responsibility.
 >>DIALOGUE
 next=E01_FINAL_D5
 [/NODE]
@@ -1645,7 +1645,7 @@ id=E01_FINAL_D5
 background=
 character=Adrian Cruz
 dialogue<<
-"I hope the company gets another opportunity to present a stronger plan. The town deserves a serious proposal."
+I hope the company gets another opportunity to present a stronger plan. The town deserves a serious proposal.
 >>DIALOGUE
 next=E01_FINAL_D6
 [/NODE]
@@ -1655,7 +1655,7 @@ id=E01_FINAL_D6
 background=
 character=Mika Reyes
 dialogue<<
-"Some people will say we lost a chance for jobs."
+Some people will say we lost a chance for jobs.
 >>DIALOGUE
 next=E01_FINAL_D7
 [/NODE]
@@ -1665,7 +1665,7 @@ id=E01_FINAL_D7
 background=
 character=Protagonist
 dialogue<<
-"Maybe. But a decision should consider what the town gains, what it risks, and whether those risks can actually be managed."
+Maybe. But a decision should consider what the town gains, what it risks, and whether those risks can actually be managed.
 >>DIALOGUE
 next=E01_FINAL_D8
 [/NODE]

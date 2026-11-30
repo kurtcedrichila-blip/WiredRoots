@@ -18,9 +18,25 @@ background=
 character=Narrator
 dialogue<<
 A new story begins.
+>>DIALOGUE
+next=S01_LINE2
+[/NODE]
 
+[NODE]
+id=S01_LINE2
+background=
+character=Narrator
+dialogue<<
 After a semester away, the protagonist returns to San Isidro, a small town surrounded by forests, farms, and familiar faces.
+>>DIALOGUE
+next=S01_LINE3
+[/NODE]
 
+[NODE]
+id=S01_LINE3
+background=
+character=Narrator
+dialogue<<
 The town has changed less than expected. But a proposal on the outskirts may change its future.
 >>DIALOGUE
 next=S01_SELECT
@@ -57,7 +73,15 @@ background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
 The protagonist steps off the bus, adjusts a backpack, and looks toward the familiar road leading into town.
+>>DIALOGUE
+next=S01_MALE_LINE2
+[/NODE]
 
+[NODE]
+id=S01_MALE_LINE2
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
 San Isidro. Home, at last.
 >>DIALOGUE
 next=S02
@@ -69,7 +93,15 @@ background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
 The protagonist steps off the bus, adjusts a backpack, and looks toward the familiar road leading into town.
+>>DIALOGUE
+next=S01_FEMALE_LINE2
+[/NODE]
 
+[NODE]
+id=S01_FEMALE_LINE2
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
 San Isidro. Home, at last.
 >>DIALOGUE
 next=S02
@@ -81,18 +113,16 @@ background=assets/backgrounds/Forest Entrance.png
 character=Narrator
 dialogue<<
 The afternoon is warm. Small stores line the road, motorcycles pass by, and residents continue their routines.
-
-A familiar voice calls from across the street.
 >>DIALOGUE
-next=S02_P1
+next=S02_LINE2
 [/NODE]
 
 [NODE]
-id=S02_P1
+id=S02_LINE2
 background=assets/backgrounds/Forest Entrance.png
-character=Protagonist
+character=Narrator
 dialogue<<
-
+A familiar voice calls from across the street.
 >>DIALOGUE
 
 [CHOICE]
@@ -111,16 +141,6 @@ character=Mika Reyes
 dialogue<<
 "Wait... Is that you? You're finally back!"
 >>DIALOGUE
-next=S02_P3
-[/NODE]
-
-[NODE]
-id=S02_P3
-background=assets/backgrounds/Forest Entrance.png
-character=Protagonist
-dialogue<<
-
->>DIALOGUE
 
 [CHOICE]
 label=Greet Mika
@@ -138,16 +158,6 @@ character=Mika Reyes
 dialogue<<
 "An entire semester away. I was beginning to think you had forgotten San Isidro."
 >>DIALOGUE
-next=S02_P5
-[/NODE]
-
-[NODE]
-id=S02_P5
-background=assets/backgrounds/Forest Entrance.png
-character=Protagonist
-dialogue<<
-
->>DIALOGUE
 
 [CHOICE]
 label=Ask about the town
@@ -164,16 +174,6 @@ background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
 "Quite a lot, actually. A company wants to build a data center near the forest."
->>DIALOGUE
-next=S02_P7
-[/NODE]
-
-[NODE]
-id=S02_P7
-background=assets/backgrounds/Forest Entrance.png
-character=Protagonist
-dialogue<<
-
 >>DIALOGUE
 
 [CHOICE]
@@ -224,18 +224,16 @@ background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
 "The town is holding a public meeting tomorrow. The company will explain its proposal, and residents can ask questions."
-
-"That's what the mayor promised. Whether the answers will satisfy everyone is another matter."
 >>DIALOGUE
-next=S04_P1
+next=S04_LINE2
 [/NODE]
 
 [NODE]
-id=S04_P1
+id=S04_LINE2
 background=assets/backgrounds/Forest Entrance.png
-character=Protagonist
+character=Mika Reyes
 dialogue<<
-
+"That's what the mayor promised. Whether the answers will satisfy everyone is another matter."
 >>DIALOGUE
 
 [CHOICE]
@@ -263,9 +261,45 @@ background=
 character=Narrator
 dialogue<<
 The following afternoon, residents gather inside the San Isidro Community Hall.
+>>DIALOGUE
+next=S05_LINE2
+[/NODE]
 
-At the front stands Adrian Cruz, the company's representative. Beside the officials is Mayor Roberto Salcedo. Elias Navarro, a local environmental advocate, sits among the residents.
+[NODE]
+id=S05_LINE2
+background=
+character=Narrator
+dialogue<<
+At the front stands Adrian Cruz, the company's representative.
+>>DIALOGUE
+next=S05_LINE3
+[/NODE]
 
+[NODE]
+id=S05_LINE3
+background=
+character=Narrator
+dialogue<<
+Beside the officials is Mayor Roberto Salcedo.
+>>DIALOGUE
+next=S05_LINE4
+[/NODE]
+
+[NODE]
+id=S05_LINE4
+background=
+character=Narrator
+dialogue<<
+Elias Navarro, a local environmental advocate, sits among the residents.
+>>DIALOGUE
+next=S05_LINE5
+[/NODE]
+
+[NODE]
+id=S05_LINE5
+background=
+character=Narrator
+dialogue<<
 Mika finds two empty seats near the aisle.
 >>DIALOGUE
 next=S06
@@ -277,12 +311,46 @@ background=
 character=Adrian Cruz
 dialogue<<
 "Thank you for giving us the opportunity to present our proposal."
+>>DIALOGUE
+next=S06_LINE2
+[/NODE]
 
+[NODE]
+id=S06_LINE2
+background=
+character=Adrian Cruz
+dialogue<<
 "Our data center would store and process digital information used by online services, businesses, and institutions."
+>>DIALOGUE
+next=S06_LINE3
+[/NODE]
 
+[NODE]
+id=S06_LINE3
+background=
+character=Adrian Cruz
+dialogue<<
 "The project could create construction and technical jobs, increase local investment, and improve supporting infrastructure."
+>>DIALOGUE
+next=S06_LINE4
+[/NODE]
 
-"We also recognize that a facility like this requires substantial resources. Our proposal includes cooling systems, a reliable electricity supply, and environmental management measures."
+[NODE]
+id=S06_LINE4
+background=
+character=Adrian Cruz
+dialogue<<
+"We also recognize that a facility like this requires substantial resources.
+>>DIALOGUE
+next=S06_LINE5
+[/NODE]
+
+[NODE]
+id=S06_LINE5
+background=
+character=Adrian Cruz
+dialogue<<
+Our proposal includes cooling systems, a reliable electricity supply, and environmental management measures."
 >>DIALOGUE
 next=S06_D2
 [/NODE]
@@ -303,9 +371,25 @@ background=
 character=Elias Navarro
 dialogue<<
 "Nobody here is saying that technology has no value. We use it every day."
+>>DIALOGUE
+next=S07_LINE2
+[/NODE]
 
+[NODE]
+id=S07_LINE2
+background=
+character=Elias Navarro
+dialogue<<
 "But a data center does not exist in the cloud. It occupies land, consumes electricity, produces heat, and may require water for cooling."
+>>DIALOGUE
+next=S07_LINE3
+[/NODE]
 
+[NODE]
+id=S07_LINE3
+background=
+character=Elias Navarro
+dialogue<<
 "Our town already experiences dry periods. Before we welcome a project of this scale, we need to know what it will demand from the resources we share."
 >>DIALOGUE
 next=S07_D2
@@ -337,7 +421,15 @@ background=
 character=Mayor Roberto Salcedo
 dialogue<<
 "Both the potential benefits and the concerns deserve serious consideration."
+>>DIALOGUE
+next=S08_LINE2
+[/NODE]
 
+[NODE]
+id=S08_LINE2
+background=
+character=Mayor Roberto Salcedo
+dialogue<<
 "The proposal has not received final approval. The local government must evaluate the available documents and hear from the community."
 >>DIALOGUE
 next=S08_D2
@@ -452,7 +544,15 @@ background=
 character=Narrator
 dialogue<<
 That evening, the protagonist reviews the public project summary.
+>>DIALOGUE
+next=S10_LINE2
+[/NODE]
 
+[NODE]
+id=S10_LINE2
+background=
+character=Narrator
+dialogue<<
 The document describes the facility and its expected benefits. It also refers to technical appendices that are not attached.
 >>DIALOGUE
 next=S10_D2
@@ -464,7 +564,15 @@ background=
 character=Protagonist
 dialogue<<
 "I have a summary, but not enough detail to evaluate the claims."
+>>DIALOGUE
+next=S10_D2_LINE2
+[/NODE]
 
+[NODE]
+id=S10_D2_LINE2
+background=
+character=Protagonist
+dialogue<<
 "Before I decide whether this project is good or bad, I need to understand what the numbers actually mean."
 >>DIALOGUE
 next=S11
@@ -476,9 +584,25 @@ background=
 character=Narrator
 dialogue<<
 A data center houses computer servers that store, process, and transmit information.
+>>DIALOGUE
+next=S11_LINE2
+[/NODE]
 
+[NODE]
+id=S11_LINE2
+background=
+character=Narrator
+dialogue<<
 Those servers use electricity and generate heat. Cooling systems help keep equipment within safe operating temperatures.
+>>DIALOGUE
+next=S11_LINE3
+[/NODE]
 
+[NODE]
+id=S11_LINE3
+background=
+character=Narrator
+dialogue<<
 Different designs have different resource requirements. The impact cannot be judged from the words "data center" alone.
 >>DIALOGUE
 
@@ -513,7 +637,15 @@ background=
 character=Narrator
 dialogue<<
 The protagonist reads about cooling systems.
+>>DIALOGUE
+next=S12_WATER_LINE2
+[/NODE]
 
+[NODE]
+id=S12_WATER_LINE2
+background=
+character=Narrator
+dialogue<<
 Some facilities use air-based cooling. Others use water-based systems, and some use a combination depending on climate and design.
 >>DIALOGUE
 next=S12_WATER_D2
@@ -525,9 +657,25 @@ background=
 character=Protagonist
 dialogue<<
 "Water use isn't just one number. I need to know the cooling design, the source of the water, and how much is consumed rather than returned."
+>>DIALOGUE
+next=S12_WATER_D2_LINE2
+[/NODE]
 
+[NODE]
+id=S12_WATER_D2_LINE2
+background=
+character=Protagonist
+dialogue<<
 A useful measure is water usage effectiveness, or WUE. It relates water consumption to the facility's IT energy use.
+>>DIALOGUE
+next=S12_WATER_D2_LINE3
+[/NODE]
 
+[NODE]
+id=S12_WATER_D2_LINE3
+background=
+character=Protagonist
+dialogue<<
 A credible assessment should explain its assumptions, expected seasonal demand, and whether the source competes with household or agricultural needs.
 >>DIALOGUE
 next=S13
@@ -539,7 +687,15 @@ background=
 character=Narrator
 dialogue<<
 The protagonist examines the facility's projected electricity demand.
+>>DIALOGUE
+next=S12_POWER_LINE2
+[/NODE]
 
+[NODE]
+id=S12_POWER_LINE2
+background=
+character=Narrator
+dialogue<<
 Servers need a continuous power supply. Cooling equipment also uses electricity, and backup generators may operate during outages or testing.
 >>DIALOGUE
 next=S12_POWER_D2
@@ -551,9 +707,35 @@ background=
 character=Protagonist
 dialogue<<
 "I should ask how much power the facility needs, where that power comes from, and what happens during peak demand."
+>>DIALOGUE
+next=S12_POWER_D2_LINE2
+[/NODE]
 
-Power usage effectiveness, or PUE, compares a data center's total energy use with the energy used by its IT equipment. It can help describe efficiency, but it does not by itself reveal the facility's total impact on the local grid.
+[NODE]
+id=S12_POWER_D2_LINE2
+background=
+character=Protagonist
+dialogue<<
+Power usage effectiveness, or PUE, compares a data center's total energy use with the energy used by its IT equipment.
+>>DIALOGUE
+next=S12_POWER_D2_LINE3
+[/NODE]
 
+[NODE]
+id=S12_POWER_D2_LINE3
+background=
+character=Protagonist
+dialogue<<
+It can help describe efficiency, but it does not by itself reveal the facility's total impact on the local grid.
+>>DIALOGUE
+next=S12_POWER_D2_LINE4
+[/NODE]
+
+[NODE]
+id=S12_POWER_D2_LINE4
+background=
+character=Protagonist
+dialogue<<
 The assessment should also explain backup systems, emissions controls, and expected demand over time.
 >>DIALOGUE
 next=S13
@@ -565,7 +747,15 @@ background=
 character=Narrator
 dialogue<<
 The proposed site is near a forested area.
+>>DIALOGUE
+next=S12_ECO_LINE2
+[/NODE]
 
+[NODE]
+id=S12_ECO_LINE2
+background=
+character=Narrator
+dialogue<<
 The protagonist reads about environmental impact assessments and baseline studies.
 >>DIALOGUE
 next=S12_ECO_D2
@@ -577,9 +767,25 @@ background=
 character=Protagonist
 dialogue<<
 "To measure change, we need to know what the site is like before construction."
+>>DIALOGUE
+next=S12_ECO_D2_LINE2
+[/NODE]
 
+[NODE]
+id=S12_ECO_D2_LINE2
+background=
+character=Protagonist
+dialogue<<
 A proper review should consider habitats, drainage, noise, construction traffic, vegetation removal, and nearby residents.
+>>DIALOGUE
+next=S12_ECO_D2_LINE3
+[/NODE]
 
+[NODE]
+id=S12_ECO_D2_LINE3
+background=
+character=Protagonist
+dialogue<<
 Mitigation measures matter, but they should be specific and measurable. A promise to "protect nature" is difficult to evaluate without clear standards and monitoring.
 >>DIALOGUE
 next=S13
@@ -774,13 +980,37 @@ background=
 character=Narrator
 dialogue<<
 The protagonist organizes the findings into three groups.
+>>DIALOGUE
+next=S16_LINE2
+[/NODE]
 
+[NODE]
+id=S16_LINE2
+background=
+character=Narrator
+dialogue<<
 CONFIRMED:
 The facility will require land, electricity, cooling, and supporting infrastructure.
+>>DIALOGUE
+next=S16_LINE3
+[/NODE]
 
+[NODE]
+id=S16_LINE3
+background=
+character=Narrator
+dialogue<<
 PROJECTED:
 The company has estimates for resource use and proposed environmental measures.
+>>DIALOGUE
+next=S16_LINE4
+[/NODE]
 
+[NODE]
+id=S16_LINE4
+background=
+character=Narrator
+dialogue<<
 UNRESOLVED:
 The public materials do not yet provide enough detail to independently verify every estimate or guarantee that safeguards will be effective.
 >>DIALOGUE
@@ -913,9 +1143,35 @@ background=
 character=Protagonist
 dialogue<<
 "A data center can provide real economic and technological benefits. It can also place demands on water, electricity, land, and local infrastructure."
+>>DIALOGUE
+next=S19_D2_LINE2
+[/NODE]
 
-"The information currently available does not establish that severe environmental damage is inevitable. But it also does not give the community enough detail to independently verify every important claim."
+[NODE]
+id=S19_D2_LINE2
+background=
+character=Protagonist
+dialogue<<
+"The information currently available does not establish that severe environmental damage is inevitable.
+>>DIALOGUE
+next=S19_D2_LINE3
+[/NODE]
 
+[NODE]
+id=S19_D2_LINE3
+background=
+character=Protagonist
+dialogue<<
+But it also does not give the community enough detail to independently verify every important claim."
+>>DIALOGUE
+next=S19_D2_LINE4
+[/NODE]
+
+[NODE]
+id=S19_D2_LINE4
+background=
+character=Protagonist
+dialogue<<
 "We should distinguish an estimate from a measured result, a proposed safeguard from an enforceable requirement, and a company's assurance from independent monitoring."
 >>DIALOGUE
 next=S19_D3
@@ -957,9 +1213,55 @@ background=
 character=Protagonist
 dialogue<<
 The room grows quiet.
+>>DIALOGUE
+next=S20_LINE2
+[/NODE]
 
-The protagonist knows that each option carries consequences. Rejecting the proposal may cost the town potential jobs and investment. Allowing construction may expose residents and the environment to risks that have not been fully evaluated. Releasing restricted material could draw attention to unanswered questions, but may also violate the rules that protect confidential records.
+[NODE]
+id=S20_LINE2
+background=
+character=Protagonist
+dialogue<<
+The protagonist knows that each option carries consequences.
+>>DIALOGUE
+next=S20_LINE3
+[/NODE]
 
+[NODE]
+id=S20_LINE3
+background=
+character=Protagonist
+dialogue<<
+Rejecting the proposal may cost the town potential jobs and investment.
+>>DIALOGUE
+next=S20_LINE4
+[/NODE]
+
+[NODE]
+id=S20_LINE4
+background=
+character=Protagonist
+dialogue<<
+Allowing construction may expose residents and the environment to risks that have not been fully evaluated.
+>>DIALOGUE
+next=S20_LINE5
+[/NODE]
+
+[NODE]
+id=S20_LINE5
+background=
+character=Protagonist
+dialogue<<
+Releasing restricted material could draw attention to unanswered questions, but may also violate the rules that protect confidential records.
+>>DIALOGUE
+next=S20_LINE6
+[/NODE]
+
+[NODE]
+id=S20_LINE6
+background=
+character=Protagonist
+dialogue<<
 What should San Isidro do?
 >>DIALOGUE
 
@@ -1044,12 +1346,36 @@ background=
 character=Narrator
 dialogue<<
 The protagonist's imprisonment becomes a warning: public interest does not make every method responsible.
+>>DIALOGUE
+next=E03_D6_LINE2
+[/NODE]
 
+[NODE]
+id=E03_D6_LINE2
+background=
+character=Narrator
+dialogue<<
 The town still needs transparency, evidence, and environmental accountability. But the person who tried to demand them can no longer take part in the decision.
+>>DIALOGUE
+next=E03_D6_LINE3
+[/NODE]
 
+[NODE]
+id=E03_D6_LINE3
+background=
+character=Narrator
+dialogue<<
 ENDING: THE PRICE OF EXPOSURE
 TRAP ENDING — IMPRISONMENT
+>>DIALOGUE
+next=E03_D6_LINE4
+[/NODE]
 
+[NODE]
+id=E03_D6_LINE4
+background=
+character=Narrator
+dialogue<<
 THE END
 >>DIALOGUE
 [/NODE]
@@ -1060,16 +1386,76 @@ background=
 character=Narrator
 dialogue<<
 The local government accepts the company's proposed safeguards and allows construction to proceed.
+>>DIALOGUE
+next=E02_LINE2
+[/NODE]
 
+[NODE]
+id=E02_LINE2
+background=
+character=Narrator
+dialogue<<
 The company begins clearing the site and building access roads. New jobs become available, and some residents welcome the investment.
+>>DIALOGUE
+next=E02_LINE3
+[/NODE]
 
+[NODE]
+id=E02_LINE3
+background=
+character=Narrator
+dialogue<<
 But the monitoring conditions are broad, public reporting is limited, and the resource-use figures are not independently reviewed before operations begin.
+>>DIALOGUE
+next=E02_LINE4
+[/NODE]
 
-Months later, during a dry season, nearby residents report pressure on the local water supply. The company states that its operations remain within its projected limits, but the community has little access to the data needed to verify that claim.
+[NODE]
+id=E02_LINE4
+background=
+character=Narrator
+dialogue<<
+Months later, during a dry season, nearby residents report pressure on the local water supply.
+>>DIALOGUE
+next=E02_LINE5
+[/NODE]
 
+[NODE]
+id=E02_LINE5
+background=
+character=Narrator
+dialogue<<
+The company states that its operations remain within its projected limits, but the community has little access to the data needed to verify that claim.
+>>DIALOGUE
+next=E02_LINE6
+[/NODE]
+
+[NODE]
+id=E02_LINE6
+background=
+character=Narrator
+dialogue<<
 Backup power testing also raises concerns about noise and emissions.
+>>DIALOGUE
+next=E02_LINE7
+[/NODE]
 
-None of these reports alone proves that the data center caused every problem. Yet the town has no strong monitoring system to determine what is happening or require timely corrective action.
+[NODE]
+id=E02_LINE7
+background=
+character=Narrator
+dialogue<<
+None of these reports alone proves that the data center caused every problem.
+>>DIALOGUE
+next=E02_LINE8
+[/NODE]
+
+[NODE]
+id=E02_LINE8
+background=
+character=Narrator
+dialogue<<
+Yet the town has no strong monitoring system to determine what is happening or require timely corrective action.
 >>DIALOGUE
 next=E02_FINAL
 [/NODE]
@@ -1130,12 +1516,36 @@ background=
 character=Narrator
 dialogue<<
 San Isidro gains investment and employment, but the community struggles to hold the project accountable.
+>>DIALOGUE
+next=E02_FINAL_D6_LINE2
+[/NODE]
 
+[NODE]
+id=E02_FINAL_D6_LINE2
+background=
+character=Narrator
+dialogue<<
 Development continues. So do the unanswered questions.
+>>DIALOGUE
+next=E02_FINAL_D6_LINE3
+[/NODE]
 
+[NODE]
+id=E02_FINAL_D6_LINE3
+background=
+character=Narrator
+dialogue<<
 ENDING: THE PROMISE OF PROGRESS
 BAD ENDING — UNCHECKED DEVELOPMENT
+>>DIALOGUE
+next=E02_FINAL_D6_LINE4
+[/NODE]
 
+[NODE]
+id=E02_FINAL_D6_LINE4
+background=
+character=Narrator
+dialogue<<
 THE END
 >>DIALOGUE
 [/NODE]
@@ -1146,7 +1556,15 @@ background=
 character=Mayor Roberto Salcedo
 dialogue<<
 "After reviewing the presentation and the public comments, the council has decided not to approve the current proposal."
+>>DIALOGUE
+next=E01_LINE2
+[/NODE]
 
+[NODE]
+id=E01_LINE2
+background=
+character=Mayor Roberto Salcedo
+dialogue<<
 "The company may submit a new proposal in the future, but it must first provide complete and independently verifiable information about water demand, electricity requirements, site impacts, and enforceable environmental safeguards."
 >>DIALOGUE
 next=E01_D2
@@ -1258,14 +1676,46 @@ background=
 character=Narrator
 dialogue<<
 San Isidro rejects the current data center proposal.
+>>DIALOGUE
+next=E01_FINAL_D8_LINE2
+[/NODE]
 
+[NODE]
+id=E01_FINAL_D8_LINE2
+background=
+character=Narrator
+dialogue<<
 The decision does not solve every challenge the town faces. But it protects the community from committing to a project before its most important questions have been answered.
+>>DIALOGUE
+next=E01_FINAL_D8_LINE3
+[/NODE]
 
+[NODE]
+id=E01_FINAL_D8_LINE3
+background=
+character=Narrator
+dialogue<<
 The forest remains standing. The town has time to consider a future that does not require sacrificing the resources on which its people depend.
+>>DIALOGUE
+next=E01_FINAL_D8_LINE4
+[/NODE]
 
+[NODE]
+id=E01_FINAL_D8_LINE4
+background=
+character=Narrator
+dialogue<<
 ENDING: A DECISION TO PROTECT
 GOOD ENDING — COMMUNITY REJECTION
+>>DIALOGUE
+next=E01_FINAL_D8_LINE5
+[/NODE]
 
+[NODE]
+id=E01_FINAL_D8_LINE5
+background=
+character=Narrator
+dialogue<<
 THE END
 >>DIALOGUE
 [/NODE]
@@ -1276,13 +1726,45 @@ background=
 character=Protagonist
 dialogue<<
 The records clerk steps away from the municipal office desk. An unattended terminal remains logged in to an internal records folder.
+>>DIALOGUE
+next=S_TRAP_OFFICE_LINE2
+[/NODE]
 
+[NODE]
+id=S_TRAP_OFFICE_LINE2
+background=
+character=Protagonist
+dialogue<<
 A warning on the screen reads: RESTRICTED WORKING MATERIALS — NOT FOR PUBLIC DISTRIBUTION.
+>>DIALOGUE
+next=S_TRAP_OFFICE_LINE3
+[/NODE]
 
+[NODE]
+id=S_TRAP_OFFICE_LINE3
+background=
+character=Protagonist
+dialogue<<
 The annex appears to contain the missing figures. It also includes staff names, contact details, and preliminary estimates.
+>>DIALOGUE
+next=S_TRAP_OFFICE_LINE4
+[/NODE]
 
+[NODE]
+id=S_TRAP_OFFICE_LINE4
+background=
+character=Protagonist
+dialogue<<
 I know the folder is restricted. I could close it and request the redacted version through the proper process. Instead, I decide to copy the file before anyone returns.
+>>DIALOGUE
+next=S_TRAP_OFFICE_LINE5
+[/NODE]
 
+[NODE]
+id=S_TRAP_OFFICE_LINE5
+background=
+character=Protagonist
+dialogue<<
 I tell myself that the public deserves to see what is being discussed, even though I do not have permission to access or release this material.
 >>DIALOGUE
 next=S_TRAP_02
@@ -1294,11 +1776,35 @@ background=
 character=Protagonist
 dialogue<<
 The hearing has ended, but the questions raised during the presentation remain unresolved.
+>>DIALOGUE
+next=S_TRAP_HEARING_LINE2
+[/NODE]
 
+[NODE]
+id=S_TRAP_HEARING_LINE2
+background=
+character=Protagonist
+dialogue<<
 The restricted, unredacted working annex is still in the protagonist's possession. It contains preliminary estimates as well as staff names and personal contact details.
+>>DIALOGUE
+next=S_TRAP_HEARING_LINE3
+[/NODE]
 
+[NODE]
+id=S_TRAP_HEARING_LINE3
+background=
+character=Protagonist
+dialogue<<
 I know the annex has not been cleared for public release. I could submit a formal request for the redacted version and challenge any delay through the proper process.
+>>DIALOGUE
+next=S_TRAP_HEARING_LINE4
+[/NODE]
 
+[NODE]
+id=S_TRAP_HEARING_LINE4
+background=
+character=Protagonist
+dialogue<<
 Instead, I decide to publish the entire file immediately to force public attention, even though doing so exposes information that does not belong in the public record.
 >>DIALOGUE
 next=S_TRAP_02
@@ -1310,15 +1816,85 @@ background=
 character=Narrator
 dialogue<<
 The restricted annex is published online without redaction or independent verification.
+>>DIALOGUE
+next=S_TRAP_02_LINE2
+[/NODE]
 
+[NODE]
+id=S_TRAP_02_LINE2
+background=
+character=Narrator
+dialogue<<
 The post spreads quickly. Some residents praise the disclosure. Others notice that private employee information has also been exposed.
+>>DIALOGUE
+next=S_TRAP_02_LINE3
+[/NODE]
 
-The company reports the incident. Investigators trace the disclosure through access records and the account used to distribute the file. The evidence connects the unauthorized access or release to the protagonist, who knew the material had not been cleared for public distribution.
+[NODE]
+id=S_TRAP_02_LINE3
+background=
+character=Narrator
+dialogue<<
+The company reports the incident.
+>>DIALOGUE
+next=S_TRAP_02_LINE4
+[/NODE]
 
-The protagonist's original questions about water, electricity, and environmental safeguards are pushed aside. The investigation now concerns the unauthorized access and disclosure of protected records.
+[NODE]
+id=S_TRAP_02_LINE4
+background=
+character=Narrator
+dialogue<<
+Investigators trace the disclosure through access records and the account used to distribute the file.
+>>DIALOGUE
+next=S_TRAP_02_LINE5
+[/NODE]
 
+[NODE]
+id=S_TRAP_02_LINE5
+background=
+character=Narrator
+dialogue<<
+The evidence connects the unauthorized access or release to the protagonist, who knew the material had not been cleared for public distribution.
+>>DIALOGUE
+next=S_TRAP_02_LINE6
+[/NODE]
+
+[NODE]
+id=S_TRAP_02_LINE6
+background=
+character=Narrator
+dialogue<<
+The protagonist's original questions about water, electricity, and environmental safeguards are pushed aside.
+>>DIALOGUE
+next=S_TRAP_02_LINE7
+[/NODE]
+
+[NODE]
+id=S_TRAP_02_LINE7
+background=
+character=Narrator
+dialogue<<
+The investigation now concerns the unauthorized access and disclosure of protected records.
+>>DIALOGUE
+next=S_TRAP_02_LINE8
+[/NODE]
+
+[NODE]
+id=S_TRAP_02_LINE8
+background=
+character=Narrator
+dialogue<<
 Months later, after legal proceedings, the protagonist is sentenced to imprisonment.
+>>DIALOGUE
+next=S_TRAP_02_LINE9
+[/NODE]
 
+[NODE]
+id=S_TRAP_02_LINE9
+background=
+character=Narrator
+dialogue<<
 The town is left with the same unanswered environmental questions, while Mika waits outside the prison gate.
 >>DIALOGUE
 next=E03

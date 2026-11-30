@@ -4,37 +4,51 @@ import java.util.ArrayList;
 
 public class GameState {
     private String currentSceneId;
-    private ArrayList<String> evidenceCollected=new ArrayList<>(), decisionsMade=new ArrayList<>();
+    private String playerName = "Protagonist";
+    private ArrayList<String> evidenceCollected = new ArrayList<>(),
+            decisionsMade = new ArrayList<>();
 
-    public GameState(String start){
-        currentSceneId=start;
+    public GameState(String start) {
+        currentSceneId = start;
     }
-    
-    public String getCurrentSceneId(){
+
+    public String getCurrentSceneId() {
         return currentSceneId;
     }
 
-    public void setCurrentSceneId(String id){
-        currentSceneId=id;
+    public void setCurrentSceneId(String id) {
+        currentSceneId = id;
     }
 
-    public void addEvidence(String id){
-        if(!evidenceCollected.contains(id)){
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public void setPlayerName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            playerName = "Protagonist";
+        } else {
+            playerName = name.trim();
+        }
+    }
+
+    public void addEvidence(String id) {
+        if (!evidenceCollected.contains(id)) {
             evidenceCollected.add(id);
         }
     }
 
-    public boolean hasEvidence(String id){
+    public boolean hasEvidence(String id) {
         return evidenceCollected.contains(id);
     }
 
-    public void addDecision(String id){
-        if(!decisionsMade.contains(id)){
+    public void addDecision(String id) {
+        if (!decisionsMade.contains(id)) {
             decisionsMade.add(id);
         }
     }
-    
-    public boolean hasDecision(String id){
+
+    public boolean hasDecision(String id) {
         return decisionsMade.contains(id);
     }
 }

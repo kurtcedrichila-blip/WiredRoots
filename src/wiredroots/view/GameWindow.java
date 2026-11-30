@@ -108,7 +108,7 @@ public class GameWindow extends JFrame {
 
         // Display the protagonist's selected response without changing scenes.
         if (controller.hasPendingChoiceResponse()) {
-            characterLabel.setText("Protagonist");
+            characterLabel.setText(controller.getPlayerName());
             dialogueArea.setText(controller.getPendingChoiceDialogue());
             dialogueArea.setCaretPosition(0);
 
@@ -121,6 +121,8 @@ public class GameWindow extends JFrame {
 
             if (characterName == null || characterName.isEmpty()) {
                 characterName = "Narrator";
+            } else if (characterName.equals("Protagonist")) {
+                characterName = controller.getPlayerName();
             }
 
             characterLabel.setText(characterName);
@@ -141,7 +143,15 @@ public class GameWindow extends JFrame {
                     choiceButton.setAlignmentX(Component.LEFT_ALIGNMENT);
 
                     choiceButton.addActionListener(e -> {
+                        StoryNode selectedScene = controller.getCurrentScene();
+                        boolean isGenderSelection =
+                            selectedScene != null
+                            && selectedScene.getSceneId().equals("S01_SELECT");
+
                         if (controller.selectChoice(choiceIndex)) {
+                            if (isGenderSelection) {
+                                askForPlayerName();
+                            }
                             displayCurrentScene();
                         }
                     });
@@ -166,6 +176,18 @@ public class GameWindow extends JFrame {
         choicesPanel.revalidate();
         choicesPanel.repaint();
         backgroundPanel.repaint();
+    }
+
+    private void askForPlayerName() {
+        String enteredName = JOptionPane.showInputDialog(
+            this,
+            "What would you like your character to be called?",
+            "Choose Your Name",
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        // Canceling or submitting a blank name keeps the default display name.
+        controller.setPlayerName(enteredName);
     }
 
     private class BackgroundPanel extends JPanel {

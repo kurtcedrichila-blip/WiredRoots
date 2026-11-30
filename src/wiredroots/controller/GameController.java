@@ -24,6 +24,14 @@ public class GameController {
         return storyData.getScene(gameState.getCurrentSceneId());
     }
 
+    public String getPlayerName() {
+        return gameState.getPlayerName();
+    }
+
+    public void setPlayerName(String name) {
+        gameState.setPlayerName(name);
+    }
+
     public boolean hasPendingChoiceResponse() {
         return pendingDestinationId != null;
     }

@@ -11,6 +11,8 @@ public class StoryLoader {
     public static StoryData load(String filePath) throws IOException {
         StoryData storyData = new StoryData();
         NodeBuilder currentNode = null;
+        ChoiceBuilder currentChoice = null;
+        StringBuilder activeDialogue = null;
         boolean readingDialogue = false;
         int dialogueLineCount = 0;
         int lineNumber = 0;
@@ -36,7 +38,9 @@ public class StoryLoader {
                     }
 
                     currentNode = new NodeBuilder();
+                    currentChoice = null;
                     readingDialogue = false;
+                    activeDialogue = null;
                     dialogueLineCount = 0;
                     continue;
                 }
@@ -44,19 +48,25 @@ public class StoryLoader {
                 if (readingDialogue) {
                     if (trimmed.equals(">>DIALOGUE")) {
                         readingDialogue = false;
+                        activeDialogue = null;
                         continue;
                     }
 
                     if (dialogueLineCount > 0) {
-                        currentNode.dialogue.append('\n');
+                        activeDialogue.append('\n');
                     }
 
-                    currentNode.dialogue.append(line);
+                    activeDialogue.append(line);
                     dialogueLineCount++;
                     continue;
                 }
 
                 if (trimmed.equals("[/NODE]")) {
+                    if (currentChoice != null) {
+                        throw formatError(lineNumber,
+                                "Choice block was not closed with [/CHOICE].");
+                    }
+
                     addNode(storyData, currentNode, lineNumber);
                     loadedNodeCount++;
                     currentNode = null;
@@ -67,13 +77,44 @@ public class StoryLoader {
                     continue;
                 }
 
-                if (trimmed.equals("dialogue<<")) {
-                    if (currentNode.dialogueStarted) {
+                if (trimmed.equals("[CHOICE]")) {
+                    if (currentChoice != null) {
                         throw formatError(lineNumber,
-                                "A scene can only have one dialogue block.");
+                                "Choice blocks cannot be nested.");
                     }
-                    currentNode.dialogueStarted = true;
+                    currentChoice = new ChoiceBuilder();
+                    continue;
+                }
+
+                if (trimmed.equals("[/CHOICE]")) {
+                    if (currentChoice == null) {
+                        throw formatError(lineNumber,
+                                "[/CHOICE] found without [CHOICE].");
+                    }
+                    addChoice(currentNode, currentChoice, lineNumber);
+                    currentChoice = null;
+                    continue;
+                }
+
+                if (trimmed.equals("dialogue<<")) {
+                    if (currentChoice != null) {
+                        if (currentChoice.dialogueStarted) {
+                            throw formatError(lineNumber,
+                                    "A choice can only have one dialogue block.");
+                        }
+                        currentChoice.dialogueStarted = true;
+                        activeDialogue = currentChoice.dialogue;
+                    } else {
+                        if (currentNode.dialogueStarted) {
+                            throw formatError(lineNumber,
+                                    "A scene can only have one dialogue block.");
+                        }
+                        currentNode.dialogueStarted = true;
+                        activeDialogue = currentNode.dialogue;
+                    }
+
                     readingDialogue = true;
+                    dialogueLineCount = 0;
                     continue;
                 }
 
@@ -85,6 +126,35 @@ public class StoryLoader {
 
                 String key = trimmed.substring(0, equalsIndex).trim();
                 String value = trimmed.substring(equalsIndex + 1).trim();
+
+                if (currentChoice != null) {
+                    if (key.equals("label")) {
+                        if (currentChoice.labelSeen) {
+                            throw formatError(lineNumber,
+                                    "Duplicate choice label property.");
+                        }
+                        currentChoice.labelSeen = true;
+                        currentChoice.label = value;
+                    } else if (key.equals("destination")) {
+                        if (currentChoice.destinationSeen) {
+                            throw formatError(lineNumber,
+                                    "Duplicate choice destination property.");
+                        }
+                        currentChoice.destinationSeen = true;
+                        currentChoice.destination = value;
+                    } else if (key.equals("decision")) {
+                        if (currentChoice.decisionSeen) {
+                            throw formatError(lineNumber,
+                                    "Duplicate choice decision property.");
+                        }
+                        currentChoice.decisionSeen = true;
+                        currentChoice.decision = value;
+                    } else {
+                        throw formatError(lineNumber,
+                                "Unknown choice property: " + key);
+                    }
+                    continue;
+                }
 
                 if (key.equals("id")) {
                     if (currentNode.idSeen) {
@@ -117,7 +187,7 @@ public class StoryLoader {
                     currentNode.nextSceneId = value.isEmpty() ? null : value;
 
                 } else if (key.equals("choice")) {
-                    addChoice(currentNode, value, lineNumber);
+                    addLegacyChoice(currentNode, value, lineNumber);
 
                 } else {
                     throw formatError(lineNumber,
@@ -131,6 +201,11 @@ public class StoryLoader {
                     "Dialogue block was not closed with >>DIALOGUE.");
         }
 
+        if (currentChoice != null) {
+            throw formatError(lineNumber,
+                    "Choice block was not closed with [/CHOICE].");
+        }
+
         if (currentNode != null) {
             throw formatError(lineNumber,
                     "Scene block was not closed with [/NODE].");
@@ -141,9 +216,7 @@ public class StoryLoader {
                     "Story file does not contain any [NODE] blocks.");
         }
 
-        // Check every automatic and choice destination after all nodes exist.
         storyData.validateDestinations();
-
         return storyData;
     }
 
@@ -193,13 +266,45 @@ public class StoryLoader {
     }
 
     private static void addChoice(
+            NodeBuilder node, ChoiceBuilder choice, int lineNumber) {
+
+        if (!choice.labelSeen || choice.label.isEmpty()) {
+            throw formatError(lineNumber,
+                    "Every choice must have a non-empty label property.");
+        }
+
+        if (!choice.destinationSeen || choice.destination.isEmpty()) {
+            throw formatError(lineNumber,
+                    "Choice " + choice.label
+                    + " must have a non-empty destination property.");
+        }
+
+        if (!choice.dialogueStarted || choice.dialogue.toString().trim().isEmpty()) {
+            throw formatError(lineNumber,
+                    "Choice " + choice.label
+                    + " must contain a non-empty dialogue<< block.");
+        }
+
+        String decision = choice.decision;
+        if (decision != null && decision.trim().isEmpty()) {
+            decision = null;
+        }
+
+        node.choices.add(new Choice(
+                choice.label, choice.destination, decision,
+                choice.dialogue.toString()
+        ));
+    }
+
+    // Keeps older story files readable while the new format is adopted.
+    private static void addLegacyChoice(
             NodeBuilder builder, String value, int lineNumber) {
 
         String[] parts = value.split("\\|", -1);
 
         if (parts.length < 2 || parts.length > 3) {
             throw formatError(lineNumber,
-                    "Choice format must be text|destination|optionalDecisionId.");
+                    "Legacy choice format must be text|destination|optionalDecisionId.");
         }
 
         String choiceText = parts[0].trim();
@@ -215,9 +320,9 @@ public class StoryLoader {
             decisionId = null;
         }
 
-        builder.choices.add(
-                new Choice(choiceText, destinationId, decisionId)
-        );
+        builder.choices.add(new Choice(
+                choiceText, destinationId, decisionId, choiceText
+        ));
     }
 
     private static IllegalArgumentException formatError(
@@ -238,6 +343,17 @@ public class StoryLoader {
         private boolean backgroundSeen;
         private boolean characterSeen;
         private boolean nextSeen;
+        private boolean dialogueStarted;
+    }
+
+    private static class ChoiceBuilder {
+        private String label = "";
+        private String destination = "";
+        private String decision;
+        private StringBuilder dialogue = new StringBuilder();
+        private boolean labelSeen;
+        private boolean destinationSeen;
+        private boolean decisionSeen;
         private boolean dialogueStarted;
     }
 }

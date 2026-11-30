@@ -1,12 +1,9 @@
 # WIRED ROOTS — FINAL STORY
-# Format: compatible with the current StoryLoader.java
-# Each NODE must contain id, background, character, and one dialogue block.
-# A scene must use either next= OR one or more choice= properties, never both.
-# Empty background values are intentional where no matching asset is currently confirmed.
-#
+# Format: one speaker per scene; choices use [CHOICE] blocks with a separate protagonist response.
+# Each NODE contains one speaker's dialogue. A choice has a short label and a separate spoken response.
 # Four chapters | Short visual novel | Three endings
 # Main route: S01 -> S02 -> ... -> S20 -> one ending
-# Trap route: S13 -> S_TRAP_01 -> S_TRAP_02 -> E03
+# Trap routes: S13 -> S_TRAP_OFFICE -> S_TRAP_02 -> E03; S20 -> S_TRAP_HEARING -> S_TRAP_02 -> E03
 #
 # Choices mostly converge. Important choices test judgment, evidence handling,
 # environmental literacy, and respect for proper process.
@@ -36,8 +33,22 @@ character=Protagonist
 dialogue<<
 Before the journey begins, decide how the protagonist will be presented.
 >>DIALOGUE
-choice=Play as the male protagonist.|S01_MALE
-choice=Play as the female protagonist.|S01_FEMALE
+
+[CHOICE]
+label=Male protagonist
+destination=S01_MALE
+dialogue<<
+I would like to play as the male protagonist.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Female protagonist
+destination=S01_FEMALE
+dialogue<<
+I would like to play as the female protagonist.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -81,8 +92,16 @@ id=S02_P1
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
+
 >>DIALOGUE
-choice="Everything looks almost the same."|S02_P2
+
+[CHOICE]
+label=Comment on the town
+destination=S02_P2
+dialogue<<
+Everything looks almost the same.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -100,8 +119,16 @@ id=S02_P3
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
+
 >>DIALOGUE
-choice="Mika! It's been a while."|S02_P4
+
+[CHOICE]
+label=Greet Mika
+destination=S02_P4
+dialogue<<
+Mika! It's been a while.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -119,8 +146,16 @@ id=S02_P5
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
+
 >>DIALOGUE
-choice="College has been keeping me busy. What's been happening here?"|S02_P6
+
+[CHOICE]
+label=Ask about the town
+destination=S02_P6
+dialogue<<
+College has been keeping me busy. What's been happening here?
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -138,8 +173,16 @@ id=S02_P7
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
+
 >>DIALOGUE
-choice="A data center? Here?"|S03
+
+[CHOICE]
+label=React to the proposal
+destination=S03
+dialogue<<
+A data center? Here?
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -149,9 +192,30 @@ character=Mika Reyes
 dialogue<<
 "Some people see jobs and better infrastructure. Others worry about water, electricity, and the land around it."
 >>DIALOGUE
-choice="What's worrying the residents most?"|S04
-choice="What does the company promise to bring to town?"|S04
-choice="Has the project already been approved?"|S04
+
+[CHOICE]
+label=Ask about residents' concerns
+destination=S04
+dialogue<<
+What's worrying the residents most?
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Ask about promised benefits
+destination=S04
+dialogue<<
+What does the company promise to bring to town?
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Ask about approval status
+destination=S04
+dialogue<<
+Has the project already been approved?
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -171,8 +235,16 @@ id=S04_P1
 background=assets/backgrounds/Forest Entrance.png
 character=Protagonist
 dialogue<<
+
 >>DIALOGUE
-choice="I should hear the discussion before forming an opinion."|S04_M2
+
+[CHOICE]
+label=Hear the discussion first
+destination=S04_M2
+dialogue<<
+I should hear the discussion before forming an opinion.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -184,10 +256,6 @@ dialogue<<
 >>DIALOGUE
 next=S05
 [/NODE]
-
-# ============================================================
-# CHAPTER 2 — THE CONTROVERSY
-# ============================================================
 
 [NODE]
 id=S05
@@ -208,7 +276,6 @@ id=S06
 background=
 character=Adrian Cruz
 dialogue<<
-ADRIAN:
 "Thank you for giving us the opportunity to present our proposal."
 
 "Our data center would store and process digital information used by online services, businesses, and institutions."
@@ -216,8 +283,15 @@ ADRIAN:
 "The project could create construction and technical jobs, increase local investment, and improve supporting infrastructure."
 
 "We also recognize that a facility like this requires substantial resources. Our proposal includes cooling systems, a reliable electricity supply, and environmental management measures."
+>>DIALOGUE
+next=S06_D2
+[/NODE]
 
-PROTAGONIST (THOUGHT):
+[NODE]
+id=S06_D2
+background=
+character=Protagonist (Thought)
+dialogue<<
 "The benefits sound significant. But the resource requirements could be significant too."
 >>DIALOGUE
 next=S07
@@ -228,17 +302,30 @@ id=S07
 background=
 character=Elias Navarro
 dialogue<<
-ELIAS:
 "Nobody here is saying that technology has no value. We use it every day."
 
 "But a data center does not exist in the cloud. It occupies land, consumes electricity, produces heat, and may require water for cooling."
 
 "Our town already experiences dry periods. Before we welcome a project of this scale, we need to know what it will demand from the resources we share."
+>>DIALOGUE
+next=S07_D2
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=S07_D2
+background=
+character=Adrian Cruz
+dialogue<<
 "Those are reasonable questions. The company is prepared to discuss its plans."
+>>DIALOGUE
+next=S07_D3
+[/NODE]
 
-ELIAS:
+[NODE]
+id=S07_D3
+background=
+character=Elias Navarro
+dialogue<<
 "Then let's discuss actual figures and enforceable safeguards, not promises alone."
 >>DIALOGUE
 next=S08
@@ -249,61 +336,133 @@ id=S08
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-MAYOR SALCEDO:
 "Both the potential benefits and the concerns deserve serious consideration."
 
 "The proposal has not received final approval. The local government must evaluate the available documents and hear from the community."
+>>DIALOGUE
+next=S08_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S08_D2
+background=
+character=Protagonist
+dialogue<<
 "What information should we ask for first?"
+>>DIALOGUE
+next=S08_D3
+[/NODE]
 
-MIKA:
+[NODE]
+id=S08_D3
+background=
+character=Mika Reyes
+dialogue<<
 "That depends on what matters most to you. But don't settle for a confident presentation. Ask how the claims can be checked."
 >>DIALOGUE
-choice=Ask for the projected water demand and its source.|S09
-choice=Ask how the electricity demand will affect the local grid.|S09
-choice=Ask how the company will protect the forest and nearby communities.|S09
+
+[CHOICE]
+label=Ask about water demand
+destination=S09
+dialogue<<
+I'd like to know how much water the facility is expected to use and where that water will come from.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Ask about electricity demand
+destination=S09
+dialogue<<
+I'd like to understand how much electricity the facility will need and how that demand could affect the local power grid.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Ask about environmental safeguards
+destination=S09
+dialogue<<
+I'd like to know how the company plans to protect the forest, nearby habitats, and the people living around the proposed site.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
 id=S09
 background=
-character=Mika Reyes
+character=Narrator
 dialogue<<
 The meeting ends with more questions than answers.
+>>DIALOGUE
+next=S09_D2
+[/NODE]
 
-MIKA:
+[NODE]
+id=S09_D2
+background=
+character=Mika Reyes
+dialogue<<
 "I noticed something in the project summary. It refers to a supplementary technical report, but I didn't see it in the documents handed out."
+>>DIALOGUE
+next=S09_D3
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S09_D3
+background=
+character=Protagonist
+dialogue<<
 "Could it have been a separate attachment?"
+>>DIALOGUE
+next=S09_D4
+[/NODE]
 
-MIKA:
+[NODE]
+id=S09_D4
+background=
+character=Mika Reyes
+dialogue<<
 "Possibly. Or perhaps it hasn't been released with the public summary."
+>>DIALOGUE
+next=S09_D5
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S09_D5
+background=
+character=Protagonist
+dialogue<<
 "Then we shouldn't assume it was deliberately hidden. But we should find out whether it exists and what it says."
+>>DIALOGUE
+next=S09_D6
+[/NODE]
 
-MIKA:
+[NODE]
+id=S09_D6
+background=
+character=Mika Reyes
+dialogue<<
 "There's a public records desk at the municipal office. We can start there tomorrow."
 >>DIALOGUE
 next=S10
 [/NODE]
 
-# ============================================================
-# CHAPTER 3 — THE INVESTIGATION
-# ============================================================
-
 [NODE]
 id=S10
 background=
-character=Protagonist
+character=Narrator
 dialogue<<
 That evening, the protagonist reviews the public project summary.
 
 The document describes the facility and its expected benefits. It also refers to technical appendices that are not attached.
+>>DIALOGUE
+next=S10_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S10_D2
+background=
+character=Protagonist
+dialogue<<
 "I have a summary, but not enough detail to evaluate the claims."
 
 "Before I decide whether this project is good or bad, I need to understand what the numbers actually mean."
@@ -322,21 +481,49 @@ Those servers use electricity and generate heat. Cooling systems help keep equip
 
 Different designs have different resource requirements. The impact cannot be judged from the words "data center" alone.
 >>DIALOGUE
-choice=Investigate water use and cooling.|S12_WATER
-choice=Investigate electricity use and backup power.|S12_POWER
-choice=Investigate land use and the surrounding ecosystem.|S12_ECO
+
+[CHOICE]
+label=Investigate water and cooling
+destination=S12_WATER
+dialogue<<
+I want to investigate the facility's cooling design, its expected water consumption, and the source of that water.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Investigate electricity and backup power
+destination=S12_POWER
+dialogue<<
+I want to investigate the facility's electricity demand, its effect on the local grid, and its backup power systems.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Investigate land and ecosystems
+destination=S12_ECO
+dialogue<<
+I want to investigate how the proposed site could affect land, habitats, drainage, and nearby communities.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
 id=S12_WATER
 background=
-character=Protagonist
+character=Narrator
 dialogue<<
 The protagonist reads about cooling systems.
 
 Some facilities use air-based cooling. Others use water-based systems, and some use a combination depending on climate and design.
+>>DIALOGUE
+next=S12_WATER_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S12_WATER_D2
+background=
+character=Protagonist
+dialogue<<
 "Water use isn't just one number. I need to know the cooling design, the source of the water, and how much is consumed rather than returned."
 
 A useful measure is water usage effectiveness, or WUE. It relates water consumption to the facility's IT energy use.
@@ -349,13 +536,20 @@ next=S13
 [NODE]
 id=S12_POWER
 background=
-character=Protagonist
+character=Narrator
 dialogue<<
 The protagonist examines the facility's projected electricity demand.
 
 Servers need a continuous power supply. Cooling equipment also uses electricity, and backup generators may operate during outages or testing.
+>>DIALOGUE
+next=S12_POWER_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S12_POWER_D2
+background=
+character=Protagonist
+dialogue<<
 "I should ask how much power the facility needs, where that power comes from, and what happens during peak demand."
 
 Power usage effectiveness, or PUE, compares a data center's total energy use with the energy used by its IT equipment. It can help describe efficiency, but it does not by itself reveal the facility's total impact on the local grid.
@@ -368,13 +562,20 @@ next=S13
 [NODE]
 id=S12_ECO
 background=
-character=Protagonist
+character=Narrator
 dialogue<<
 The proposed site is near a forested area.
 
 The protagonist reads about environmental impact assessments and baseline studies.
+>>DIALOGUE
+next=S12_ECO_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S12_ECO_D2
+background=
+character=Protagonist
+dialogue<<
 "To measure change, we need to know what the site is like before construction."
 
 A proper review should consider habitats, drainage, noise, construction traffic, vegetation removal, and nearby residents.
@@ -387,47 +588,131 @@ next=S13
 [NODE]
 id=S13
 background=
-character=Mika Reyes
+character=Narrator
 dialogue<<
 At the municipal office, Mika speaks with a records clerk. The clerk confirms that a supplementary annex exists.
+>>DIALOGUE
+next=S13_D2
+[/NODE]
 
-CLERK:
+[NODE]
+id=S13_D2
+background=
+character=Records Clerk
+dialogue<<
 "The public version can be requested through the records process. Some internal working materials are restricted because they contain preliminary figures and personal information."
+>>DIALOGUE
+next=S13_D3
+[/NODE]
 
-MIKA:
+[NODE]
+id=S13_D3
+background=
+character=Mika Reyes
+dialogue<<
 "So there is more information. We just need to obtain the version we're allowed to review."
+>>DIALOGUE
+next=S13_D4
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S13_D4
+background=
+character=Protagonist
+dialogue<<
 "That may take time. The hearing is approaching."
+>>DIALOGUE
+next=S13_D5
+[/NODE]
 
-MIKA:
+[NODE]
+id=S13_D5
+background=
+character=Mika Reyes
+dialogue<<
 "We have to decide how to handle this."
 >>DIALOGUE
-choice=Submit a formal request for the public, redacted annex.|S14
-choice=Continue using the available public documents and clearly state what is missing.|S14
-choice=Open the restricted working folder on the unattended office terminal and copy the annex before anyone returns.|S_TRAP_01
+
+[CHOICE]
+label=Request the public annex
+destination=S14
+dialogue<<
+I think we should submit a formal request for the public, redacted annex and follow the records process.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Use available public documents
+destination=S14
+dialogue<<
+I think we should work with the documents already available and clearly explain which information is still missing.
+>>DIALOGUE
+[/CHOICE]
+
+[CHOICE]
+label=Copy the restricted annex
+destination=S_TRAP_OFFICE
+dialogue<<
+I will open the restricted working folder and copy the annex before anyone returns, even though I know it has not been cleared for public release.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
 id=S14
 background=
-character=Adrian Cruz
+character=Narrator
 dialogue<<
 The next day, the protagonist meets Adrian outside the community development office.
+>>DIALOGUE
+next=S14_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S14_D2
+background=
+character=Protagonist
+dialogue<<
 "I found a reference to a supplementary annex. Can the company provide the version intended for public review?"
+>>DIALOGUE
+next=S14_D3
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=S14_D3
+background=
+character=Adrian Cruz
+dialogue<<
 "I can ask our team to confirm which documents have been cleared for release. Some working drafts contain preliminary estimates that may change."
+>>DIALOGUE
+next=S14_D4
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S14_D4
+background=
+character=Protagonist
+dialogue<<
 "Then the public should be able to distinguish preliminary figures from final commitments."
+>>DIALOGUE
+next=S14_D5
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=S14_D5
+background=
+character=Adrian Cruz
+dialogue<<
 "That's fair. But please don't treat an unfinished estimate as proof of an actual impact."
+>>DIALOGUE
+next=S14_D6
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S14_D6
+background=
+character=Protagonist
+dialogue<<
 "I won't. I want to compare what is confirmed, what is projected, and what remains unanswered."
 >>DIALOGUE
 next=S15
@@ -438,19 +723,46 @@ id=S15
 background=
 character=Elias Navarro
 dialogue<<
-ELIAS:
 "I heard you're reviewing the technical side. What have you found?"
+>>DIALOGUE
+next=S15_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S15_D2
+background=
+character=Protagonist
+dialogue<<
 "Some important details still need clarification. But I can't honestly say the project will cause a specific amount of damage without reliable figures."
+>>DIALOGUE
+next=S15_D3
+[/NODE]
 
-ELIAS:
+[NODE]
+id=S15_D3
+background=
+character=Elias Navarro
+dialogue<<
 "I agree that we need evidence. But uncertainty should not automatically count in the company's favor either."
+>>DIALOGUE
+next=S15_D4
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S15_D4
+background=
+character=Protagonist
+dialogue<<
 "Then we should ask who carries the risk while the information is incomplete."
+>>DIALOGUE
+next=S15_D5
+[/NODE]
 
-ELIAS:
+[NODE]
+id=S15_D5
+background=
+character=Elias Navarro
+dialogue<<
 "Exactly. Residents depend on the same water, land, and power infrastructure. The company should explain how it will avoid placing those resources under unreasonable pressure."
 >>DIALOGUE
 next=S16
@@ -459,7 +771,7 @@ next=S16
 [NODE]
 id=S16
 background=
-character=Protagonist
+character=Narrator
 dialogue<<
 The protagonist organizes the findings into three groups.
 
@@ -471,8 +783,15 @@ The company has estimates for resource use and proposed environmental measures.
 
 UNRESOLVED:
 The public materials do not yet provide enough detail to independently verify every estimate or guarantee that safeguards will be effective.
+>>DIALOGUE
+next=S16_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S16_D2
+background=
+character=Protagonist
+dialogue<<
 "I need to present all three categories. If I exaggerate, people may dismiss the real concerns. If I ignore the gaps, the town may make a decision without understanding the risks."
 >>DIALOGUE
 next=S17
@@ -483,45 +802,96 @@ id=S17
 background=
 character=Mika Reyes
 dialogue<<
-MIKA:
 "Are you ready for the hearing?"
+>>DIALOGUE
+next=S17_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S17_D2
+background=
+character=Protagonist
+dialogue<<
 "Almost. I have to decide how to present the findings."
+>>DIALOGUE
+next=S17_D3
+[/NODE]
 
-MIKA:
+[NODE]
+id=S17_D3
+background=
+character=Mika Reyes
+dialogue<<
 "People may want a simple answer: build it or don't build it."
+>>DIALOGUE
+next=S17_D4
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S17_D4
+background=
+character=Protagonist
+dialogue<<
 "But the evidence isn't always simple. We can explain what is known, identify what is missing, and recommend what should happen next."
+>>DIALOGUE
+next=S17_D5
+[/NODE]
 
-MIKA:
+[NODE]
+id=S17_D5
+background=
+character=Mika Reyes
+dialogue<<
 "Then make sure the residents understand why those missing details matter."
 >>DIALOGUE
 next=S18
 [/NODE]
 
-# ============================================================
-# CHAPTER 4 — THE DECISION
-# ============================================================
-
 [NODE]
 id=S18
 background=
-character=Mayor Roberto Salcedo
+character=Narrator
 dialogue<<
 The community hall is full again.
+>>DIALOGUE
+next=S18_D2
+[/NODE]
 
-MAYOR SALCEDO:
+[NODE]
+id=S18_D2
+background=
+character=Mayor Roberto Salcedo
+dialogue<<
 "Today's hearing will consider the company's proposal, the residents' concerns, and the information gathered during the review."
+>>DIALOGUE
+next=S18_D3
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=S18_D3
+background=
+character=Adrian Cruz
+dialogue<<
 "We believe the project can bring employment and improve digital infrastructure. We are prepared to comply with the applicable environmental requirements."
+>>DIALOGUE
+next=S18_D4
+[/NODE]
 
-ELIAS:
+[NODE]
+id=S18_D4
+background=
+character=Elias Navarro
+dialogue<<
 "Compliance is a starting point, not a substitute for transparency. We need clear limits, independent monitoring, and a way for residents to report problems."
+>>DIALOGUE
+next=S18_D5
+[/NODE]
 
-MAYOR SALCEDO:
+[NODE]
+id=S18_D5
+background=
+character=Mayor Roberto Salcedo
+dialogue<<
 "We will hear the findings before deciding how to proceed."
 >>DIALOGUE
 next=S19
@@ -530,24 +900,52 @@ next=S19
 [NODE]
 id=S19
 background=
-character=Protagonist
+character=Narrator
 dialogue<<
 The protagonist presents the findings.
+>>DIALOGUE
+next=S19_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=S19_D2
+background=
+character=Protagonist
+dialogue<<
 "A data center can provide real economic and technological benefits. It can also place demands on water, electricity, land, and local infrastructure."
 
 "The information currently available does not establish that severe environmental damage is inevitable. But it also does not give the community enough detail to independently verify every important claim."
 
 "We should distinguish an estimate from a measured result, a proposed safeguard from an enforceable requirement, and a company's assurance from independent monitoring."
+>>DIALOGUE
+next=S19_D3
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=S19_D3
+background=
+character=Adrian Cruz
+dialogue<<
 "We are willing to answer specific questions and discuss additional conditions."
+>>DIALOGUE
+next=S19_D4
+[/NODE]
 
-ELIAS:
+[NODE]
+id=S19_D4
+background=
+character=Elias Navarro
+dialogue<<
 "Then those conditions must be decided before construction, not after problems appear."
+>>DIALOGUE
+next=S19_D5
+[/NODE]
 
-MAYOR SALCEDO:
+[NODE]
+id=S19_D5
+background=
+character=Mayor Roberto Salcedo
+dialogue<<
 "Thank you. We need your final recommendation."
 >>DIALOGUE
 next=S20
@@ -564,61 +962,30 @@ The protagonist knows that each option carries consequences. Rejecting the propo
 
 What should San Isidro do?
 >>DIALOGUE
-choice=Recommend rejecting the current proposal until the company provides verifiable resource data and a complete environmental review.|E01
-choice=Recommend allowing construction to proceed under the company's proposed safeguards and review the results during operation.|E02
-choice=Publish the restricted, unredacted working annex immediately to force public attention, even though it was not cleared for release.|S_TRAP_01
-[/NODE]
 
-# ============================================================
-# TRAP ENDING — THE PRICE OF EXPOSURE
-# ============================================================
-
-[NODE]
-id=S_TRAP_01
-background=
-character=Protagonist
+[CHOICE]
+label=Reject the current proposal
+destination=E01
 dialogue<<
-The office terminal is still logged in to an internal records folder.
-
-A warning on the screen reads: RESTRICTED WORKING MATERIALS — NOT FOR PUBLIC DISTRIBUTION.
-
-The annex appears to contain the missing figures. It also includes staff names, contact details, and preliminary estimates.
-
-PROTAGONIST:
-"If this is the information the public needs, waiting for the formal process may mean waiting too long."
-
-MIKA:
-"That folder is restricted. We don't know why every page is protected, and we don't know whether these figures are final."
-
-PROTAGONIST:
-"I could copy it now. People deserve to see what is being discussed."
-
-MIKA:
-"Or we could request the redacted version and challenge the delay through the proper process."
-
-The protagonist makes a decision that cannot easily be undone.
+I recommend rejecting the current proposal until the company provides verifiable resource data and a complete environmental review.
 >>DIALOGUE
-next=S_TRAP_02
-[/NODE]
+[/CHOICE]
 
-[NODE]
-id=S_TRAP_02
-background=
-character=Narrator
+[CHOICE]
+label=Allow construction with safeguards
+destination=E02
 dialogue<<
-The annex is copied and posted online without redaction or independent verification.
-
-The post spreads quickly. Some residents praise the disclosure. Others notice that private employee information has also been exposed.
-
-The company reports the incident. Investigators trace the copied files to the municipal terminal and recover messages showing that the protagonist knew the folder was restricted.
-
-The protagonist's original questions about water, electricity, and environmental safeguards are pushed aside. The investigation now concerns the unauthorized access and disclosure of protected records.
-
-Months later, after legal proceedings, the protagonist is sentenced to imprisonment.
-
-The town is left with the same unanswered environmental questions, while Mika waits outside the prison gate.
+I recommend allowing construction to proceed under the company's proposed safeguards, with the results reviewed during operation.
 >>DIALOGUE
-next=E03
+[/CHOICE]
+
+[CHOICE]
+label=Publish the restricted annex
+destination=S_TRAP_HEARING
+dialogue<<
+I will publish the restricted, unredacted working annex immediately to force public attention, even though it has not been cleared for release.
+>>DIALOGUE
+[/CHOICE]
 [/NODE]
 
 [NODE]
@@ -626,22 +993,56 @@ id=E03
 background=
 character=Mika Reyes
 dialogue<<
-MIKA:
 "I know you wanted people to see what was missing."
+>>DIALOGUE
+next=E03_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=E03_D2
+background=
+character=Protagonist
+dialogue<<
 "I thought exposing everything would force them to answer."
+>>DIALOGUE
+next=E03_D3
+[/NODE]
 
-MIKA:
+[NODE]
+id=E03_D3
+background=
+character=Mika Reyes
+dialogue<<
 "But the file contained information that wasn't ours to release. And some of the numbers weren't even final."
+>>DIALOGUE
+next=E03_D4
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=E03_D4
+background=
+character=Protagonist
+dialogue<<
 "I wanted to protect the town. Instead, the discussion became about what I did."
+>>DIALOGUE
+next=E03_D5
+[/NODE]
 
-MIKA:
+[NODE]
+id=E03_D5
+background=
+character=Mika Reyes
+dialogue<<
 "The questions still matter. But how we pursue the answers matters too."
+>>DIALOGUE
+next=E03_D6
+[/NODE]
 
-NARRATION:
+[NODE]
+id=E03_D6
+background=
+character=Narrator
+dialogue<<
 The protagonist's imprisonment becomes a warning: public interest does not make every method responsible.
 
 The town still needs transparency, evidence, and environmental accountability. But the person who tried to demand them can no longer take part in the decision.
@@ -652,10 +1053,6 @@ TRAP ENDING — IMPRISONMENT
 THE END
 >>DIALOGUE
 [/NODE]
-
-# ============================================================
-# BAD ENDING — THE PROMISE OF PROGRESS
-# ============================================================
 
 [NODE]
 id=E02
@@ -682,22 +1079,56 @@ id=E02_FINAL
 background=
 character=Elias Navarro
 dialogue<<
-ELIAS:
 "They told us the safeguards would be enough."
+>>DIALOGUE
+next=E02_FINAL_D2
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=E02_FINAL_D2
+background=
+character=Protagonist
+dialogue<<
 "Some of them may be working. But we don't have the information to know where the problems are coming from."
+>>DIALOGUE
+next=E02_FINAL_D3
+[/NODE]
 
-MIKA:
+[NODE]
+id=E02_FINAL_D3
+background=
+character=Mika Reyes
+dialogue<<
 "And now that construction is finished, changing the plan will be harder."
+>>DIALOGUE
+next=E02_FINAL_D4
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=E02_FINAL_D4
+background=
+character=Adrian Cruz
+dialogue<<
 "The company remains committed to meeting its requirements. We are open to reviewing documented concerns."
+>>DIALOGUE
+next=E02_FINAL_D5
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=E02_FINAL_D5
+background=
+character=Protagonist
+dialogue<<
 "We should have required clearer limits and independent monitoring before the project began."
+>>DIALOGUE
+next=E02_FINAL_D6
+[/NODE]
 
-NARRATION:
+[NODE]
+id=E02_FINAL_D6
+background=
+character=Narrator
+dialogue<<
 San Isidro gains investment and employment, but the community struggles to hold the project accountable.
 
 Development continues. So do the unanswered questions.
@@ -709,27 +1140,43 @@ THE END
 >>DIALOGUE
 [/NODE]
 
-# ============================================================
-# GOOD ENDING — A DECISION TO PROTECT
-# ============================================================
-
 [NODE]
 id=E01
 background=
 character=Mayor Roberto Salcedo
 dialogue<<
-MAYOR SALCEDO:
 "After reviewing the presentation and the public comments, the council has decided not to approve the current proposal."
 
 "The company may submit a new proposal in the future, but it must first provide complete and independently verifiable information about water demand, electricity requirements, site impacts, and enforceable environmental safeguards."
+>>DIALOGUE
+next=E01_D2
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=E01_D2
+background=
+character=Adrian Cruz
+dialogue<<
 "We are disappointed, but we understand that the current submission has not answered every concern. We will review the council's requirements."
+>>DIALOGUE
+next=E01_D3
+[/NODE]
 
-ELIAS:
+[NODE]
+id=E01_D3
+background=
+character=Elias Navarro
+dialogue<<
 "This does not mean every data center is harmful. It means this proposal has not yet demonstrated that it can operate responsibly in this location."
+>>DIALOGUE
+next=E01_D4
+[/NODE]
 
-MAYOR SALCEDO:
+[NODE]
+id=E01_D4
+background=
+character=Mayor Roberto Salcedo
+dialogue<<
 "The town must not trade away resources it cannot replace simply because a project promises immediate benefits."
 >>DIALOGUE
 next=E01_FINAL
@@ -738,29 +1185,78 @@ next=E01_FINAL
 [NODE]
 id=E01_FINAL
 background=
-character=Mika Reyes
+character=Narrator
 dialogue<<
 Several weeks later, the proposed construction site remains untouched.
+>>DIALOGUE
+next=E01_FINAL_D2
+[/NODE]
 
-MIKA:
+[NODE]
+id=E01_FINAL_D2
+background=
+character=Mika Reyes
+dialogue<<
 "So that's it? The project isn't happening?"
+>>DIALOGUE
+next=E01_FINAL_D3
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=E01_FINAL_D3
+background=
+character=Protagonist
+dialogue<<
 "Not under the proposal they submitted. They can return with a better plan, but the town doesn't have to accept one that leaves important questions unanswered."
+>>DIALOGUE
+next=E01_FINAL_D4
+[/NODE]
 
-ELIAS:
+[NODE]
+id=E01_FINAL_D4
+background=
+character=Elias Navarro
+dialogue<<
 "We still need to protect the forest and monitor our water supply. Rejecting this proposal doesn't end that responsibility."
+>>DIALOGUE
+next=E01_FINAL_D5
+[/NODE]
 
-ADRIAN:
+[NODE]
+id=E01_FINAL_D5
+background=
+character=Adrian Cruz
+dialogue<<
 "I hope the company gets another opportunity to present a stronger plan. The town deserves a serious proposal."
+>>DIALOGUE
+next=E01_FINAL_D6
+[/NODE]
 
-MIKA:
+[NODE]
+id=E01_FINAL_D6
+background=
+character=Mika Reyes
+dialogue<<
 "Some people will say we lost a chance for jobs."
+>>DIALOGUE
+next=E01_FINAL_D7
+[/NODE]
 
-PROTAGONIST:
+[NODE]
+id=E01_FINAL_D7
+background=
+character=Protagonist
+dialogue<<
 "Maybe. But a decision should consider what the town gains, what it risks, and whether those risks can actually be managed."
+>>DIALOGUE
+next=E01_FINAL_D8
+[/NODE]
 
-NARRATION:
+[NODE]
+id=E01_FINAL_D8
+background=
+character=Narrator
+dialogue<<
 San Isidro rejects the current data center proposal.
 
 The decision does not solve every challenge the town faces. But it protects the community from committing to a project before its most important questions have been answered.
@@ -772,4 +1268,58 @@ GOOD ENDING — COMMUNITY REJECTION
 
 THE END
 >>DIALOGUE
+[/NODE]
+
+[NODE]
+id=S_TRAP_OFFICE
+background=
+character=Protagonist
+dialogue<<
+The records clerk steps away from the municipal office desk. An unattended terminal remains logged in to an internal records folder.
+
+A warning on the screen reads: RESTRICTED WORKING MATERIALS — NOT FOR PUBLIC DISTRIBUTION.
+
+The annex appears to contain the missing figures. It also includes staff names, contact details, and preliminary estimates.
+
+I know the folder is restricted. I could close it and request the redacted version through the proper process. Instead, I decide to copy the file before anyone returns.
+
+I tell myself that the public deserves to see what is being discussed, even though I do not have permission to access or release this material.
+>>DIALOGUE
+next=S_TRAP_02
+[/NODE]
+
+[NODE]
+id=S_TRAP_HEARING
+background=
+character=Protagonist
+dialogue<<
+The hearing has ended, but the questions raised during the presentation remain unresolved.
+
+The restricted, unredacted working annex is still in the protagonist's possession. It contains preliminary estimates as well as staff names and personal contact details.
+
+I know the annex has not been cleared for public release. I could submit a formal request for the redacted version and challenge any delay through the proper process.
+
+Instead, I decide to publish the entire file immediately to force public attention, even though doing so exposes information that does not belong in the public record.
+>>DIALOGUE
+next=S_TRAP_02
+[/NODE]
+
+[NODE]
+id=S_TRAP_02
+background=
+character=Narrator
+dialogue<<
+The restricted annex is published online without redaction or independent verification.
+
+The post spreads quickly. Some residents praise the disclosure. Others notice that private employee information has also been exposed.
+
+The company reports the incident. Investigators trace the disclosure through access records and the account used to distribute the file. The evidence connects the unauthorized access or release to the protagonist, who knew the material had not been cleared for public distribution.
+
+The protagonist's original questions about water, electricity, and environmental safeguards are pushed aside. The investigation now concerns the unauthorized access and disclosure of protected records.
+
+Months later, after legal proceedings, the protagonist is sentenced to imprisonment.
+
+The town is left with the same unanswered environmental questions, while Mika waits outside the prison gate.
+>>DIALOGUE
+next=E03
 [/NODE]

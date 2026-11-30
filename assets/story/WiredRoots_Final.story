@@ -67,67 +67,119 @@ next=S02
 [NODE]
 id=S02
 background=assets/backgrounds/Forest Entrance.png
-character=Protagonist
+character=Narrator
 dialogue<<
 The afternoon is warm. Small stores line the road, motorcycles pass by, and residents continue their routines.
 
-PROTAGONIST:
-"Everything looks almost the same."
-
 A familiar voice calls from across the street.
 >>DIALOGUE
-next=S03
+next=S02_P1
+[/NODE]
+
+[NODE]
+id=S02_P1
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
+>>DIALOGUE
+choice="Everything looks almost the same."|S02_P2
+[/NODE]
+
+[NODE]
+id=S02_P2
+background=assets/backgrounds/Forest Entrance.png
+character=Mika Reyes
+dialogue<<
+"Wait... Is that you? You're finally back!"
+>>DIALOGUE
+next=S02_P3
+[/NODE]
+
+[NODE]
+id=S02_P3
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
+>>DIALOGUE
+choice="Mika! It's been a while."|S02_P4
+[/NODE]
+
+[NODE]
+id=S02_P4
+background=assets/backgrounds/Forest Entrance.png
+character=Mika Reyes
+dialogue<<
+"An entire semester away. I was beginning to think you had forgotten San Isidro."
+>>DIALOGUE
+next=S02_P5
+[/NODE]
+
+[NODE]
+id=S02_P5
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
+>>DIALOGUE
+choice="College has been keeping me busy. What's been happening here?"|S02_P6
+[/NODE]
+
+[NODE]
+id=S02_P6
+background=assets/backgrounds/Forest Entrance.png
+character=Mika Reyes
+dialogue<<
+"Quite a lot, actually. A company wants to build a data center near the forest."
+>>DIALOGUE
+next=S02_P7
+[/NODE]
+
+[NODE]
+id=S02_P7
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
+>>DIALOGUE
+choice="A data center? Here?"|S03
 [/NODE]
 
 [NODE]
 id=S03
-background=
+background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-MIKA:
-"Wait... Is that you? You're finally back!"
-
-PROTAGONIST:
-"Mika! It's been a while."
-
-MIKA:
-"An entire semester away. I was beginning to think you had forgotten San Isidro."
-
-PROTAGONIST:
-"College has been keeping me busy. What's been happening here?"
-
-MIKA:
-"Quite a lot, actually. A company wants to build a data center near the forest."
-
-PROTAGONIST:
-"A data center? Here?"
-
-MIKA:
 "Some people see jobs and better infrastructure. Others worry about water, electricity, and the land around it."
 >>DIALOGUE
-choice=Ask what the residents are worried about.|S04
-choice=Ask what the company promises to bring.|S04
-choice=Ask whether the project has already been approved.|S04
+choice="What's worrying the residents most?"|S04
+choice="What does the company promise to bring to town?"|S04
+choice="Has the project already been approved?"|S04
 [/NODE]
 
 [NODE]
 id=S04
-background=
+background=assets/backgrounds/Forest Entrance.png
 character=Mika Reyes
 dialogue<<
-MIKA:
 "The town is holding a public meeting tomorrow. The company will explain its proposal, and residents can ask questions."
 
-PROTAGONIST:
-"Will people actually get a chance to speak?"
-
-MIKA:
 "That's what the mayor promised. Whether the answers will satisfy everyone is another matter."
+>>DIALOGUE
+next=S04_P1
+[/NODE]
 
-PROTAGONIST:
-"I should hear the discussion before forming an opinion."
+[NODE]
+id=S04_P1
+background=assets/backgrounds/Forest Entrance.png
+character=Protagonist
+dialogue<<
+>>DIALOGUE
+choice="I should hear the discussion before forming an opinion."|S04_M2
+[/NODE]
 
-MIKA:
+[NODE]
+id=S04_M2
+background=assets/backgrounds/Forest Entrance.png
+character=Mika Reyes
+dialogue<<
 "Good. Come with me. You can decide what you think after listening to both sides."
 >>DIALOGUE
 next=S05

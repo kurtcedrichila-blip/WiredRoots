@@ -44,6 +44,12 @@ public class GameController {
         return pendingChoiceDialogue;
     }
 
+    public void cancelChoiceSelection() {
+        pendingChoiceDialogue = null;
+        pendingDestinationId = null;
+        gameState.setPlayerGender("male");
+    }
+
     public boolean advanceToNextScene() {
         // A selected response must be displayed before changing scenes.
         if (hasPendingChoiceResponse()) {

@@ -11,6 +11,11 @@ import java.awt.Graphics2D;
 import java.awt.GradientPaint;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -46,7 +51,7 @@ public class GameWindow extends JFrame {
 
     private BackgroundPanel gameBackground;
     private JLabel speakerLabel;
-    private JLabel characterSpriteLabel;
+    private CharacterStage characterStage;
     private JTextArea dialogueArea;
     private JPanel choicesPanel;
     private JPanel choicesHolder;
@@ -137,14 +142,8 @@ public class GameWindow extends JFrame {
         gameBackground = new BackgroundPanel();
         gameBackground.setLayout(new BorderLayout());
 
-        JPanel characterLayer = new JPanel(new BorderLayout());
-        characterLayer.setOpaque(false);
-
-        characterSpriteLabel = new JLabel();
-        characterSpriteLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        characterSpriteLabel.setVerticalAlignment(SwingConstants.BOTTOM);
-        characterLayer.add(characterSpriteLabel, BorderLayout.CENTER);
-        gameBackground.add(characterLayer, BorderLayout.CENTER);
+        characterStage = new CharacterStage();
+        gameBackground.add(characterStage, BorderLayout.CENTER);
 
         JPanel dialoguePanel = new JPanel(new BorderLayout(0, 12)) {
             @Override
@@ -212,8 +211,7 @@ public class GameWindow extends JFrame {
 
         // Mouse events on presentation elements advance the scene.
         addAdvanceListener(gameBackground);
-        addAdvanceListener(characterLayer);
-        addAdvanceListener(characterSpriteLabel);
+        addAdvanceListener(characterStage);
         addAdvanceListener(dialoguePanel);
         addAdvanceListener(speakerLabel);
         addAdvanceListener(bodyPanel);
@@ -257,7 +255,7 @@ public class GameWindow extends JFrame {
             dialogueArea.setText("Unable to load this scene.");
             choicesPanel.removeAll();
             choicesHolder.setVisible(false);
-            characterSpriteLabel.setIcon(null);
+            characterStage.clearCharacters();
             return;
         }
 
@@ -267,7 +265,10 @@ public class GameWindow extends JFrame {
         if (controller.hasPendingChoiceResponse()) {
             speakerLabel.setText(controller.getPlayerName());
             dialogueArea.setText(controller.getPendingChoiceDialogue());
-            characterSpriteLabel.setIcon(loadCharacterSprite("Protagonist", true));
+            characterStage.showCharacters(
+                    currentScene.getOnstage(),
+                    "Protagonist",
+                    currentScene.getExpression());
             choicesHolder.setVisible(false);
             clickHint.setText("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
         } else {
@@ -286,7 +287,10 @@ public class GameWindow extends JFrame {
             speakerLabel.setText(displayName);
 
             dialogueArea.setText(currentScene.getDialogue());
-            characterSpriteLabel.setIcon(loadCharacterSprite(characterName, false));
+            characterStage.showCharacters(
+                    currentScene.getOnstage(),
+                    characterName,
+                    currentScene.getExpression());
 
             if (!currentScene.getChoices().isEmpty()) {
                 for (int i = 0; i < currentScene.getChoices().size(); i++) {
@@ -342,58 +346,199 @@ public class GameWindow extends JFrame {
         gameBackground.repaint();
     }
 
-    private ImageIcon loadCharacterSprite(String characterName, boolean isChoiceResponse) {
+    private String getSpritePath(String characterName, String expression) {
         if (characterName == null || characterName.equals("Narrator")) {
             return null;
         }
 
         String folder;
-        String fileName;
+        String prefix;
 
         if (characterName.startsWith("Protagonist")) {
-            boolean thinking = characterName.contains("Thought");
             String gender = controller.getPlayerGender();
             folder = "assets/characters/Protagonists/"
-                    + (gender.equals("female") ? "Female" : "Male") + "/";
-            String prefix = gender.equals("female") ? "female_main_" : "male_main_";
-            fileName = prefix + (thinking ? "thinking" : "neutral") + ".png";
+                    + (gender.equals("female") ? "Female/" : "Male/");
+            prefix = gender.equals("female") ? "female_main_" : "male_main_";
+
+            if (characterName.contains("Thought")) {
+                expression = "thinking";
+            }
         } else if (characterName.equals("Mika Reyes")) {
             folder = "assets/characters/Mika/";
-            fileName = "mika_neutral.png";
+            prefix = "mika_";
         } else if (characterName.equals("Adrian Cruz")) {
             folder = "assets/characters/Adrian/";
-            fileName = "adrian_neutral.png";
+            prefix = "adrian_";
         } else if (characterName.equals("Elias Navarro")) {
             folder = "assets/characters/Elias/";
-            fileName = "elias_neutral.png";
+            prefix = "elias_";
         } else if (characterName.equals("Mayor Roberto Salcedo")) {
             folder = "assets/characters/Mayor Roberto/";
-            fileName = "mayor_roberto_neutral.png";
+            prefix = "mayor_roberto_";
         } else if (characterName.equals("Records Clerk")) {
             folder = "assets/characters/Records Clerk/";
-            fileName = "records_clerk_neutral.png";
+            prefix = "records_clerk_";
         } else {
             return null;
         }
 
-        File spriteFile = new File(folder + fileName);
-        if (!spriteFile.isFile()) {
-            return null;
+        if (expression == null || expression.trim().isEmpty()) {
+            expression = "neutral";
         }
 
-        ImageIcon original = new ImageIcon(spriteFile.getPath());
-        int originalWidth = original.getIconWidth();
-        int originalHeight = original.getIconHeight();
-        if (originalWidth <= 0 || originalHeight <= 0) {
-            return null;
+        String requestedPath = folder + prefix + expression + ".png";
+        File requestedFile = new File(requestedPath);
+
+        // Fall back to neutral if a requested expression is unavailable.
+        if (!requestedFile.isFile()) {
+            requestedPath = folder + prefix + "neutral.png";
+            if (!new File(requestedPath).isFile()) {
+                return null;
+            }
         }
 
-        double scale = Math.min(590.0 / originalHeight, 470.0 / originalWidth);
-        int width = Math.max(1, (int) (originalWidth * scale));
-        int height = Math.max(1, (int) (originalHeight * scale));
-        Image scaled = original.getImage().getScaledInstance(
-                width, height, Image.SCALE_SMOOTH);
-        return new ImageIcon(scaled);
+        return requestedPath;
+    }
+
+    private class CharacterStage extends JPanel {
+        private final Map<String, BufferedImage> imageCache = new HashMap<>();
+        private final List<StageCharacter> visibleCharacters = new ArrayList<>();
+
+        public CharacterStage() {
+            setOpaque(false);
+        }
+
+        public void clearCharacters() {
+            visibleCharacters.clear();
+            repaint();
+        }
+
+        public void showCharacters(List<String> onstage,
+                String speakerName, String speakerExpression) {
+            visibleCharacters.clear();
+
+            List<String> cast = new ArrayList<>();
+            if (onstage != null) {
+                cast.addAll(onstage);
+            }
+
+            // Older story files may not have onstage metadata.
+            if (cast.isEmpty() && speakerName != null
+                    && !speakerName.equals("Narrator")) {
+                cast.add(speakerName);
+            }
+
+            for (String characterName : cast) {
+                String expression = "neutral";
+                if (sameCharacter(characterName, speakerName)) {
+                    expression = speakerExpression;
+                }
+
+                String path = getSpritePath(characterName, expression);
+                if (path == null) {
+                    continue;
+                }
+
+                BufferedImage image = loadImage(path);
+                if (image != null) {
+                    visibleCharacters.add(new StageCharacter(
+                            characterName, image, visibleCharacters.size()));
+                }
+            }
+
+            repaint();
+        }
+
+        private boolean sameCharacter(String first, String second) {
+            if (first == null || second == null) {
+                return false;
+            }
+            return normalizeCharacterName(first)
+                    .equals(normalizeCharacterName(second));
+        }
+
+        private String normalizeCharacterName(String name) {
+            if (name.startsWith("Protagonist")) {
+                return "Protagonist";
+            }
+            return name;
+        }
+
+        private BufferedImage loadImage(String path) {
+            if (imageCache.containsKey(path)) {
+                return imageCache.get(path);
+            }
+
+            try {
+                BufferedImage image = javax.imageio.ImageIO.read(new File(path));
+                if (image != null) {
+                    imageCache.put(path, image);
+                }
+                return image;
+            } catch (java.io.IOException exception) {
+                System.err.println("Unable to load character sprite: " + path);
+                return null;
+            }
+        }
+
+        @Override
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+
+            if (visibleCharacters.isEmpty()) {
+                return;
+            }
+
+            Graphics2D g2 = (Graphics2D) graphics.create();
+            g2.setRenderingHint(
+                    RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+
+            int characterCount = visibleCharacters.size();
+            for (int i = 0; i < characterCount; i++) {
+                StageCharacter character = visibleCharacters.get(i);
+                BufferedImage image = character.image;
+
+                int originalWidth = image.getWidth();
+                int originalHeight = image.getHeight();
+
+                // Keep the sprite large but leave room for another character.
+                double scale = Math.min(
+                        585.0 / originalHeight,
+                        (characterCount == 1 ? 540.0 : 500.0) / originalWidth);
+
+                int drawWidth = Math.max(1, (int) (originalWidth * scale));
+                int drawHeight = Math.max(1, (int) (originalHeight * scale));
+
+                int centerX = (int) ((i + 1.0) * getWidth()
+                        / (characterCount + 1.0));
+                int x = centerX - drawWidth / 2;
+                int y = getHeight() - drawHeight;
+
+                // Characters on the right face inward toward the conversation.
+                if (i % 2 == 1) {
+                    g2.drawImage(image,
+                            x + drawWidth, y,
+                            -drawWidth, drawHeight, this);
+                } else {
+                    g2.drawImage(image, x, y, drawWidth, drawHeight, this);
+                }
+            }
+
+            g2.dispose();
+        }
+    }
+
+    private class StageCharacter {
+        private String name;
+        private BufferedImage image;
+        private int position;
+
+        public StageCharacter(String name, BufferedImage image, int position) {
+            this.name = name;
+            this.image = image;
+            this.position = position;
+        }
     }
 
     private void askForPlayerName() {

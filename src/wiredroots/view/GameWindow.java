@@ -36,6 +36,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.AbstractAction;
+import javax.swing.Timer;
 import java.awt.event.ActionEvent;
 
 import wiredroots.controller.GameController;
@@ -59,6 +60,12 @@ public class GameWindow extends JFrame {
     private JPanel choicesPanel;
     private JPanel choicesHolder;
     private JLabel clickHint;
+    private Timer typewriterTimer;
+    private String fullDialogueText = "";
+    private int visibleCharacterCount;
+    private boolean isTyping;
+    private boolean revealGenderChoicesAfterTyping;
+    private boolean revealStoryChoicesAfterTyping;
 
     public GameWindow(GameController controller) {
         this.controller = controller;
@@ -196,6 +203,7 @@ public class GameWindow extends JFrame {
         choicesPanel = new JPanel();
         choicesPanel.setOpaque(false);
         choicesPanel.setLayout(new BoxLayout(choicesPanel, BoxLayout.Y_AXIS));
+        choicesPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
 
         choicesHolder = new JPanel(new BorderLayout());
         choicesHolder.setOpaque(false);
@@ -257,12 +265,79 @@ public class GameWindow extends JFrame {
     }
 
     private void advanceScene() {
+        if (isTyping) {
+            finishTypewriter();
+            return;
+        }
+
         if (controller.advanceToNextScene()) {
             displayCurrentScene();
         }
     }
 
+    private void startTypewriter(String text, boolean animateSpeaker) {
+        stopTypewriter();
+        fullDialogueText = text == null ? "" : text;
+        visibleCharacterCount = 0;
+        isTyping = !fullDialogueText.isEmpty();
+        dialogueArea.setText("");
+
+        characterStage.setTalking(animateSpeaker && isTyping);
+
+        if (!isTyping) {
+            finishTypewriter();
+            return;
+        }
+
+        typewriterTimer = new Timer(25, event -> {
+            visibleCharacterCount = Math.min(
+                    visibleCharacterCount + 2, fullDialogueText.length());
+            dialogueArea.setText(fullDialogueText.substring(0, visibleCharacterCount));
+            characterStage.advanceTalkingFrame();
+
+            if (visibleCharacterCount >= fullDialogueText.length()) {
+                finishTypewriter();
+            }
+        });
+        typewriterTimer.start();
+    }
+
+    private void finishTypewriter() {
+        if (typewriterTimer != null) {
+            typewriterTimer.stop();
+            typewriterTimer = null;
+        }
+
+        dialogueArea.setText(fullDialogueText);
+        dialogueArea.setCaretPosition(0);
+        isTyping = false;
+        characterStage.setTalking(false);
+
+        if (revealGenderChoicesAfterTyping) {
+            genderChoicesPanel.setVisible(true);
+        }
+        if (revealStoryChoicesAfterTyping) {
+            choicesHolder.setVisible(true);
+        }
+
+        gameLayer.revalidate();
+        gameLayer.repaint();
+    }
+
+    private void stopTypewriter() {
+        if (typewriterTimer != null) {
+            typewriterTimer.stop();
+            typewriterTimer = null;
+        }
+        isTyping = false;
+        characterStage.setTalking(false);
+    }
+
     private void displayCurrentScene() {
+        stopTypewriter();
+        revealGenderChoicesAfterTyping = false;
+        revealStoryChoicesAfterTyping = false;
+
         StoryNode currentScene = controller.getCurrentScene();
 
         if (currentScene == null) {
@@ -282,9 +357,13 @@ public class GameWindow extends JFrame {
         choicesHolder.setVisible(false);
         genderChoicesPanel.setVisible(false);
 
+        String dialogueText;
+        boolean animateSpeaker;
+
         if (controller.hasPendingChoiceResponse()) {
             speakerLabel.setText(controller.getPlayerName());
-            dialogueArea.setText(controller.getPendingChoiceDialogue());
+            dialogueText = controller.getPendingChoiceDialogue();
+            animateSpeaker = true;
             characterStage.showCharacters(
                     currentScene.getOnstage(),
                     "Protagonist",
@@ -304,7 +383,8 @@ public class GameWindow extends JFrame {
                 }
             }
             speakerLabel.setText(displayName);
-            dialogueArea.setText(currentScene.getDialogue());
+            dialogueText = currentScene.getDialogue();
+            animateSpeaker = !characterName.equals("Narrator");
 
             if (currentScene.getSceneId().equals("S01_SELECT")) {
                 // The gender-selection screen displays only the two portrait cards.
@@ -319,7 +399,7 @@ public class GameWindow extends JFrame {
             if (currentScene.getSceneId().equals("S01_SELECT")) {
                 addGenderChoiceButton("Male", "male");
                 addGenderChoiceButton("Female", "female");
-                genderChoicesPanel.setVisible(true);
+                revealGenderChoicesAfterTyping = true;
                 clickHint.setText("CHOOSE YOUR PROTAGONIST");
             } else if (!currentScene.getChoices().isEmpty()) {
                 for (int i = 0; i < currentScene.getChoices().size(); i++) {
@@ -354,7 +434,7 @@ public class GameWindow extends JFrame {
                     }
                 }
 
-                choicesHolder.setVisible(true);
+                revealStoryChoicesAfterTyping = true;
                 clickHint.setText("SELECT A RESPONSE");
             } else {
                 String nextSceneId = currentScene.getNextSceneId();
@@ -365,7 +445,7 @@ public class GameWindow extends JFrame {
             }
         }
 
-        dialogueArea.setCaretPosition(0);
+        startTypewriter(dialogueText, animateSpeaker);
         choicesPanel.revalidate();
         choicesPanel.repaint();
         genderChoicesPanel.revalidate();
@@ -482,6 +562,7 @@ public class GameWindow extends JFrame {
     private class CharacterStage extends JPanel {
         private final Map<String, BufferedImage> imageCache = new HashMap<>();
         private final List<StageCharacter> visibleCharacters = new ArrayList<>();
+        private boolean talking;
 
         public CharacterStage() {
             setOpaque(false);
@@ -489,6 +570,16 @@ public class GameWindow extends JFrame {
 
         public void clearCharacters() {
             visibleCharacters.clear();
+            talking = false;
+            repaint();
+        }
+
+        public void setTalking(boolean talking) {
+            this.talking = talking;
+            repaint();
+        }
+
+        public void advanceTalkingFrame() {
             repaint();
         }
 
@@ -520,7 +611,8 @@ public class GameWindow extends JFrame {
 
                 BufferedImage image = loadImage(path);
                 if (image != null) {
-                    visibleCharacters.add(new StageCharacter(image));
+                    visibleCharacters.add(new StageCharacter(
+                            image, sameCharacter(characterName, speakerName)));
                 }
             }
 
@@ -597,7 +689,8 @@ public class GameWindow extends JFrame {
                 int centerX = (int) ((i + 1.0) * getWidth()
                         / (characterCount + 1.0));
                 int x = centerX - drawWidth / 2;
-                int y = getHeight() - drawHeight;
+                int talkingOffset = talking && character.isSpeaker ? -3 : 0;
+                int y = getHeight() - drawHeight + talkingOffset;
 
                 // The source sprites face left; flip the left-side character
                 // so both participants face toward the center of the scene.
@@ -616,9 +709,11 @@ public class GameWindow extends JFrame {
 
     private class StageCharacter {
         private BufferedImage image;
+        private boolean isSpeaker;
 
-        public StageCharacter(BufferedImage image) {
+        public StageCharacter(BufferedImage image, boolean isSpeaker) {
             this.image = image;
+            this.isSpeaker = isSpeaker;
         }
     }
 
@@ -629,6 +724,12 @@ public class GameWindow extends JFrame {
                 "Choose Your Name",
                 javax.swing.JOptionPane.QUESTION_MESSAGE
         );
+        if (enteredName == null) {
+            controller.cancelChoiceSelection();
+            displayCurrentScene();
+            return;
+        }
+
         controller.setPlayerName(enteredName);
     }
 

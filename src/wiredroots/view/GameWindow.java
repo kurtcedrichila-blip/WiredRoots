@@ -1,18 +1,56 @@
 package wiredroots.view;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GradientPaint;
+import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.File;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.InputMap;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.KeyStroke;
+import javax.swing.SwingConstants;
+import javax.swing.UIManager;
+import javax.swing.AbstractAction;
+import java.awt.event.ActionEvent;
+
 import wiredroots.controller.GameController;
 import wiredroots.model.Choice;
 import wiredroots.model.StoryNode;
 
 public class GameWindow extends JFrame {
-    private GameController controller;
-    private BackgroundPanel backgroundPanel;
-    private JLabel characterLabel;
+    private static final String DEFAULT_BACKGROUND =
+            "assets/backgrounds/Sunlit Anime Countryside Village Street.png";
+
+    private final GameController controller;
+    private final CardLayout cardLayout;
+    private final JPanel rootPanel;
+
+    private BackgroundPanel gameBackground;
+    private JLabel speakerLabel;
+    private JLabel characterSpriteLabel;
     private JTextArea dialogueArea;
     private JPanel choicesPanel;
-    private JButton nextButton;
+    private JPanel choicesHolder;
+    private JLabel clickHint;
 
     public GameWindow(GameController controller) {
         this.controller = controller;
@@ -23,130 +61,255 @@ public class GameWindow extends JFrame {
         setLocationRelativeTo(null);
         setResizable(false);
 
-        backgroundPanel = new BackgroundPanel();
-        backgroundPanel.setLayout(new BorderLayout());
+        cardLayout = new CardLayout();
+        rootPanel = new JPanel(cardLayout);
 
-        createDialogueInterface();
-        setContentPane(backgroundPanel);
-        displayCurrentScene();
+        createGameScreen();
+        rootPanel.add(createTitleScreen(), "TITLE");
+        rootPanel.add(gameBackground, "GAME");
+
+        setContentPane(rootPanel);
+        installAdvanceControls();
+        cardLayout.show(rootPanel, "TITLE");
     }
 
-    private void createDialogueInterface() {
-        JPanel dialoguePanel = new JPanel();
-        dialoguePanel.setLayout(
-            new BoxLayout(dialoguePanel, BoxLayout.Y_AXIS)
-        );
-        dialoguePanel.setBackground(new Color(15, 22, 18, 230));
-        dialoguePanel.setBorder(
-            BorderFactory.createEmptyBorder(18, 25, 18, 25)
-        );
+    private JPanel createTitleScreen() {
+        BackgroundPanel titlePanel = new BackgroundPanel();
+        titlePanel.setBackgroundImage(DEFAULT_BACKGROUND);
+        titlePanel.setLayout(new BorderLayout());
 
-        characterLabel = new JLabel("Narrator");
-        characterLabel.setFont(new Font("Serif", Font.BOLD, 24));
-        characterLabel.setForeground(Color.WHITE);
-        characterLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JPanel shade = new JPanel();
+        shade.setOpaque(true);
+        shade.setBackground(new Color(9, 20, 15, 155));
+        shade.setLayout(new BoxLayout(shade, BoxLayout.Y_AXIS));
+        shade.setBorder(BorderFactory.createEmptyBorder(90, 30, 70, 30));
 
-        dialogueArea = new JTextArea(3, 50);
+        JLabel title = new JLabel("WIRED ROOTS");
+        title.setFont(new Font("Serif", Font.BOLD, 76));
+        title.setForeground(new Color(246, 239, 215));
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JLabel subtitle = new JLabel("A story about technology, community, and the environment");
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 19));
+        subtitle.setForeground(new Color(229, 231, 215));
+        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JButton startButton = createMenuButton("START GAME");
+        startButton.addActionListener(e -> {
+            cardLayout.show(rootPanel, "GAME");
+            displayCurrentScene();
+            gameBackground.requestFocusInWindow();
+        });
+
+        JButton exitButton = createMenuButton("EXIT");
+        exitButton.addActionListener(e -> dispose());
+
+        shade.add(Box.createVerticalGlue());
+        shade.add(title);
+        shade.add(Box.createVerticalStrut(12));
+        shade.add(subtitle);
+        shade.add(Box.createVerticalStrut(55));
+        shade.add(startButton);
+        shade.add(Box.createVerticalStrut(14));
+        shade.add(exitButton);
+        shade.add(Box.createVerticalGlue());
+
+        titlePanel.add(shade, BorderLayout.CENTER);
+        return titlePanel;
+    }
+
+    private JButton createMenuButton(String text) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("SansSerif", Font.BOLD, 17));
+        button.setForeground(new Color(247, 242, 225));
+        button.setBackground(new Color(57, 83, 57));
+        button.setFocusPainted(false);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(190, 177, 126), 1),
+                BorderFactory.createEmptyBorder(12, 45, 12, 45)));
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+        button.setMaximumSize(new Dimension(260, 52));
+        button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        return button;
+    }
+
+    private void createGameScreen() {
+        gameBackground = new BackgroundPanel();
+        gameBackground.setLayout(new BorderLayout());
+
+        JPanel characterLayer = new JPanel(new BorderLayout());
+        characterLayer.setOpaque(false);
+
+        characterSpriteLabel = new JLabel();
+        characterSpriteLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        characterSpriteLabel.setVerticalAlignment(SwingConstants.BOTTOM);
+        characterLayer.add(characterSpriteLabel, BorderLayout.CENTER);
+        gameBackground.add(characterLayer, BorderLayout.CENTER);
+
+        JPanel dialoguePanel = new JPanel(new BorderLayout(0, 12)) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g2 = (Graphics2D) graphics.create();
+                g2.setColor(new Color(12, 22, 18, 232));
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 22, 22);
+                g2.dispose();
+                super.paintComponent(graphics);
+            }
+        };
+        dialoguePanel.setOpaque(false);
+        dialoguePanel.setBorder(BorderFactory.createEmptyBorder(16, 22, 13, 22));
+        dialoguePanel.setPreferredSize(new Dimension(1280, 235));
+
+        speakerLabel = new JLabel("Narrator");
+        speakerLabel.setFont(new Font("Serif", Font.BOLD, 25));
+        speakerLabel.setForeground(new Color(225, 205, 143));
+        dialoguePanel.add(speakerLabel, BorderLayout.NORTH);
+
+        JPanel bodyPanel = new JPanel(new BorderLayout(22, 0));
+        bodyPanel.setOpaque(false);
+
+        dialogueArea = new JTextArea();
         dialogueArea.setFont(new Font("SansSerif", Font.PLAIN, 19));
-        dialogueArea.setForeground(Color.WHITE);
-        dialogueArea.setBackground(new Color(15, 22, 18, 230));
+        dialogueArea.setForeground(new Color(245, 244, 233));
+        dialogueArea.setBackground(new Color(0, 0, 0, 0));
         dialogueArea.setLineWrap(true);
         dialogueArea.setWrapStyleWord(true);
         dialogueArea.setEditable(false);
         dialogueArea.setFocusable(false);
         dialogueArea.setOpaque(false);
+        dialogueArea.setBorder(BorderFactory.createEmptyBorder(5, 2, 5, 8));
+        bodyPanel.add(dialogueArea, BorderLayout.CENTER);
 
         choicesPanel = new JPanel();
-        choicesPanel.setLayout(
-            new BoxLayout(choicesPanel, BoxLayout.Y_AXIS)
-        );
         choicesPanel.setOpaque(false);
+        choicesPanel.setLayout(new BoxLayout(choicesPanel, BoxLayout.Y_AXIS));
 
-        nextButton = new JButton("Next");
-        nextButton.setFont(new Font("SansSerif", Font.BOLD, 16));
-        nextButton.setBackground(new Color(76, 105, 70));
-        nextButton.setForeground(Color.WHITE);
-        nextButton.setFocusPainted(false);
-        nextButton.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        choicesHolder = new JPanel(new BorderLayout(0, 8));
+        choicesHolder.setOpaque(false);
+        choicesHolder.setPreferredSize(new Dimension(355, 150));
 
-        nextButton.addActionListener(e -> {
-            if (controller.advanceToNextScene()) {
-                displayCurrentScene();
+        JLabel choiceHeading = new JLabel("MAKE A CHOICE");
+        choiceHeading.setFont(new Font("SansSerif", Font.BOLD, 13));
+        choiceHeading.setForeground(new Color(225, 205, 143));
+        choicesHolder.add(choiceHeading, BorderLayout.NORTH);
+
+        JScrollPane choiceScroll = new JScrollPane(choicesPanel);
+        choiceScroll.setBorder(BorderFactory.createEmptyBorder());
+        choiceScroll.setOpaque(false);
+        choiceScroll.getViewport().setOpaque(false);
+        choiceScroll.getVerticalScrollBar().setUnitIncrement(16);
+        choicesHolder.add(choiceScroll, BorderLayout.CENTER);
+        bodyPanel.add(choicesHolder, BorderLayout.EAST);
+
+        dialoguePanel.add(bodyPanel, BorderLayout.CENTER);
+
+        clickHint = new JLabel("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
+        clickHint.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        clickHint.setForeground(new Color(190, 197, 179));
+        dialoguePanel.add(clickHint, BorderLayout.SOUTH);
+
+        gameBackground.add(dialoguePanel, BorderLayout.SOUTH);
+
+        // Mouse events on presentation elements advance the scene.
+        addAdvanceListener(gameBackground);
+        addAdvanceListener(characterLayer);
+        addAdvanceListener(characterSpriteLabel);
+        addAdvanceListener(dialoguePanel);
+        addAdvanceListener(speakerLabel);
+        addAdvanceListener(bodyPanel);
+        addAdvanceListener(dialogueArea);
+        addAdvanceListener(clickHint);
+    }
+
+    private void addAdvanceListener(JComponent component) {
+        component.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                advanceScene();
+            }
+        });
+    }
+
+    private void installAdvanceControls() {
+        InputMap inputMap = rootPanel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        rootPanel.getActionMap().put("advance-dialogue", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                advanceScene();
             }
         });
 
-        JPanel controlsPanel = new JPanel(new BorderLayout(0, 10));
-        controlsPanel.setOpaque(false);
-        controlsPanel.add(choicesPanel, BorderLayout.CENTER);
-        controlsPanel.add(nextButton, BorderLayout.SOUTH);
+        inputMap.put(KeyStroke.getKeyStroke("SPACE"), "advance-dialogue");
+        inputMap.put(KeyStroke.getKeyStroke("ENTER"), "advance-dialogue");
+    }
 
-        dialoguePanel.add(characterLabel);
-        dialoguePanel.add(Box.createVerticalStrut(10));
-        dialoguePanel.add(dialogueArea);
-        dialoguePanel.add(Box.createVerticalStrut(12));
-        dialoguePanel.add(controlsPanel);
-
-        backgroundPanel.add(dialoguePanel, BorderLayout.SOUTH);
+    private void advanceScene() {
+        if (controller.advanceToNextScene()) {
+            displayCurrentScene();
+        }
     }
 
     private void displayCurrentScene() {
         StoryNode currentScene = controller.getCurrentScene();
 
         if (currentScene == null) {
-            characterLabel.setText("Error");
+            speakerLabel.setText("Error");
             dialogueArea.setText("Unable to load this scene.");
             choicesPanel.removeAll();
-            nextButton.setVisible(false);
+            choicesHolder.setVisible(false);
+            characterSpriteLabel.setIcon(null);
             return;
         }
 
-        backgroundPanel.setBackgroundImage(
-            currentScene.getBackgroundPath()
-        );
-
+        gameBackground.setBackgroundImage(currentScene.getBackgroundPath());
         choicesPanel.removeAll();
 
-        // Display the protagonist's selected response without changing scenes.
         if (controller.hasPendingChoiceResponse()) {
-            characterLabel.setText(controller.getPlayerName());
+            speakerLabel.setText(controller.getPlayerName());
             dialogueArea.setText(controller.getPendingChoiceDialogue());
-            dialogueArea.setCaretPosition(0);
-
-            nextButton.setText("Next");
-            nextButton.setVisible(true);
-            nextButton.setEnabled(true);
-
+            characterSpriteLabel.setIcon(loadCharacterSprite("Protagonist", true));
+            choicesHolder.setVisible(false);
+            clickHint.setText("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
         } else {
             String characterName = currentScene.getCharacterName();
-
-            if (characterName == null || characterName.isEmpty()) {
+            if (characterName == null || characterName.trim().isEmpty()) {
                 characterName = "Narrator";
-            } else if (characterName.equals("Protagonist")) {
-                characterName = controller.getPlayerName();
             }
 
-            characterLabel.setText(characterName);
+            String displayName = characterName;
+            if (characterName.startsWith("Protagonist")) {
+                displayName = controller.getPlayerName();
+                if (characterName.contains("Thought")) {
+                    displayName += " (Thought)";
+                }
+            }
+            speakerLabel.setText(displayName);
+
             dialogueArea.setText(currentScene.getDialogue());
-            dialogueArea.setCaretPosition(0);
+            characterSpriteLabel.setIcon(loadCharacterSprite(characterName, false));
 
             if (!currentScene.getChoices().isEmpty()) {
                 for (int i = 0; i < currentScene.getChoices().size(); i++) {
                     final int choiceIndex = i;
                     Choice choice = currentScene.getChoices().get(i);
 
-                    JButton choiceButton = new JButton(
-                        choice.getChoiceText()
-                    );
-                    choiceButton.setFont(
-                        new Font("SansSerif", Font.PLAIN, 15)
-                    );
+                    JButton choiceButton = new JButton(choice.getChoiceText());
+                    choiceButton.setFont(new Font("SansSerif", Font.PLAIN, 14));
+                    choiceButton.setForeground(new Color(247, 244, 231));
+                    choiceButton.setBackground(new Color(54, 79, 57));
+                    choiceButton.setFocusPainted(false);
+                    choiceButton.setHorizontalAlignment(SwingConstants.LEFT);
+                    choiceButton.setBorder(BorderFactory.createCompoundBorder(
+                            BorderFactory.createLineBorder(new Color(111, 132, 91)),
+                            BorderFactory.createEmptyBorder(9, 12, 9, 12)));
                     choiceButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+                    choiceButton.setMaximumSize(new Dimension(340, 58));
+                    choiceButton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
 
                     choiceButton.addActionListener(e -> {
                         StoryNode selectedScene = controller.getCurrentScene();
-                        boolean isGenderSelection =
-                            selectedScene != null
-                            && selectedScene.getSceneId().equals("S01_SELECT");
+                        boolean isGenderSelection = selectedScene != null
+                                && selectedScene.getSceneId().equals("S01_SELECT");
 
                         if (controller.selectChoice(choiceIndex)) {
                             if (isGenderSelection) {
@@ -157,83 +320,152 @@ public class GameWindow extends JFrame {
                     });
 
                     choicesPanel.add(choiceButton);
-                    choicesPanel.add(Box.createVerticalStrut(8));
+                    choicesPanel.add(Box.createVerticalStrut(7));
                 }
 
-                nextButton.setVisible(false);
-
+                choicesHolder.setVisible(true);
+                clickHint.setText("SELECT A RESPONSE");
             } else {
+                choicesHolder.setVisible(false);
                 String nextSceneId = currentScene.getNextSceneId();
-                boolean hasNextScene =
-                    nextSceneId != null && !nextSceneId.isEmpty();
-
-                nextButton.setVisible(true);
-                nextButton.setEnabled(hasNextScene);
-                nextButton.setText(hasNextScene ? "Next" : "The End");
+                boolean hasNextScene = nextSceneId != null && !nextSceneId.isEmpty();
+                clickHint.setText(hasNextScene
+                        ? "CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE"
+                        : "THE END");
             }
         }
 
+        dialogueArea.setCaretPosition(0);
         choicesPanel.revalidate();
         choicesPanel.repaint();
-        backgroundPanel.repaint();
+        gameBackground.revalidate();
+        gameBackground.repaint();
+    }
+
+    private ImageIcon loadCharacterSprite(String characterName, boolean isChoiceResponse) {
+        if (characterName == null || characterName.equals("Narrator")) {
+            return null;
+        }
+
+        String folder;
+        String fileName;
+
+        if (characterName.startsWith("Protagonist")) {
+            boolean thinking = characterName.contains("Thought");
+            String gender = controller.getPlayerGender();
+            folder = "assets/characters/Protagonists/"
+                    + (gender.equals("female") ? "Female" : "Male") + "/";
+            String prefix = gender.equals("female") ? "female_main_" : "male_main_";
+            fileName = prefix + (thinking ? "thinking" : "neutral") + ".png";
+        } else if (characterName.equals("Mika Reyes")) {
+            folder = "assets/characters/Mika/";
+            fileName = "mika_neutral.png";
+        } else if (characterName.equals("Adrian Cruz")) {
+            folder = "assets/characters/Adrian/";
+            fileName = "adrian_neutral.png";
+        } else if (characterName.equals("Elias Navarro")) {
+            folder = "assets/characters/Elias/";
+            fileName = "elias_neutral.png";
+        } else if (characterName.equals("Mayor Roberto Salcedo")) {
+            folder = "assets/characters/Mayor Roberto/";
+            fileName = "mayor_roberto_neutral.png";
+        } else if (characterName.equals("Records Clerk")) {
+            folder = "assets/characters/Records Clerk/";
+            fileName = "records_clerk_neutral.png";
+        } else {
+            return null;
+        }
+
+        File spriteFile = new File(folder + fileName);
+        if (!spriteFile.isFile()) {
+            return null;
+        }
+
+        ImageIcon original = new ImageIcon(spriteFile.getPath());
+        int originalWidth = original.getIconWidth();
+        int originalHeight = original.getIconHeight();
+        if (originalWidth <= 0 || originalHeight <= 0) {
+            return null;
+        }
+
+        double scale = Math.min(590.0 / originalHeight, 470.0 / originalWidth);
+        int width = Math.max(1, (int) (originalWidth * scale));
+        int height = Math.max(1, (int) (originalHeight * scale));
+        Image scaled = original.getImage().getScaledInstance(
+                width, height, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaled);
     }
 
     private void askForPlayerName() {
-        String enteredName = JOptionPane.showInputDialog(
-            this,
-            "What would you like your character to be called?",
-            "Choose Your Name",
-            JOptionPane.QUESTION_MESSAGE
+        String enteredName = javax.swing.JOptionPane.showInputDialog(
+                this,
+                "What would you like your character to be called?",
+                "Choose Your Name",
+                javax.swing.JOptionPane.QUESTION_MESSAGE
         );
-
-        // Canceling or submitting a blank name keeps the default display name.
         controller.setPlayerName(enteredName);
     }
 
     private class BackgroundPanel extends JPanel {
         private Image backgroundImage;
 
+        public BackgroundPanel() {
+            setOpaque(true);
+        }
+
         public void setBackgroundImage(String path) {
-            backgroundImage = null;
+            File imageFile = path == null || path.trim().isEmpty()
+                    ? new File(DEFAULT_BACKGROUND)
+                    : new File(path);
 
-            if (path != null && !path.isEmpty()) {
-                ImageIcon imageIcon = new ImageIcon(path);
-
-                if (imageIcon.getIconWidth() > 0) {
-                    backgroundImage = imageIcon.getImage();
-                }
+            // Story data currently references a background filename that is
+            // not present in the repository. Use the available village art.
+            if (!imageFile.isFile()) {
+                imageFile = new File(DEFAULT_BACKGROUND);
             }
 
+            if (imageFile.isFile()) {
+                ImageIcon icon = new ImageIcon(imageFile.getPath());
+                backgroundImage = icon.getImage();
+            } else {
+                backgroundImage = null;
+            }
             repaint();
         }
 
         @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-
-            Graphics2D g2 = (Graphics2D) g.create();
-
-            GradientPaint gradient = new GradientPaint(
-                0, 0,
-                new Color(67, 91, 64),
-                0, getHeight(),
-                new Color(20, 35, 29)
-            );
-
-            g2.setPaint(gradient);
-            g2.fillRect(0, 0, getWidth(), getHeight());
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            Graphics2D g2 = (Graphics2D) graphics.create();
+            g2.setRenderingHint(
+                    RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 
             if (backgroundImage != null) {
-                g2.drawImage(
-                    backgroundImage,
-                    0,
-                    0,
-                    getWidth(),
-                    getHeight(),
-                    this
-                );
+                int imageWidth = backgroundImage.getWidth(this);
+                int imageHeight = backgroundImage.getHeight(this);
+
+                if (imageWidth > 0 && imageHeight > 0) {
+                    double scale = Math.max(
+                            (double) getWidth() / imageWidth,
+                            (double) getHeight() / imageHeight);
+                    int drawWidth = (int) (imageWidth * scale);
+                    int drawHeight = (int) (imageHeight * scale);
+                    int x = (getWidth() - drawWidth) / 2;
+                    int y = (getHeight() - drawHeight) / 2;
+                    g2.drawImage(backgroundImage, x, y, drawWidth, drawHeight, this);
+                }
+            } else {
+                GradientPaint gradient = new GradientPaint(
+                        0, 0, new Color(67, 91, 64),
+                        0, getHeight(), new Color(20, 35, 29));
+                g2.setPaint(gradient);
+                g2.fillRect(0, 0, getWidth(), getHeight());
             }
 
+            // Slightly darken the scene so foreground elements remain legible.
+            g2.setColor(new Color(0, 0, 0, 24));
+            g2.fillRect(0, 0, getWidth(), getHeight());
             g2.dispose();
         }
     }

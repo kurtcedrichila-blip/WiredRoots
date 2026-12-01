@@ -5,8 +5,9 @@ import java.util.ArrayList;
 public class GameState {
     private String currentSceneId;
     private String playerName = "Protagonist";
-    private ArrayList<String> evidenceCollected = new ArrayList<>(),
-            decisionsMade = new ArrayList<>();
+    private String playerGender = "male";
+    private ArrayList<String> evidenceCollected = new ArrayList<>();
+    private ArrayList<String> decisionsMade = new ArrayList<>();
 
     public GameState(String start) {
         currentSceneId = start;
@@ -29,6 +30,18 @@ public class GameState {
             playerName = "Protagonist";
         } else {
             playerName = name.trim();
+        }
+    }
+
+    public String getPlayerGender() {
+        return playerGender;
+    }
+
+    public void setPlayerGender(String gender) {
+        if ("female".equalsIgnoreCase(gender)) {
+            playerGender = "female";
+        } else {
+            playerGender = "male";
         }
     }
 

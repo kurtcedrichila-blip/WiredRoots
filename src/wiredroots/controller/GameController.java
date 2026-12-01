@@ -9,7 +9,7 @@ public class GameController {
     private StoryData storyData;
     private GameState gameState;
 
-    // These fields hold a selected response until the player presses Next.
+    // These fields hold a selected response until the player advances.
     private String pendingChoiceDialogue;
     private String pendingDestinationId;
 
@@ -32,6 +32,10 @@ public class GameController {
         gameState.setPlayerName(name);
     }
 
+    public String getPlayerGender() {
+        return gameState.getPlayerGender();
+    }
+
     public boolean hasPendingChoiceResponse() {
         return pendingDestinationId != null;
     }
@@ -41,7 +45,7 @@ public class GameController {
     }
 
     public boolean advanceToNextScene() {
-        // A selected choice response must be displayed before changing scenes.
+        // A selected response must be displayed before changing scenes.
         if (hasPendingChoiceResponse()) {
             if (!moveToScene(pendingDestinationId)) {
                 return false;
@@ -92,6 +96,15 @@ public class GameController {
                 || choice.getDialogue() == null
                 || choice.getDialogue().trim().isEmpty()) {
             return false;
+        }
+
+        // Remember which protagonist sprite set should be displayed.
+        if ("S01_SELECT".equals(scene.getSceneId())) {
+            if ("S01_FEMALE".equals(choice.getNextSceneId())) {
+                gameState.setPlayerGender("female");
+            } else if ("S01_MALE".equals(choice.getNextSceneId())) {
+                gameState.setPlayerGender("male");
+            }
         }
 
         pendingChoiceDialogue = choice.getDialogue();

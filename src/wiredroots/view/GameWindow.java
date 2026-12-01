@@ -475,6 +475,12 @@ public class GameWindow extends JFrame {
         genderButton.setCursor(java.awt.Cursor.getPredefinedCursor(
                 java.awt.Cursor.HAND_CURSOR));
 
+        // Keep Swing's look-and-feel from drawing an unintended rollover
+        // icon/state over the selected portrait card.
+        genderButton.setRolloverEnabled(false);
+        genderButton.setOpaque(true);
+        genderButton.setContentAreaFilled(true);
+
         if (spriteFile.isFile()) {
             ImageIcon original = new ImageIcon(spriteFile.getPath());
             int sourceWidth = original.getIconWidth();
@@ -486,6 +492,11 @@ public class GameWindow extends JFrame {
                     targetWidth, targetHeight, Image.SCALE_SMOOTH);
             genderButton.setIcon(new ImageIcon(scaled));
         }
+
+        // Explicitly keep the same portrait in every button visual state.
+        genderButton.setRolloverIcon(genderButton.getIcon());
+        genderButton.setPressedIcon(genderButton.getIcon());
+        genderButton.setDisabledIcon(genderButton.getIcon());
 
         genderButton.addActionListener(event -> {
             int choiceIndex = gender.equals("male") ? 0 : 1;
@@ -622,8 +633,8 @@ public class GameWindow extends JFrame {
                     if (isSpeaker) {
                         int expressionSeparator = path.lastIndexOf('_');
                         if (expressionSeparator >= 0) {
-                            String talkingPath = path.substring(0, expressionSeparator + 1)
-                                    + "talk.png";
+                            String talkingPath = path.substring(0, path.length() - 4)
+                                    + "_talk.png";
                             talkingImage = loadImage(talkingPath);
                         }
                     }

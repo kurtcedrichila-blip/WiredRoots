@@ -28,6 +28,7 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
@@ -50,6 +51,8 @@ public class GameWindow extends JFrame {
     private final JPanel rootPanel;
 
     private BackgroundPanel gameBackground;
+    private JLayeredPane gameLayer;
+    private JPanel genderChoicesPanel;
     private JLabel speakerLabel;
     private CharacterStage characterStage;
     private JTextArea dialogueArea;
@@ -71,7 +74,7 @@ public class GameWindow extends JFrame {
 
         createGameScreen();
         rootPanel.add(createTitleScreen(), "TITLE");
-        rootPanel.add(gameBackground, "GAME");
+        rootPanel.add(gameLayer, "GAME");
 
         setContentPane(rootPanel);
         installAdvanceControls();
@@ -139,33 +142,37 @@ public class GameWindow extends JFrame {
     }
 
     private void createGameScreen() {
+        // The layered pane lets character sprites extend behind the dialogue box.
+        gameLayer = new JLayeredPane();
+        gameLayer.setPreferredSize(new Dimension(1280, 720));
+        gameLayer.setLayout(null);
+
         gameBackground = new BackgroundPanel();
-        gameBackground.setLayout(new BorderLayout());
+        gameBackground.setBounds(0, 0, 1280, 720);
+        gameLayer.add(gameBackground, Integer.valueOf(0));
 
         characterStage = new CharacterStage();
-        gameBackground.add(characterStage, BorderLayout.CENTER);
+        characterStage.setBounds(0, 0, 1280, 720);
+        gameLayer.add(characterStage, Integer.valueOf(100));
 
-        JPanel dialoguePanel = new JPanel(new BorderLayout(0, 12)) {
+        JPanel dialoguePanel = new JPanel(new BorderLayout(0, 10)) {
             @Override
             protected void paintComponent(Graphics graphics) {
                 Graphics2D g2 = (Graphics2D) graphics.create();
-                g2.setColor(new Color(12, 22, 18, 232));
+                g2.setColor(new Color(12, 22, 18, 238));
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 22, 22);
                 g2.dispose();
                 super.paintComponent(graphics);
             }
         };
         dialoguePanel.setOpaque(false);
-        dialoguePanel.setBorder(BorderFactory.createEmptyBorder(16, 22, 13, 22));
-        dialoguePanel.setPreferredSize(new Dimension(1280, 235));
+        dialoguePanel.setBorder(BorderFactory.createEmptyBorder(15, 24, 12, 24));
+        dialoguePanel.setBounds(0, 485, 1280, 235);
 
         speakerLabel = new JLabel("Narrator");
         speakerLabel.setFont(new Font("Serif", Font.BOLD, 25));
         speakerLabel.setForeground(new Color(225, 205, 143));
         dialoguePanel.add(speakerLabel, BorderLayout.NORTH);
-
-        JPanel bodyPanel = new JPanel(new BorderLayout(22, 0));
-        bodyPanel.setOpaque(false);
 
         dialogueArea = new JTextArea();
         dialogueArea.setFont(new Font("SansSerif", Font.PLAIN, 19));
@@ -177,15 +184,22 @@ public class GameWindow extends JFrame {
         dialogueArea.setFocusable(false);
         dialogueArea.setOpaque(false);
         dialogueArea.setBorder(BorderFactory.createEmptyBorder(5, 2, 5, 8));
-        bodyPanel.add(dialogueArea, BorderLayout.CENTER);
+        dialoguePanel.add(dialogueArea, BorderLayout.CENTER);
 
+        clickHint = new JLabel("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
+        clickHint.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        clickHint.setForeground(new Color(190, 197, 179));
+        dialoguePanel.add(clickHint, BorderLayout.SOUTH);
+        gameLayer.add(dialoguePanel, Integer.valueOf(200));
+
+        // Ordinary story choices sit above the dialogue box, on the right.
         choicesPanel = new JPanel();
         choicesPanel.setOpaque(false);
         choicesPanel.setLayout(new BoxLayout(choicesPanel, BoxLayout.Y_AXIS));
 
         choicesHolder = new JPanel(new BorderLayout(0, 8));
         choicesHolder.setOpaque(false);
-        choicesHolder.setPreferredSize(new Dimension(355, 150));
+        choicesHolder.setBounds(900, 325, 355, 150);
 
         JLabel choiceHeading = new JLabel("MAKE A CHOICE");
         choiceHeading.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -198,25 +212,35 @@ public class GameWindow extends JFrame {
         choiceScroll.getViewport().setOpaque(false);
         choiceScroll.getVerticalScrollBar().setUnitIncrement(16);
         choicesHolder.add(choiceScroll, BorderLayout.CENTER);
-        bodyPanel.add(choicesHolder, BorderLayout.EAST);
+        gameLayer.add(choicesHolder, Integer.valueOf(300));
 
-        dialoguePanel.add(bodyPanel, BorderLayout.CENTER);
+        // The protagonist selection uses two illustrated cards centered above the dialogue box.
+        genderChoicesPanel = new JPanel(new java.awt.FlowLayout(
+                java.awt.FlowLayout.CENTER, 34, 0));
+        genderChoicesPanel.setOpaque(false);
+        genderChoicesPanel.setBounds(0, 285, 1280, 195);
+        gameLayer.add(genderChoicesPanel, Integer.valueOf(300));
 
-        clickHint = new JLabel("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
-        clickHint.setFont(new Font("SansSerif", Font.PLAIN, 11));
-        clickHint.setForeground(new Color(190, 197, 179));
-        dialoguePanel.add(clickHint, BorderLayout.SOUTH);
-
-        gameBackground.add(dialoguePanel, BorderLayout.SOUTH);
-
-        // Mouse events on presentation elements advance the scene.
+        addAdvanceListener(gameLayer);
         addAdvanceListener(gameBackground);
         addAdvanceListener(characterStage);
         addAdvanceListener(dialoguePanel);
         addAdvanceListener(speakerLabel);
-        addAdvanceListener(bodyPanel);
         addAdvanceListener(dialogueArea);
         addAdvanceListener(clickHint);
+
+        gameLayer.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent event) {
+                int width = gameLayer.getWidth();
+                int height = gameLayer.getHeight();
+                gameBackground.setBounds(0, 0, width, height);
+                characterStage.setBounds(0, 0, width, height);
+                dialoguePanel.setBounds(0, height - 235, width, 235);
+                choicesHolder.setBounds(width - 380, height - 395, 355, 150);
+                genderChoicesPanel.setBounds(0, height - 435, width, 195);
+            }
+        });
     }
 
     private void addAdvanceListener(JComponent component) {
@@ -255,12 +279,16 @@ public class GameWindow extends JFrame {
             dialogueArea.setText("Unable to load this scene.");
             choicesPanel.removeAll();
             choicesHolder.setVisible(false);
+            genderChoicesPanel.setVisible(false);
             characterStage.clearCharacters();
             return;
         }
 
         gameBackground.setBackgroundImage(currentScene.getBackgroundPath());
         choicesPanel.removeAll();
+        genderChoicesPanel.removeAll();
+        choicesHolder.setVisible(false);
+        genderChoicesPanel.setVisible(false);
 
         if (controller.hasPendingChoiceResponse()) {
             speakerLabel.setText(controller.getPlayerName());
@@ -269,7 +297,6 @@ public class GameWindow extends JFrame {
                     currentScene.getOnstage(),
                     "Protagonist",
                     currentScene.getExpression());
-            choicesHolder.setVisible(false);
             clickHint.setText("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
         } else {
             String characterName = currentScene.getCharacterName();
@@ -285,14 +312,19 @@ public class GameWindow extends JFrame {
                 }
             }
             speakerLabel.setText(displayName);
-
             dialogueArea.setText(currentScene.getDialogue());
+
             characterStage.showCharacters(
                     currentScene.getOnstage(),
                     characterName,
                     currentScene.getExpression());
 
-            if (!currentScene.getChoices().isEmpty()) {
+            if (currentScene.getSceneId().equals("S01_SELECT")) {
+                addGenderChoiceButton("Male", "male");
+                addGenderChoiceButton("Female", "female");
+                genderChoicesPanel.setVisible(true);
+                clickHint.setText("CHOOSE YOUR PROTAGONIST");
+            } else if (!currentScene.getChoices().isEmpty()) {
                 for (int i = 0; i < currentScene.getChoices().size(); i++) {
                     final int choiceIndex = i;
                     Choice choice = currentScene.getChoices().get(i);
@@ -308,17 +340,11 @@ public class GameWindow extends JFrame {
                             BorderFactory.createEmptyBorder(9, 12, 9, 12)));
                     choiceButton.setAlignmentX(Component.LEFT_ALIGNMENT);
                     choiceButton.setMaximumSize(new Dimension(340, 58));
-                    choiceButton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+                    choiceButton.setCursor(java.awt.Cursor.getPredefinedCursor(
+                            java.awt.Cursor.HAND_CURSOR));
 
                     choiceButton.addActionListener(e -> {
-                        StoryNode selectedScene = controller.getCurrentScene();
-                        boolean isGenderSelection = selectedScene != null
-                                && selectedScene.getSceneId().equals("S01_SELECT");
-
                         if (controller.selectChoice(choiceIndex)) {
-                            if (isGenderSelection) {
-                                askForPlayerName();
-                            }
                             displayCurrentScene();
                         }
                     });
@@ -330,7 +356,6 @@ public class GameWindow extends JFrame {
                 choicesHolder.setVisible(true);
                 clickHint.setText("SELECT A RESPONSE");
             } else {
-                choicesHolder.setVisible(false);
                 String nextSceneId = currentScene.getNextSceneId();
                 boolean hasNextScene = nextSceneId != null && !nextSceneId.isEmpty();
                 clickHint.setText(hasNextScene
@@ -342,8 +367,49 @@ public class GameWindow extends JFrame {
         dialogueArea.setCaretPosition(0);
         choicesPanel.revalidate();
         choicesPanel.repaint();
-        gameBackground.revalidate();
-        gameBackground.repaint();
+        genderChoicesPanel.revalidate();
+        genderChoicesPanel.repaint();
+        gameLayer.revalidate();
+        gameLayer.repaint();
+    }
+
+    private void addGenderChoiceButton(String label, String gender) {
+        String folder = "assets/characters/Protagonists/"
+                + (gender.equals("female") ? "Female/" : "Male/");
+        String prefix = gender.equals("female") ? "female_main_" : "male_main_";
+        File spriteFile = new File(folder + prefix + "thinking.png");
+
+        JButton genderButton = new JButton(label);
+        genderButton.setFont(new Font("SansSerif", Font.BOLD, 17));
+        genderButton.setForeground(new Color(247, 244, 231));
+        genderButton.setBackground(new Color(35, 55, 42, 230));
+        genderButton.setFocusPainted(false);
+        genderButton.setHorizontalTextPosition(SwingConstants.CENTER);
+        genderButton.setVerticalTextPosition(SwingConstants.BOTTOM);
+        genderButton.setIconTextGap(6);
+        genderButton.setPreferredSize(new Dimension(205, 185));
+        genderButton.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(190, 177, 126), 2),
+                BorderFactory.createEmptyBorder(7, 12, 7, 12)));
+        genderButton.setCursor(java.awt.Cursor.getPredefinedCursor(
+                java.awt.Cursor.HAND_CURSOR));
+
+        if (spriteFile.isFile()) {
+            ImageIcon original = new ImageIcon(spriteFile.getPath());
+            Image scaled = original.getImage().getScaledInstance(
+                    130, 145, Image.SCALE_SMOOTH);
+            genderButton.setIcon(new ImageIcon(scaled));
+        }
+
+        genderButton.addActionListener(event -> {
+            int choiceIndex = gender.equals("male") ? 0 : 1;
+            if (controller.selectChoice(choiceIndex)) {
+                askForPlayerName();
+                displayCurrentScene();
+            }
+        });
+
+        genderChoicesPanel.add(genderButton);
     }
 
     private String getSpritePath(String characterName, String expression) {
@@ -384,6 +450,13 @@ public class GameWindow extends JFrame {
 
         if (expression == null || expression.trim().isEmpty()) {
             expression = "neutral";
+        }
+
+        // Tired is the visual baseline for Adrian and Mayor Roberto.
+        if (expression.equals("neutral")
+                && (characterName.equals("Adrian Cruz")
+                || characterName.equals("Mayor Roberto Salcedo"))) {
+            expression = "tired";
         }
 
         String requestedPath = folder + prefix + expression + ".png";
@@ -517,8 +590,9 @@ public class GameWindow extends JFrame {
                 int x = centerX - drawWidth / 2;
                 int y = getHeight() - drawHeight;
 
-                // Characters on the right face inward toward the conversation.
-                if (i % 2 == 1) {
+                // The source sprites face left; flip the left-side character
+                // so both participants face toward the center of the scene.
+                if (characterCount > 1 && i < characterCount / 2) {
                     g2.drawImage(image,
                             x + drawWidth, y,
                             -drawWidth, drawHeight, this);

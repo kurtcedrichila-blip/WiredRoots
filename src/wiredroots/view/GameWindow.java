@@ -616,8 +616,20 @@ public class GameWindow extends JFrame {
 
                 BufferedImage image = loadImage(path);
                 if (image != null) {
+                    boolean isSpeaker = sameCharacter(characterName, speakerName);
+                    BufferedImage talkingImage = null;
+
+                    if (isSpeaker) {
+                        int expressionSeparator = path.lastIndexOf('_');
+                        if (expressionSeparator >= 0) {
+                            String talkingPath = path.substring(0, expressionSeparator + 1)
+                                    + "talk.png";
+                            talkingImage = loadImage(talkingPath);
+                        }
+                    }
+
                     visibleCharacters.add(new StageCharacter(
-                            image, sameCharacter(characterName, speakerName)));
+                            image, talkingImage, isSpeaker));
                 }
             }
 
@@ -673,6 +685,11 @@ public class GameWindow extends JFrame {
             for (int i = 0; i < characterCount; i++) {
                 StageCharacter character = visibleCharacters.get(i);
                 BufferedImage image = character.image;
+                if (talking && character.isSpeaker
+                        && character.talkingImage != null
+                        && (talkingFrame == 1 || talkingFrame == 3)) {
+                    image = character.talkingImage;
+                }
 
                 int originalWidth = image.getWidth();
                 int originalHeight = image.getHeight();
@@ -721,10 +738,13 @@ public class GameWindow extends JFrame {
 
     private class StageCharacter {
         private BufferedImage image;
+        private BufferedImage talkingImage;
         private boolean isSpeaker;
 
-        public StageCharacter(BufferedImage image, boolean isSpeaker) {
+        public StageCharacter(BufferedImage image,
+                BufferedImage talkingImage, boolean isSpeaker) {
             this.image = image;
+            this.talkingImage = talkingImage;
             this.isSpeaker = isSpeaker;
         }
     }

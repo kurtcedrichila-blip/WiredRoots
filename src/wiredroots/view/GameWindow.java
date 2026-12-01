@@ -197,28 +197,19 @@ public class GameWindow extends JFrame {
         choicesPanel.setOpaque(false);
         choicesPanel.setLayout(new BoxLayout(choicesPanel, BoxLayout.Y_AXIS));
 
-        choicesHolder = new JPanel(new BorderLayout(0, 8));
+        choicesHolder = new JPanel(new BorderLayout());
         choicesHolder.setOpaque(false);
-        choicesHolder.setBounds(900, 325, 355, 150);
-
-        JLabel choiceHeading = new JLabel("MAKE A CHOICE");
-        choiceHeading.setFont(new Font("SansSerif", Font.BOLD, 13));
-        choiceHeading.setForeground(new Color(225, 205, 143));
-        choicesHolder.add(choiceHeading, BorderLayout.NORTH);
-
-        JScrollPane choiceScroll = new JScrollPane(choicesPanel);
-        choiceScroll.setBorder(BorderFactory.createEmptyBorder());
-        choiceScroll.setOpaque(false);
-        choiceScroll.getViewport().setOpaque(false);
-        choiceScroll.getVerticalScrollBar().setUnitIncrement(16);
-        choicesHolder.add(choiceScroll, BorderLayout.CENTER);
+        choicesHolder.setBounds(850, 265, 405, 210);
+        choicesPanel.setLayout(new BoxLayout(choicesPanel, BoxLayout.Y_AXIS));
+        choicesPanel.add(Box.createVerticalGlue());
+        choicesHolder.add(choicesPanel, BorderLayout.CENTER);
         gameLayer.add(choicesHolder, Integer.valueOf(300));
 
         // The protagonist selection uses two illustrated cards centered above the dialogue box.
         genderChoicesPanel = new JPanel(new java.awt.FlowLayout(
                 java.awt.FlowLayout.CENTER, 34, 0));
         genderChoicesPanel.setOpaque(false);
-        genderChoicesPanel.setBounds(0, 285, 1280, 195);
+        genderChoicesPanel.setBounds(0, 220, 1280, 245);
         gameLayer.add(genderChoicesPanel, Integer.valueOf(300));
 
         addAdvanceListener(gameLayer);
@@ -237,8 +228,8 @@ public class GameWindow extends JFrame {
                 gameBackground.setBounds(0, 0, width, height);
                 characterStage.setBounds(0, 0, width, height);
                 dialoguePanel.setBounds(0, height - 235, width, 235);
-                choicesHolder.setBounds(width - 380, height - 395, 355, 150);
-                genderChoicesPanel.setBounds(0, height - 435, width, 195);
+                choicesHolder.setBounds(width - 435, height - 455, 410, 220);
+                genderChoicesPanel.setBounds(0, height - 500, width, 245);
             }
         });
     }
@@ -286,6 +277,7 @@ public class GameWindow extends JFrame {
 
         gameBackground.setBackgroundImage(currentScene.getBackgroundPath());
         choicesPanel.removeAll();
+        choicesPanel.add(Box.createVerticalGlue());
         genderChoicesPanel.removeAll();
         choicesHolder.setVisible(false);
         genderChoicesPanel.setVisible(false);
@@ -314,10 +306,15 @@ public class GameWindow extends JFrame {
             speakerLabel.setText(displayName);
             dialogueArea.setText(currentScene.getDialogue());
 
-            characterStage.showCharacters(
-                    currentScene.getOnstage(),
-                    characterName,
-                    currentScene.getExpression());
+            if (currentScene.getSceneId().equals("S01_SELECT")) {
+                // The gender-selection screen displays only the two portrait cards.
+                characterStage.clearCharacters();
+            } else {
+                characterStage.showCharacters(
+                        currentScene.getOnstage(),
+                        characterName,
+                        currentScene.getExpression());
+            }
 
             if (currentScene.getSceneId().equals("S01_SELECT")) {
                 addGenderChoiceButton("Male", "male");
@@ -338,8 +335,10 @@ public class GameWindow extends JFrame {
                     choiceButton.setBorder(BorderFactory.createCompoundBorder(
                             BorderFactory.createLineBorder(new Color(111, 132, 91)),
                             BorderFactory.createEmptyBorder(9, 12, 9, 12)));
-                    choiceButton.setAlignmentX(Component.LEFT_ALIGNMENT);
-                    choiceButton.setMaximumSize(new Dimension(340, 58));
+                    choiceButton.setAlignmentX(Component.RIGHT_ALIGNMENT);
+                    choiceButton.setPreferredSize(new Dimension(395, 58));
+                    choiceButton.setMinimumSize(new Dimension(395, 58));
+                    choiceButton.setMaximumSize(new Dimension(395, 58));
                     choiceButton.setCursor(java.awt.Cursor.getPredefinedCursor(
                             java.awt.Cursor.HAND_CURSOR));
 
@@ -350,7 +349,9 @@ public class GameWindow extends JFrame {
                     });
 
                     choicesPanel.add(choiceButton);
-                    choicesPanel.add(Box.createVerticalStrut(7));
+                    if (i < currentScene.getChoices().size() - 1) {
+                        choicesPanel.add(Box.createVerticalStrut(7));
+                    }
                 }
 
                 choicesHolder.setVisible(true);
@@ -387,7 +388,7 @@ public class GameWindow extends JFrame {
         genderButton.setHorizontalTextPosition(SwingConstants.CENTER);
         genderButton.setVerticalTextPosition(SwingConstants.BOTTOM);
         genderButton.setIconTextGap(6);
-        genderButton.setPreferredSize(new Dimension(205, 185));
+        genderButton.setPreferredSize(new Dimension(225, 235));
         genderButton.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(190, 177, 126), 2),
                 BorderFactory.createEmptyBorder(7, 12, 7, 12)));
@@ -396,8 +397,13 @@ public class GameWindow extends JFrame {
 
         if (spriteFile.isFile()) {
             ImageIcon original = new ImageIcon(spriteFile.getPath());
+            int sourceWidth = original.getIconWidth();
+            int sourceHeight = original.getIconHeight();
+            int targetHeight = 185;
+            int targetWidth = Math.max(1,
+                    (int) ((double) sourceWidth / sourceHeight * targetHeight));
             Image scaled = original.getImage().getScaledInstance(
-                    130, 145, Image.SCALE_SMOOTH);
+                    targetWidth, targetHeight, Image.SCALE_SMOOTH);
             genderButton.setIcon(new ImageIcon(scaled));
         }
 
@@ -578,8 +584,11 @@ public class GameWindow extends JFrame {
                 double maximumWidth = characterCount == 1
                         ? 540.0
                         : Math.max(180.0, getWidth() / (characterCount + 0.6));
+                // The dialogue panel covers the lower portion of the sprite.
+                // Increase the rendered height so the character remains visible
+                // from head through torso above the dialogue panel.
                 double scale = Math.min(
-                        480.0 / originalHeight,
+                        650.0 / originalHeight,
                         maximumWidth / originalWidth);
 
                 int drawWidth = Math.max(1, (int) (originalWidth * scale));

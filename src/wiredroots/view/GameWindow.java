@@ -563,6 +563,7 @@ public class GameWindow extends JFrame {
         private final Map<String, BufferedImage> imageCache = new HashMap<>();
         private final List<StageCharacter> visibleCharacters = new ArrayList<>();
         private boolean talking;
+        private int talkingFrame;
 
         public CharacterStage() {
             setOpaque(false);
@@ -576,10 +577,14 @@ public class GameWindow extends JFrame {
 
         public void setTalking(boolean talking) {
             this.talking = talking;
+            if (!talking) {
+                talkingFrame = 0;
+            }
             repaint();
         }
 
         public void advanceTalkingFrame() {
+            talkingFrame = (talkingFrame + 1) % 4;
             repaint();
         }
 
@@ -689,7 +694,14 @@ public class GameWindow extends JFrame {
                 int centerX = (int) ((i + 1.0) * getWidth()
                         / (characterCount + 1.0));
                 int x = centerX - drawWidth / 2;
-                int talkingOffset = talking && character.isSpeaker ? -3 : 0;
+                int talkingOffset = 0;
+                if (talking && character.isSpeaker) {
+                    if (talkingFrame == 1) {
+                        talkingOffset = -3;
+                    } else if (talkingFrame == 3) {
+                        talkingOffset = 2;
+                    }
+                }
                 int y = getHeight() - drawHeight + talkingOffset;
 
                 // The source sprites face left; flip the left-side character

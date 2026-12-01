@@ -457,26 +457,23 @@ public class GameWindow extends JFrame {
         String prefix = gender.equals("female") ? "female_main_" : "male_main_";
         File spriteFile = new File(folder + prefix + "smug.png");
 
-        JButton genderButton = new JButton(label);
-        genderButton.setFont(new Font("SansSerif", Font.BOLD, 17));
-        genderButton.setForeground(new Color(247, 244, 231));
-        genderButton.setBackground(new Color(35, 55, 42, 230));
-        genderButton.setFocusPainted(false);
-        genderButton.setHorizontalTextPosition(SwingConstants.CENTER);
-        genderButton.setVerticalTextPosition(SwingConstants.BOTTOM);
-        genderButton.setIconTextGap(6);
-        genderButton.setPreferredSize(new Dimension(225, 235));
-        genderButton.setBorder(BorderFactory.createCompoundBorder(
+        // Use a JPanel instead of JButton for the portrait card.
+        // JButton's Look-and-Feel UI delegate can paint rollover/pressed
+        // icon states independently, which caused the ghost portrait effect.
+        JPanel genderCard = new JPanel();
+        genderCard.setLayout(new BoxLayout(genderCard, BoxLayout.Y_AXIS));
+        genderCard.setOpaque(true);
+        genderCard.setBackground(new Color(35, 55, 42, 230));
+        genderCard.setPreferredSize(new Dimension(225, 235));
+        genderCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(190, 177, 126), 2),
                 BorderFactory.createEmptyBorder(7, 12, 7, 12)));
-        genderButton.setCursor(java.awt.Cursor.getPredefinedCursor(
+        genderCard.setCursor(java.awt.Cursor.getPredefinedCursor(
                 java.awt.Cursor.HAND_CURSOR));
 
-        // Keep Swing's look-and-feel from drawing an unintended rollover
-        // icon/state over the selected portrait card.
-        genderButton.setRolloverEnabled(false);
-        genderButton.setOpaque(true);
-        genderButton.setContentAreaFilled(true);
+        JLabel portraitLabel = new JLabel();
+        portraitLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        portraitLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         if (spriteFile.isFile()) {
             ImageIcon original = new ImageIcon(spriteFile.getPath());
@@ -487,23 +484,38 @@ public class GameWindow extends JFrame {
                     (int) ((double) sourceWidth / sourceHeight * targetHeight));
             Image scaled = original.getImage().getScaledInstance(
                     targetWidth, targetHeight, Image.SCALE_SMOOTH);
-            genderButton.setIcon(new ImageIcon(scaled));
+            portraitLabel.setIcon(new ImageIcon(scaled));
         }
 
-        // Explicitly keep the same portrait in every button visual state.
-        genderButton.setRolloverIcon(genderButton.getIcon());
-        genderButton.setPressedIcon(genderButton.getIcon());
-        genderButton.setDisabledIcon(genderButton.getIcon());
+        JLabel nameLabel = new JLabel(label);
+        nameLabel.setFont(new Font("SansSerif", Font.BOLD, 17));
+        nameLabel.setForeground(new Color(247, 244, 231));
+        nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        genderButton.addActionListener(event -> {
-            int choiceIndex = gender.equals("male") ? 0 : 1;
-            if (controller.selectChoice(choiceIndex)) {
-                askForPlayerName();
-                displayCurrentScene();
+        genderCard.add(Box.createVerticalGlue());
+        genderCard.add(portraitLabel);
+        genderCard.add(Box.createVerticalStrut(6));
+        genderCard.add(nameLabel);
+        genderCard.add(Box.createVerticalGlue());
+
+        MouseAdapter selectGender = new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                int choiceIndex = gender.equals("male") ? 0 : 1;
+                if (controller.selectChoice(choiceIndex)) {
+                    askForPlayerName();
+                    displayCurrentScene();
+                }
             }
-        });
+        };
 
-        genderChoicesPanel.add(genderButton);
+        // Mouse events on child labels do not bubble up to their parent panel,
+        // so register the same click handler on each visible part of the card.
+        genderCard.addMouseListener(selectGender);
+        portraitLabel.addMouseListener(selectGender);
+        nameLabel.addMouseListener(selectGender);
+
+        genderChoicesPanel.add(genderCard);
     }
 
     private String getSpritePath(String characterName, String expression) {
@@ -722,9 +734,9 @@ public class GameWindow extends JFrame {
                 int talkingOffset = 0;
                 if (talking && character.isSpeaker) {
                     if (talkingFrame == 1) {
-                        talkingOffset = -3;
+                        talkingOffset = -1;
                     } else if (talkingFrame == 3) {
-                        talkingOffset = 2;
+                        talkingOffset = 1;
                     }
                 }
                 int y = getHeight() - drawHeight + talkingOffset;

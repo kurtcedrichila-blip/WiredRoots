@@ -1785,7 +1785,7 @@ id=S_TRAP_HEARING_LINE2
 background=
 character=Protagonist
 dialogue<<
-The restricted, unredacted working annex is still in the my possession. It contains preliminary estimates as well as staff names and personal contact details.
+The restricted, unredacted working annex is still in my possession. It contains preliminary estimates as well as staff names and personal contact details.
 >>DIALOGUE
 next=S_TRAP_HEARING_LINE3
 [/NODE]

@@ -441,8 +441,7 @@ public class GameWindow extends JFrame {
 
                 BufferedImage image = loadImage(path);
                 if (image != null) {
-                    visibleCharacters.add(new StageCharacter(
-                            characterName, image, visibleCharacters.size()));
+                    visibleCharacters.add(new StageCharacter(image));
                 }
             }
 
@@ -503,9 +502,12 @@ public class GameWindow extends JFrame {
                 int originalHeight = image.getHeight();
 
                 // Keep the sprite large but leave room for another character.
+                double maximumWidth = characterCount == 1
+                        ? 540.0
+                        : Math.max(180.0, getWidth() / (characterCount + 0.6));
                 double scale = Math.min(
-                        585.0 / originalHeight,
-                        (characterCount == 1 ? 540.0 : 500.0) / originalWidth);
+                        480.0 / originalHeight,
+                        maximumWidth / originalWidth);
 
                 int drawWidth = Math.max(1, (int) (originalWidth * scale));
                 int drawHeight = Math.max(1, (int) (originalHeight * scale));
@@ -530,14 +532,10 @@ public class GameWindow extends JFrame {
     }
 
     private class StageCharacter {
-        private String name;
         private BufferedImage image;
-        private int position;
 
-        public StageCharacter(String name, BufferedImage image, int position) {
-            this.name = name;
+        public StageCharacter(BufferedImage image) {
             this.image = image;
-            this.position = position;
         }
     }
 

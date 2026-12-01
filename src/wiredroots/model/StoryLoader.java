@@ -179,6 +179,22 @@ public class StoryLoader {
                     currentNode.characterSeen = true;
                     currentNode.characterName = value;
 
+                } else if (key.equals("expression")) {
+                    if (currentNode.expressionSeen) {
+                        throw formatError(lineNumber,
+                                "Duplicate expression property.");
+                    }
+                    currentNode.expressionSeen = true;
+                    currentNode.expression = value;
+
+                } else if (key.equals("onstage")) {
+                    if (currentNode.onstageSeen) {
+                        throw formatError(lineNumber,
+                                "Duplicate onstage property.");
+                    }
+                    currentNode.onstageSeen = true;
+                    currentNode.onstage = parseOnstage(value, lineNumber);
+
                 } else if (key.equals("next")) {
                     if (currentNode.nextSeen) {
                         throw formatError(lineNumber, "Duplicate next property.");
@@ -246,10 +262,22 @@ public class StoryLoader {
                     + " cannot have both choices and an automatic next scene.");
         }
 
+        String expression = builder.expressionSeen
+                ? builder.expression : "neutral";
+        if (!isValidExpression(expression)) {
+            throw formatError(lineNumber,
+                    "Unsupported expression '" + expression + "' in scene "
+                    + builder.sceneId + ".");
+        }
+
+        ArrayList<String> onstage = builder.onstageSeen
+                ? builder.onstage : new ArrayList<String>();
         StoryNode node = new StoryNode(
                 builder.sceneId,
                 builder.backgroundPath,
                 builder.characterName,
+                expression,
+                onstage,
                 builder.dialogue.toString(),
                 builder.nextSceneId
         );
@@ -325,6 +353,39 @@ public class StoryLoader {
         ));
     }
 
+    private static ArrayList<String> parseOnstage(
+            String value, int lineNumber) {
+        ArrayList<String> characters = new ArrayList<>();
+        if (value.trim().isEmpty()) {
+            throw formatError(lineNumber,
+                    "The onstage property cannot be empty.");
+        }
+
+        String[] names = value.split("\\|", -1);
+        for (String name : names) {
+            String trimmedName = name.trim();
+            if (trimmedName.isEmpty()) {
+                throw formatError(lineNumber,
+                        "The onstage property contains an empty character name.");
+            }
+            if (characters.contains(trimmedName)) {
+                throw formatError(lineNumber,
+                        "Duplicate character in onstage property: " + trimmedName);
+            }
+            characters.add(trimmedName);
+        }
+        return characters;
+    }
+
+    private static boolean isValidExpression(String expression) {
+        return expression.equals("neutral")
+                || expression.equals("happy")
+                || expression.equals("sad")
+                || expression.equals("angry")
+                || expression.equals("surprised")
+                || expression.equals("thinking");
+    }
+
     private static IllegalArgumentException formatError(
             int lineNumber, String message) {
         return new IllegalArgumentException(
@@ -336,12 +397,16 @@ public class StoryLoader {
         private String sceneId = "";
         private String backgroundPath = "";
         private String characterName = "";
+        private String expression = "neutral";
+        private ArrayList<String> onstage = new ArrayList<>();
         private String nextSceneId;
         private StringBuilder dialogue = new StringBuilder();
         private ArrayList<Choice> choices = new ArrayList<>();
         private boolean idSeen;
         private boolean backgroundSeen;
         private boolean characterSeen;
+        private boolean expressionSeen;
+        private boolean onstageSeen;
         private boolean nextSeen;
         private boolean dialogueStarted;
     }

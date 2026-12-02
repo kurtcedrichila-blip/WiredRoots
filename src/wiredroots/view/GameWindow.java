@@ -97,7 +97,7 @@ public class GameWindow extends JFrame {
         JButton button = new JButton(text);
 
         // Keep the title menu as text only: no button fill, border, or focus box.
-        button.setFont(new Font("Serif", Font.BOLD, 22));
+        button.setFont(new Font("Serif", Font.BOLD, 25));
         button.setForeground(new Color(247, 242, 225));
         button.setContentAreaFilled(false);
         button.setOpaque(false);
@@ -106,8 +106,8 @@ public class GameWindow extends JFrame {
         button.setFocusable(true);
         button.setMargin(new Insets(4, 12, 4, 12));
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.setPreferredSize(new Dimension(280, 42));
-        button.setMaximumSize(new Dimension(280, 42));
+        button.setPreferredSize(new Dimension(300, 46));
+        button.setMaximumSize(new Dimension(300, 46));
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
 
         Color normalColor = new Color(247, 242, 225);
@@ -117,13 +117,13 @@ public class GameWindow extends JFrame {
             @Override
             public void mouseEntered(MouseEvent event) {
                 button.setForeground(hoverColor);
-                button.setFont(new Font("Serif", Font.BOLD, 24));
+                button.setFont(new Font("Serif", Font.BOLD, 27));
             }
 
             @Override
             public void mouseExited(MouseEvent event) {
                 button.setForeground(normalColor);
-                button.setFont(new Font("Serif", Font.BOLD, 22));
+                button.setFont(new Font("Serif", Font.BOLD, 25));
             }
         });
 
@@ -787,10 +787,7 @@ public class GameWindow extends JFrame {
             try {
                 if (imageFile != null) {
                     backgroundImage = ImageIO.read(imageFile);
-                    if (backgroundImage != null) {
-                        System.out.println("Loaded background image: "
-                                + imageFile.getAbsolutePath());
-                    }
+                    // Keep successful image loads quiet; only failures are logged.
                 } else {
                     backgroundImage = null;
                 }

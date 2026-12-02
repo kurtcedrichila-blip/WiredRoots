@@ -19,21 +19,20 @@ public class WiredRoots {
                     throw new IllegalArgumentException("Story is missing starting scene S01.");
                 }
             } catch (IOException | IllegalArgumentException e) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Unable to load story:\n" + e.getMessage(),
-                        "Story Loading Error",
-                        JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null,
+                                            "Unable to load story:\n" + e.getMessage(),
+                                            "Story Loading Error",
+                                            JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             GameState gameState = new GameState("S01");
-            // Initialize controller
+
             GameController controller = new GameController(
                 storyData,
                 gameState
             );
-            // Initialize game window
+
             GameWindow gameWindow = new GameWindow(controller);
             gameWindow.setVisible(true);
         });

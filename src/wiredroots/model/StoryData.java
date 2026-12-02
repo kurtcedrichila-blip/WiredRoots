@@ -19,12 +19,15 @@ public class StoryData {
         }
         scenes.put(id, scene);
     }
+
     public StoryNode getScene(String id) {
         return scenes.get(id);
     }
+
     public boolean hasScene(String id) {
         return scenes.containsKey(id);
     }
+
     public void validateDestinations() {
         for (StoryNode scene : scenes.values()) {
             if (scene.getNextSceneId() != null){
@@ -35,14 +38,12 @@ public class StoryData {
             }
         }
     }
+
     private void checkDestination(String destinationId, String sourceSceneId) {
         if (destinationId == null || destinationId.isEmpty() || !scenes.containsKey(destinationId)){
             throw new IllegalArgumentException(
-                "Invalid destination '" + 
-                destinationId + 
-                "' referenced by scene '" + 
-                sourceSceneId + 
-                "'.");
+                "Invalid destination '" + destinationId + 
+                "' referenced by scene '" + sourceSceneId + "'.");
         }
     }
 }

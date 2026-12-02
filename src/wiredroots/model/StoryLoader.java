@@ -383,7 +383,8 @@ public class StoryLoader {
                 || expression.equals("sad")
                 || expression.equals("angry")
                 || expression.equals("surprised")
-                || expression.equals("thinking");
+                || expression.equals("thinking")
+                || expression.equals("amazed");
     }
 
     private static IllegalArgumentException formatError(

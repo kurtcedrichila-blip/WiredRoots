@@ -18,7 +18,7 @@
 
 [NODE]
 id=S01
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 A new story begins.
@@ -28,7 +28,7 @@ next=S01_LINE2
 
 [NODE]
 id=S01_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 After a semester away, you return to San Isidro, a small town surrounded by forests, farms, and familiar faces.
@@ -38,7 +38,7 @@ next=S01_LINE3
 
 [NODE]
 id=S01_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The town has changed less than expected. But a proposal on the outskirts may change its future.
@@ -48,7 +48,7 @@ next=S01_SELECT
 
 [NODE]
 id=S01_SELECT
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -75,7 +75,7 @@ I would like to play as the female protagonist.
 
 [NODE]
 id=S01_MALE
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=happy
 onstage=Protagonist
@@ -87,7 +87,7 @@ next=S01_MALE_LINE2
 
 [NODE]
 id=S01_MALE_LINE2
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=happy
 onstage=Protagonist
@@ -99,7 +99,7 @@ next=S02
 
 [NODE]
 id=S01_FEMALE
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=happy
 onstage=Protagonist
@@ -111,7 +111,7 @@ next=S01_FEMALE_LINE2
 
 [NODE]
 id=S01_FEMALE_LINE2
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=happy
 onstage=Protagonist
@@ -123,7 +123,7 @@ next=S02
 
 [NODE]
 id=S02
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The afternoon is warm. Small stores line the road, motorcycles pass by, and residents continue their routines.
@@ -133,7 +133,7 @@ next=S02_LINE2
 
 [NODE]
 id=S02_LINE2
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 A familiar voice calls from across the street.
@@ -150,7 +150,7 @@ Everything looks almost the same.
 
 [NODE]
 id=S02_P2
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=happy
 onstage=Protagonist|Mika Reyes
@@ -169,7 +169,7 @@ Mika! It's been a while.
 
 [NODE]
 id=S02_P4
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=happy
 onstage=Protagonist|Mika Reyes
@@ -188,7 +188,7 @@ College has been keeping me busy. What's been happening here?
 
 [NODE]
 id=S02_P6
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -207,7 +207,7 @@ A data center? Here?
 
 [NODE]
 id=S03
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -242,7 +242,7 @@ Has the project already been approved?
 
 [NODE]
 id=S04
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -254,7 +254,7 @@ next=S04_LINE2
 
 [NODE]
 id=S04_LINE2
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -273,7 +273,7 @@ I should hear the discussion before forming an opinion.
 
 [NODE]
 id=S04_M2
-background=assets/backgrounds/Forest Entrance.png
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -285,7 +285,7 @@ next=S05
 
 [NODE]
 id=S05
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Narrator
 dialogue<<
 The following afternoon, residents gather inside the San Isidro Community Hall.
@@ -295,7 +295,7 @@ next=S05_LINE2
 
 [NODE]
 id=S05_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Narrator
 dialogue<<
 At the front stands Adrian Cruz, the company's representative.
@@ -305,7 +305,7 @@ next=S05_LINE3
 
 [NODE]
 id=S05_LINE3
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Narrator
 dialogue<<
 Beside the officials is Mayor Roberto Salcedo.
@@ -315,7 +315,7 @@ next=S05_LINE4
 
 [NODE]
 id=S05_LINE4
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Narrator
 dialogue<<
 Elias Navarro, a local environmental advocate, sits among the residents.
@@ -325,7 +325,7 @@ next=S05_LINE5
 
 [NODE]
 id=S05_LINE5
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Narrator
 dialogue<<
 Mika finds two empty seats near the aisle.
@@ -335,7 +335,7 @@ next=S06
 
 [NODE]
 id=S06
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -347,7 +347,7 @@ next=S06_LINE2
 
 [NODE]
 id=S06_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -359,7 +359,7 @@ next=S06_LINE3
 
 [NODE]
 id=S06_LINE3
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -371,7 +371,7 @@ next=S06_LINE4
 
 [NODE]
 id=S06_LINE4
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -383,7 +383,7 @@ next=S06_LINE5
 
 [NODE]
 id=S06_LINE5
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -395,7 +395,7 @@ next=S06_D2
 
 [NODE]
 id=S06_D2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Protagonist (Thought)
 expression=thinking
 onstage=Protagonist|Adrian Cruz
@@ -407,7 +407,7 @@ next=S07
 
 [NODE]
 id=S07
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -419,7 +419,7 @@ next=S07_LINE2
 
 [NODE]
 id=S07_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -431,7 +431,7 @@ next=S07_LINE3
 
 [NODE]
 id=S07_LINE3
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -443,7 +443,7 @@ next=S07_D2
 
 [NODE]
 id=S07_D2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -455,7 +455,7 @@ next=S07_D3
 
 [NODE]
 id=S07_D3
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -467,7 +467,7 @@ next=S08
 
 [NODE]
 id=S08
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -479,7 +479,7 @@ next=S08_LINE2
 
 [NODE]
 id=S08_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -491,7 +491,7 @@ next=S08_D2
 
 [NODE]
 id=S08_D2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -503,7 +503,7 @@ next=S08_D3
 
 [NODE]
 id=S08_D3
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -538,7 +538,7 @@ I'd like to know how the company plans to protect the forest, nearby habitats, a
 
 [NODE]
 id=S09
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Narrator
 dialogue<<
 The meeting ends with more questions than answers.
@@ -548,7 +548,7 @@ next=S09_D2
 
 [NODE]
 id=S09_D2
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -560,7 +560,7 @@ next=S09_D3
 
 [NODE]
 id=S09_D3
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -572,7 +572,7 @@ next=S09_D4
 
 [NODE]
 id=S09_D4
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -584,7 +584,7 @@ next=S09_D5
 
 [NODE]
 id=S09_D5
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Mika Reyes
@@ -596,7 +596,7 @@ next=S09_D6
 
 [NODE]
 id=S09_D6
-background=
+background=assets/backgrounds/Sunlit Community Hall Assembly Room.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -608,7 +608,7 @@ next=S10
 
 [NODE]
 id=S10
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 That evening, you review the public project summary.
@@ -618,7 +618,7 @@ next=S10_LINE2
 
 [NODE]
 id=S10_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 The document describes the facility and its expected benefits. It also refers to technical appendices that are not attached.
@@ -628,7 +628,7 @@ next=S10_D2
 
 [NODE]
 id=S10_D2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -640,7 +640,7 @@ next=S10_D2_LINE2
 
 [NODE]
 id=S10_D2_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -652,7 +652,7 @@ next=S11
 
 [NODE]
 id=S11
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 A data center houses computer servers that store, process, and transmit information.
@@ -662,7 +662,7 @@ next=S11_LINE2
 
 [NODE]
 id=S11_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 Those servers use electricity and generate heat. Cooling systems help keep equipment within safe operating temperatures.
@@ -672,7 +672,7 @@ next=S11_LINE3
 
 [NODE]
 id=S11_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 Different designs have different resource requirements. The impact cannot be judged from the words "data center" alone.
@@ -705,7 +705,7 @@ I want to investigate how the proposed site could affect land, habitats, drainag
 
 [NODE]
 id=S12_WATER
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 You read about cooling systems.
@@ -715,7 +715,7 @@ next=S12_WATER_LINE2
 
 [NODE]
 id=S12_WATER_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 Some facilities use air-based cooling. Others use water-based systems, and some use a combination depending on climate and design.
@@ -725,7 +725,7 @@ next=S12_WATER_D2
 
 [NODE]
 id=S12_WATER_D2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -737,7 +737,7 @@ next=S12_WATER_D2_LINE2
 
 [NODE]
 id=S12_WATER_D2_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -749,7 +749,7 @@ next=S12_WATER_D2_LINE3
 
 [NODE]
 id=S12_WATER_D2_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -761,7 +761,7 @@ next=S13
 
 [NODE]
 id=S12_POWER
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 You examine the facility's projected electricity demand.
@@ -771,7 +771,7 @@ next=S12_POWER_LINE2
 
 [NODE]
 id=S12_POWER_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 Servers need a continuous power supply. Cooling equipment also uses electricity, and backup generators may operate during outages or testing.
@@ -781,7 +781,7 @@ next=S12_POWER_D2
 
 [NODE]
 id=S12_POWER_D2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -793,7 +793,7 @@ next=S12_POWER_D2_LINE2
 
 [NODE]
 id=S12_POWER_D2_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -805,7 +805,7 @@ next=S12_POWER_D2_LINE3
 
 [NODE]
 id=S12_POWER_D2_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -817,7 +817,7 @@ next=S12_POWER_D2_LINE4
 
 [NODE]
 id=S12_POWER_D2_LINE4
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -829,7 +829,7 @@ next=S13
 
 [NODE]
 id=S12_ECO
-background=
+background=assets/backgrounds/Sunlit Tropical Forest Clearing.png
 character=Narrator
 dialogue<<
 The proposed site is near a forested area.
@@ -839,7 +839,7 @@ next=S12_ECO_LINE2
 
 [NODE]
 id=S12_ECO_LINE2
-background=
+background=assets/backgrounds/Sunlit Tropical Forest Clearing.png
 character=Narrator
 dialogue<<
 You read about environmental impact assessments and baseline studies.
@@ -849,7 +849,7 @@ next=S12_ECO_D2
 
 [NODE]
 id=S12_ECO_D2
-background=
+background=assets/backgrounds/Sunlit Tropical Forest Clearing.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -861,7 +861,7 @@ next=S12_ECO_D2_LINE2
 
 [NODE]
 id=S12_ECO_D2_LINE2
-background=
+background=assets/backgrounds/Sunlit Tropical Forest Clearing.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -873,7 +873,7 @@ next=S12_ECO_D2_LINE3
 
 [NODE]
 id=S12_ECO_D2_LINE3
-background=
+background=assets/backgrounds/Sunlit Tropical Forest Clearing.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -885,7 +885,7 @@ next=S13
 
 [NODE]
 id=S13
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Narrator
 dialogue<<
 At the municipal office, Mika speaks with a records clerk. The clerk confirms that a supplementary annex exists.
@@ -895,7 +895,7 @@ next=S13_D2
 
 [NODE]
 id=S13_D2
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Records Clerk
 expression=neutral
 onstage=Protagonist|Records Clerk
@@ -907,7 +907,7 @@ next=S13_D3
 
 [NODE]
 id=S13_D3
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -919,7 +919,7 @@ next=S13_D4
 
 [NODE]
 id=S13_D4
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -931,7 +931,7 @@ next=S13_D5
 
 [NODE]
 id=S13_D5
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -966,7 +966,7 @@ I will open the restricted working folder and copy the annex before anyone retur
 
 [NODE]
 id=S14
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Narrator
 dialogue<<
 The next day, you meet Adrian outside the community development office.
@@ -976,7 +976,7 @@ next=S14_D2
 
 [NODE]
 id=S14_D2
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -988,7 +988,7 @@ next=S14_D3
 
 [NODE]
 id=S14_D3
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1000,7 +1000,7 @@ next=S14_D4
 
 [NODE]
 id=S14_D4
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Adrian Cruz
@@ -1012,7 +1012,7 @@ next=S14_D5
 
 [NODE]
 id=S14_D5
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1024,7 +1024,7 @@ next=S14_D6
 
 [NODE]
 id=S14_D6
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1036,7 +1036,7 @@ next=S15
 
 [NODE]
 id=S15
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1048,7 +1048,7 @@ next=S15_D2
 
 [NODE]
 id=S15_D2
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1060,7 +1060,7 @@ next=S15_D3
 
 [NODE]
 id=S15_D3
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1072,7 +1072,7 @@ next=S15_D4
 
 [NODE]
 id=S15_D4
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Elias Navarro
@@ -1084,7 +1084,7 @@ next=S15_D5
 
 [NODE]
 id=S15_D5
-background=
+background=assets/backgrounds/Tropical Municipal Building Entrance.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1096,7 +1096,7 @@ next=S16
 
 [NODE]
 id=S16
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 You organize the findings into three groups.
@@ -1106,7 +1106,7 @@ next=S16_LINE2
 
 [NODE]
 id=S16_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 CONFIRMED:
@@ -1117,7 +1117,7 @@ next=S16_LINE3
 
 [NODE]
 id=S16_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 PROJECTED:
@@ -1128,7 +1128,7 @@ next=S16_LINE4
 
 [NODE]
 id=S16_LINE4
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Narrator
 dialogue<<
 UNRESOLVED:
@@ -1139,7 +1139,7 @@ next=S16_D2
 
 [NODE]
 id=S16_D2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -1151,7 +1151,7 @@ next=S17
 
 [NODE]
 id=S17
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1163,7 +1163,7 @@ next=S17_D2
 
 [NODE]
 id=S17_D2
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Mika Reyes
@@ -1175,7 +1175,7 @@ next=S17_D3
 
 [NODE]
 id=S17_D3
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1187,7 +1187,7 @@ next=S17_D4
 
 [NODE]
 id=S17_D4
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Mika Reyes
@@ -1199,7 +1199,7 @@ next=S17_D5
 
 [NODE]
 id=S17_D5
-background=
+background=assets/backgrounds/Sunlit Anime Study Bedroom.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1211,7 +1211,7 @@ next=S18
 
 [NODE]
 id=S18
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Narrator
 dialogue<<
 The community hall is full again.
@@ -1221,7 +1221,7 @@ next=S18_D2
 
 [NODE]
 id=S18_D2
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -1233,7 +1233,7 @@ next=S18_D3
 
 [NODE]
 id=S18_D3
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1245,7 +1245,7 @@ next=S18_D4
 
 [NODE]
 id=S18_D4
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1257,7 +1257,7 @@ next=S18_D5
 
 [NODE]
 id=S18_D5
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -1269,7 +1269,7 @@ next=S19
 
 [NODE]
 id=S19
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Narrator
 dialogue<<
 You present the findings.
@@ -1279,7 +1279,7 @@ next=S19_D2
 
 [NODE]
 id=S19_D2
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1291,7 +1291,7 @@ next=S19_D2_LINE2
 
 [NODE]
 id=S19_D2_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Elias Navarro
@@ -1303,7 +1303,7 @@ next=S19_D2_LINE3
 
 [NODE]
 id=S19_D2_LINE3
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1315,7 +1315,7 @@ next=S19_D2_LINE4
 
 [NODE]
 id=S19_D2_LINE4
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Elias Navarro
@@ -1327,7 +1327,7 @@ next=S19_D3
 
 [NODE]
 id=S19_D3
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1339,7 +1339,7 @@ next=S19_D4
 
 [NODE]
 id=S19_D4
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1351,7 +1351,7 @@ next=S19_D5
 
 [NODE]
 id=S19_D5
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -1363,7 +1363,7 @@ next=S20
 
 [NODE]
 id=S20
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1375,7 +1375,7 @@ next=S20_LINE2
 
 [NODE]
 id=S20_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1387,7 +1387,7 @@ next=S20_LINE3
 
 [NODE]
 id=S20_LINE3
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1399,7 +1399,7 @@ next=S20_LINE4
 
 [NODE]
 id=S20_LINE4
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -1411,7 +1411,7 @@ next=S20_LINE5
 
 [NODE]
 id=S20_LINE5
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -1423,7 +1423,7 @@ next=S20_LINE6
 
 [NODE]
 id=S20_LINE6
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -1458,7 +1458,7 @@ I will publish the restricted, unredacted working annex immediately to force pub
 
 [NODE]
 id=E03
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=sad
 onstage=Protagonist|Mika Reyes
@@ -1470,7 +1470,7 @@ next=E03_D2
 
 [NODE]
 id=E03_D2
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1482,7 +1482,7 @@ next=E03_D3
 
 [NODE]
 id=E03_D3
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1494,7 +1494,7 @@ next=E03_D4
 
 [NODE]
 id=E03_D4
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1506,7 +1506,7 @@ next=E03_D5
 
 [NODE]
 id=E03_D5
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1518,7 +1518,7 @@ next=E03_D6
 
 [NODE]
 id=E03_D6
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 Your imprisonment becomes a warning: public interest does not make every method responsible.
@@ -1528,7 +1528,7 @@ next=E03_D6_LINE2
 
 [NODE]
 id=E03_D6_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The town still needs transparency, evidence, and environmental accountability. But the person who tried to demand them can no longer take part in the decision.
@@ -1538,7 +1538,7 @@ next=E03_D6_LINE3
 
 [NODE]
 id=E03_D6_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 ENDING: THE PRICE OF EXPOSURE
@@ -1549,7 +1549,7 @@ next=E03_D6_LINE4
 
 [NODE]
 id=E03_D6_LINE4
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 THE END
@@ -1558,7 +1558,7 @@ THE END
 
 [NODE]
 id=E02
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 The local government accepts the company's proposed safeguards and allows construction to proceed.
@@ -1568,7 +1568,7 @@ next=E02_LINE2
 
 [NODE]
 id=E02_LINE2
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 The company begins clearing the site and building access roads. New jobs become available, and some residents welcome the investment.
@@ -1578,7 +1578,7 @@ next=E02_LINE3
 
 [NODE]
 id=E02_LINE3
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 But the monitoring conditions are broad, public reporting is limited, and the resource-use figures are not independently reviewed before operations begin.
@@ -1588,7 +1588,7 @@ next=E02_LINE4
 
 [NODE]
 id=E02_LINE4
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 Months later, during a dry season, nearby residents report pressure on the local water supply.
@@ -1598,7 +1598,7 @@ next=E02_LINE5
 
 [NODE]
 id=E02_LINE5
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 The company states that its operations remain within its projected limits, but the community has little access to the data needed to verify that claim.
@@ -1608,7 +1608,7 @@ next=E02_LINE6
 
 [NODE]
 id=E02_LINE6
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 Backup power testing also raises concerns about noise and emissions.
@@ -1618,7 +1618,7 @@ next=E02_LINE7
 
 [NODE]
 id=E02_LINE7
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 None of these reports alone proves that the data center caused every problem.
@@ -1628,7 +1628,7 @@ next=E02_LINE8
 
 [NODE]
 id=E02_LINE8
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 Yet the town has no strong monitoring system to determine what is happening or require timely corrective action.
@@ -1638,7 +1638,7 @@ next=E02_FINAL
 
 [NODE]
 id=E02_FINAL
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1650,7 +1650,7 @@ next=E02_FINAL_D2
 
 [NODE]
 id=E02_FINAL_D2
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Elias Navarro
@@ -1662,7 +1662,7 @@ next=E02_FINAL_D3
 
 [NODE]
 id=E02_FINAL_D3
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1674,7 +1674,7 @@ next=E02_FINAL_D4
 
 [NODE]
 id=E02_FINAL_D4
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1686,7 +1686,7 @@ next=E02_FINAL_D5
 
 [NODE]
 id=E02_FINAL_D5
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Elias Navarro
@@ -1698,7 +1698,7 @@ next=E02_FINAL_D6
 
 [NODE]
 id=E02_FINAL_D6
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 San Isidro gains investment and employment, but the community struggles to hold the project accountable.
@@ -1708,7 +1708,7 @@ next=E02_FINAL_D6_LINE2
 
 [NODE]
 id=E02_FINAL_D6_LINE2
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 Development continues. So do the unanswered questions.
@@ -1718,7 +1718,7 @@ next=E02_FINAL_D6_LINE3
 
 [NODE]
 id=E02_FINAL_D6_LINE3
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 ENDING: THE PROMISE OF PROGRESS
@@ -1729,7 +1729,7 @@ next=E02_FINAL_D6_LINE4
 
 [NODE]
 id=E02_FINAL_D6_LINE4
-background=
+background=assets/backgrounds/Tropical Industrial Construction Site.png
 character=Narrator
 dialogue<<
 THE END
@@ -1738,7 +1738,7 @@ THE END
 
 [NODE]
 id=E01
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -1750,7 +1750,7 @@ next=E01_LINE2
 
 [NODE]
 id=E01_LINE2
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -1762,7 +1762,7 @@ next=E01_D2
 
 [NODE]
 id=E01_D2
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1774,7 +1774,7 @@ next=E01_D3
 
 [NODE]
 id=E01_D3
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1786,7 +1786,7 @@ next=E01_D4
 
 [NODE]
 id=E01_D4
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Mayor Roberto Salcedo
 expression=neutral
 onstage=Protagonist|Mayor Roberto Salcedo
@@ -1798,7 +1798,7 @@ next=E01_FINAL
 
 [NODE]
 id=E01_FINAL
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Narrator
 dialogue<<
 Several weeks later, the proposed construction site remains untouched.
@@ -1808,7 +1808,7 @@ next=E01_FINAL_D2
 
 [NODE]
 id=E01_FINAL_D2
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1820,7 +1820,7 @@ next=E01_FINAL_D3
 
 [NODE]
 id=E01_FINAL_D3
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Mika Reyes
@@ -1832,7 +1832,7 @@ next=E01_FINAL_D4
 
 [NODE]
 id=E01_FINAL_D4
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Elias Navarro
 expression=neutral
 onstage=Protagonist|Elias Navarro
@@ -1844,7 +1844,7 @@ next=E01_FINAL_D5
 
 [NODE]
 id=E01_FINAL_D5
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Adrian Cruz
 expression=neutral
 onstage=Protagonist|Adrian Cruz
@@ -1856,7 +1856,7 @@ next=E01_FINAL_D6
 
 [NODE]
 id=E01_FINAL_D6
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Mika Reyes
 expression=neutral
 onstage=Protagonist|Mika Reyes
@@ -1868,7 +1868,7 @@ next=E01_FINAL_D7
 
 [NODE]
 id=E01_FINAL_D7
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist|Mika Reyes
@@ -1880,7 +1880,7 @@ next=E01_FINAL_D8
 
 [NODE]
 id=E01_FINAL_D8
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Narrator
 dialogue<<
 San Isidro rejects the current data center proposal.
@@ -1890,7 +1890,7 @@ next=E01_FINAL_D8_LINE2
 
 [NODE]
 id=E01_FINAL_D8_LINE2
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Narrator
 dialogue<<
 The decision does not solve every challenge the town faces. But it protects the community from committing to a project before its most important questions have been answered.
@@ -1900,7 +1900,7 @@ next=E01_FINAL_D8_LINE3
 
 [NODE]
 id=E01_FINAL_D8_LINE3
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Narrator
 dialogue<<
 The forest remains standing. The town has time to consider a future that does not require sacrificing the resources on which its people depend.
@@ -1910,7 +1910,7 @@ next=E01_FINAL_D8_LINE4
 
 [NODE]
 id=E01_FINAL_D8_LINE4
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Narrator
 dialogue<<
 ENDING: A DECISION TO PROTECT
@@ -1921,7 +1921,7 @@ next=E01_FINAL_D8_LINE5
 
 [NODE]
 id=E01_FINAL_D8_LINE5
-background=
+background=assets/backgrounds/Sunlit Tropical Jungle Clearing.png
 character=Narrator
 dialogue<<
 THE END
@@ -1930,7 +1930,7 @@ THE END
 
 [NODE]
 id=S_TRAP_OFFICE
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1942,7 +1942,7 @@ next=S_TRAP_OFFICE_LINE2
 
 [NODE]
 id=S_TRAP_OFFICE_LINE2
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1954,7 +1954,7 @@ next=S_TRAP_OFFICE_LINE3
 
 [NODE]
 id=S_TRAP_OFFICE_LINE3
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1966,7 +1966,7 @@ next=S_TRAP_OFFICE_LINE4
 
 [NODE]
 id=S_TRAP_OFFICE_LINE4
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -1978,7 +1978,7 @@ next=S_TRAP_OFFICE_LINE5
 
 [NODE]
 id=S_TRAP_OFFICE_LINE5
-background=
+background=assets/backgrounds/Warm Anime Government Records Office.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -1990,7 +1990,7 @@ next=S_TRAP_02
 
 [NODE]
 id=S_TRAP_HEARING
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -2002,7 +2002,7 @@ next=S_TRAP_HEARING_LINE2
 
 [NODE]
 id=S_TRAP_HEARING_LINE2
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -2014,7 +2014,7 @@ next=S_TRAP_HEARING_LINE3
 
 [NODE]
 id=S_TRAP_HEARING_LINE3
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=neutral
 onstage=Protagonist
@@ -2026,7 +2026,7 @@ next=S_TRAP_HEARING_LINE4
 
 [NODE]
 id=S_TRAP_HEARING_LINE4
-background=
+background=assets/backgrounds/Sunlit Community Hall Auditorium.png
 character=Protagonist
 expression=thinking
 onstage=Protagonist
@@ -2038,7 +2038,7 @@ next=S_TRAP_02
 
 [NODE]
 id=S_TRAP_02
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The restricted annex is published online without redaction or independent verification.
@@ -2048,7 +2048,7 @@ next=S_TRAP_02_LINE2
 
 [NODE]
 id=S_TRAP_02_LINE2
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The post spreads quickly. Some residents praise the disclosure. Others notice that private employee information has also been exposed.
@@ -2058,7 +2058,7 @@ next=S_TRAP_02_LINE3
 
 [NODE]
 id=S_TRAP_02_LINE3
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The company reports the incident.
@@ -2068,7 +2068,7 @@ next=S_TRAP_02_LINE4
 
 [NODE]
 id=S_TRAP_02_LINE4
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 Investigators trace the disclosure through access records and the account used to distribute the file.
@@ -2078,7 +2078,7 @@ next=S_TRAP_02_LINE5
 
 [NODE]
 id=S_TRAP_02_LINE5
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The evidence connects the unauthorized access or release to you, who knew the material had not been cleared for public distribution.
@@ -2088,7 +2088,7 @@ next=S_TRAP_02_LINE6
 
 [NODE]
 id=S_TRAP_02_LINE6
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 Your original questions about water, electricity, and environmental safeguards are pushed aside.
@@ -2098,7 +2098,7 @@ next=S_TRAP_02_LINE7
 
 [NODE]
 id=S_TRAP_02_LINE7
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The investigation now concerns the unauthorized access and disclosure of protected records.
@@ -2108,7 +2108,7 @@ next=S_TRAP_02_LINE8
 
 [NODE]
 id=S_TRAP_02_LINE8
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 Months later, after legal proceedings, you are sentenced to imprisonment.
@@ -2118,7 +2118,7 @@ next=S_TRAP_02_LINE9
 
 [NODE]
 id=S_TRAP_02_LINE9
-background=
+background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Narrator
 dialogue<<
 The town is left with the same unanswered environmental questions, while Mika waits outside the prison gate.

@@ -8,8 +8,6 @@ import wiredroots.model.StoryNode;
 public class GameController {
     private StoryData storyData;
     private GameState gameState;
-
-    // These fields hold a selected response until the player advances.
     private String pendingChoiceDialogue;
     private String pendingDestinationId;
 
@@ -51,12 +49,10 @@ public class GameController {
     }
 
     public boolean advanceToNextScene() {
-        // A selected response must be displayed before changing scenes.
         if (hasPendingChoiceResponse()) {
             if (!moveToScene(pendingDestinationId)) {
                 return false;
             }
-
             pendingChoiceDialogue = null;
             pendingDestinationId = null;
             return true;
@@ -73,22 +69,17 @@ public class GameController {
         if (next == null || next.isEmpty()) {
             return false;
         }
-
         return moveToScene(next);
     }
 
     public boolean selectChoice(int index) {
         StoryNode scene = getCurrentScene();
-
         if (scene == null || hasPendingChoiceResponse()) {
             return false;
         }
-
-        if (scene.getNextSceneId() != null
-                && !scene.getNextSceneId().isEmpty()) {
+        if (scene.getNextSceneId() != null && !scene.getNextSceneId().isEmpty()) {
             return false;
         }
-
         if (index < 0 || index >= scene.getChoices().size()) {
             return false;
         }
@@ -104,7 +95,6 @@ public class GameController {
             return false;
         }
 
-        // Remember which protagonist sprite set should be displayed.
         if ("S01_SELECT".equals(scene.getSceneId())) {
             if ("S01_FEMALE".equals(choice.getNextSceneId())) {
                 gameState.setPlayerGender("female");
@@ -115,13 +105,11 @@ public class GameController {
 
         pendingChoiceDialogue = choice.getDialogue();
         pendingDestinationId = choice.getNextSceneId();
-
         String decision = choice.getDecisionId();
         if (decision != null && !decision.isEmpty()) {
             gameState.addDecision(decision);
         }
 
-        // The current scene ID intentionally remains unchanged here.
         return true;
     }
 
@@ -129,7 +117,6 @@ public class GameController {
         if (id == null || id.isEmpty() || !storyData.hasScene(id)) {
             return false;
         }
-
         gameState.setCurrentSceneId(id);
         return true;
     }

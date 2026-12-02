@@ -24,15 +24,12 @@ public class Choice {
     public String getChoiceText() {
         return choiceText;
     }
-
     public String getNextSceneId() {
         return nextSceneId;
     }
-
     public String getDecisionId() {
         return decisionId;
     }
-
     public String getDialogue() {
         return dialogue;
     }

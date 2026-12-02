@@ -6,18 +6,16 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.*;
 import java.util.List;
-import javax.swing.*;
 import javax.imageio.ImageIO;
+import javax.swing.*;
 import javax.swing.Timer;
 import wiredroots.controller.GameController;
 import wiredroots.model.Choice;
 import wiredroots.model.StoryNode;
 
 public class GameWindow extends JFrame {
-    private static final String DEFAULT_BACKGROUND =
-            "assets/backgrounds/Sunlit Anime Countryside Village Street.png";
-    private static final String TITLE_BACKGROUND =
-            "assets/backgrounds/Wired Roots_ Sunset Valley Village.png";
+    private static final String DEFAULT_BACKGROUND = "assets/backgrounds/Sunlit Anime Countryside Village Street.png";
+    private static final String TITLE_BACKGROUND = "assets/backgrounds/Wired Roots_ Sunset Valley Village.png";
 
     private final GameController controller;
     private final CardLayout cardLayout;
@@ -73,19 +71,18 @@ public class GameWindow extends JFrame {
 
         JButton startButton = createMenuButton("START GAME");
         startButton.addActionListener(e -> {
-            cardLayout.show(rootPanel, "GAME");
-            displayCurrentScene();
-            gameBackground.requestFocusInWindow();
+                                    cardLayout.show(rootPanel, "GAME");
+                                    displayCurrentScene();
+                                    gameBackground.requestFocusInWindow();
         });
 
         JButton exitButton = createMenuButton("EXIT");
         exitButton.addActionListener(e -> dispose());
 
         shade.add(Box.createVerticalGlue());
-        // This spacer shifts the menu group approximately 90 px below center.
-        shade.add(Box.createVerticalStrut(180));
+        shade.add(Box.createVerticalStrut(200));
         shade.add(startButton);
-        shade.add(Box.createVerticalStrut(18));
+        shade.add(Box.createVerticalStrut(20));
         shade.add(exitButton);
         shade.add(Box.createVerticalGlue());
 
@@ -96,8 +93,7 @@ public class GameWindow extends JFrame {
     private JButton createMenuButton(String text) {
         JButton button = new JButton(text);
 
-        // Keep the title menu as text only: no button fill, border, or focus box.
-        button.setFont(new Font("Serif", Font.BOLD, 25));
+        button.setFont(new Font("Serif", Font.BOLD, 26));
         button.setForeground(new Color(247, 242, 225));
         button.setContentAreaFilled(false);
         button.setOpaque(false);
@@ -117,21 +113,18 @@ public class GameWindow extends JFrame {
             @Override
             public void mouseEntered(MouseEvent event) {
                 button.setForeground(hoverColor);
-                button.setFont(new Font("Serif", Font.BOLD, 27));
+                button.setFont(new Font("Serif", Font.BOLD, 28));
             }
-
             @Override
             public void mouseExited(MouseEvent event) {
                 button.setForeground(normalColor);
-                button.setFont(new Font("Serif", Font.BOLD, 25));
+                button.setFont(new Font("Serif", Font.BOLD, 26));
             }
         });
-
         return button;
     }
 
     private void createGameScreen() {
-        // The layered pane lets character sprites extend behind the dialogue box.
         gameLayer = new JLayeredPane();
         gameLayer.setPreferredSize(new Dimension(1280, 720));
         gameLayer.setLayout(null);
@@ -181,7 +174,6 @@ public class GameWindow extends JFrame {
         dialoguePanel.add(clickHint, BorderLayout.SOUTH);
         gameLayer.add(dialoguePanel, Integer.valueOf(200));
 
-        // Ordinary story choices sit above the dialogue box, on the right.
         choicesPanel = new JPanel();
         choicesPanel.setOpaque(false);
         choicesPanel.setLayout(new BoxLayout(choicesPanel, BoxLayout.Y_AXIS));
@@ -195,9 +187,7 @@ public class GameWindow extends JFrame {
         choicesHolder.add(choicesPanel, BorderLayout.CENTER);
         gameLayer.add(choicesHolder, Integer.valueOf(300));
 
-        // The protagonist selection uses two illustrated cards centered above the dialogue box.
-        genderChoicesPanel = new JPanel(new java.awt.FlowLayout(
-                java.awt.FlowLayout.CENTER, 34, 0));
+        genderChoicesPanel = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 34, 0));
         genderChoicesPanel.setOpaque(false);
         genderChoicesPanel.setBounds(0, 220, 1280, 245);
         gameLayer.add(genderChoicesPanel, Integer.valueOf(300));
@@ -241,7 +231,6 @@ public class GameWindow extends JFrame {
                 advanceScene();
             }
         });
-
         inputMap.put(KeyStroke.getKeyStroke("SPACE"), "advance-dialogue");
         inputMap.put(KeyStroke.getKeyStroke("ENTER"), "advance-dialogue");
     }
@@ -251,7 +240,6 @@ public class GameWindow extends JFrame {
             finishTypewriter();
             return;
         }
-
         if (controller.advanceToNextScene()) {
             displayCurrentScene();
         }
@@ -346,10 +334,9 @@ public class GameWindow extends JFrame {
             speakerLabel.setText(controller.getPlayerName());
             dialogueText = controller.getPendingChoiceDialogue();
             animateSpeaker = true;
-            characterStage.showCharacters(
-                    currentScene.getOnstage(),
-                    "Protagonist",
-                    currentScene.getExpression());
+            characterStage.showCharacters(currentScene.getOnstage(),
+                                        "Protagonist", 
+                                        currentScene.getExpression());
             clickHint.setText("CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE");
         } else {
             String characterName = currentScene.getCharacterName();
@@ -369,13 +356,11 @@ public class GameWindow extends JFrame {
             animateSpeaker = !characterName.equals("Narrator");
 
             if (currentScene.getSceneId().equals("S01_SELECT")) {
-                // The gender-selection screen displays only the two portrait cards.
                 characterStage.clearCharacters();
             } else {
-                characterStage.showCharacters(
-                        currentScene.getOnstage(),
-                        characterName,
-                        currentScene.getExpression());
+                characterStage.showCharacters(currentScene.getOnstage(),
+                                            characterName,
+                                            currentScene.getExpression());
             }
 
             if (currentScene.getSceneId().equals("S01_SELECT")) {
@@ -394,15 +379,13 @@ public class GameWindow extends JFrame {
                     choiceButton.setBackground(new Color(54, 79, 57));
                     choiceButton.setFocusPainted(false);
                     choiceButton.setHorizontalAlignment(SwingConstants.LEFT);
-                    choiceButton.setBorder(BorderFactory.createCompoundBorder(
-                            BorderFactory.createLineBorder(new Color(111, 132, 91)),
-                            BorderFactory.createEmptyBorder(9, 12, 9, 12)));
+                    choiceButton.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(111, 132, 91)),
+                                                                            BorderFactory.createEmptyBorder(9, 12, 9, 12)));
                     choiceButton.setAlignmentX(Component.RIGHT_ALIGNMENT);
                     choiceButton.setPreferredSize(new Dimension(395, 58));
                     choiceButton.setMinimumSize(new Dimension(395, 58));
                     choiceButton.setMaximumSize(new Dimension(395, 58));
-                    choiceButton.setCursor(java.awt.Cursor.getPredefinedCursor(
-                            java.awt.Cursor.HAND_CURSOR));
+                    choiceButton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
 
                     choiceButton.addActionListener(e -> {
                         if (controller.selectChoice(choiceIndex)) {
@@ -421,9 +404,7 @@ public class GameWindow extends JFrame {
             } else {
                 String nextSceneId = currentScene.getNextSceneId();
                 boolean hasNextScene = nextSceneId != null && !nextSceneId.isEmpty();
-                clickHint.setText(hasNextScene
-                        ? "CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE"
-                        : "THE END");
+                clickHint.setText(hasNextScene ? "CLICK ANYWHERE  •  SPACE / ENTER TO CONTINUE" : "THE END");
             }
         }
 
@@ -442,19 +423,14 @@ public class GameWindow extends JFrame {
         String prefix = gender.equals("female") ? "female_main_" : "male_main_";
         File spriteFile = new File(folder + prefix + "smug.png");
 
-        // Use a JPanel instead of JButton for the portrait card.
-        // JButton's Look-and-Feel UI delegate can paint rollover/pressed
-        // icon states independently, which caused the ghost portrait effect.
         JPanel genderCard = new JPanel();
         genderCard.setLayout(new BoxLayout(genderCard, BoxLayout.Y_AXIS));
         genderCard.setOpaque(true);
         genderCard.setBackground(new Color(35, 55, 42, 230));
         genderCard.setPreferredSize(new Dimension(225, 235));
-        genderCard.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(190, 177, 126), 2),
-                BorderFactory.createEmptyBorder(7, 12, 7, 12)));
-        genderCard.setCursor(java.awt.Cursor.getPredefinedCursor(
-                java.awt.Cursor.HAND_CURSOR));
+        genderCard.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(190, 177, 126), 2),
+                                                                BorderFactory.createEmptyBorder(7, 12, 7, 12)));
+        genderCard.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
 
         JLabel portraitLabel = new JLabel();
         portraitLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -465,10 +441,8 @@ public class GameWindow extends JFrame {
             int sourceWidth = original.getIconWidth();
             int sourceHeight = original.getIconHeight();
             int targetHeight = 185;
-            int targetWidth = Math.max(1,
-                    (int) ((double) sourceWidth / sourceHeight * targetHeight));
-            Image scaled = original.getImage().getScaledInstance(
-                    targetWidth, targetHeight, Image.SCALE_SMOOTH);
+            int targetWidth = Math.max(1, (int) ((double) sourceWidth / sourceHeight * targetHeight));
+            Image scaled = original.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
             portraitLabel.setIcon(new ImageIcon(scaled));
         }
 
@@ -494,8 +468,6 @@ public class GameWindow extends JFrame {
             }
         };
 
-        // Mouse events on child labels do not bubble up to their parent panel,
-        // so register the same click handler on each visible part of the card.
         genderCard.addMouseListener(selectGender);
         portraitLabel.addMouseListener(selectGender);
         nameLabel.addMouseListener(selectGender);
@@ -513,7 +485,7 @@ public class GameWindow extends JFrame {
 
         if (characterName.startsWith("Protagonist")) {
             String gender = controller.getPlayerGender();
-            folder = "assets/characters/Protagonists/"
+            folder = "assets/characters/Protagonists/" 
                     + (gender.equals("female") ? "Female/" : "Male/");
             prefix = gender.equals("female") ? "female_main_" : "male_main_";
 
@@ -543,7 +515,6 @@ public class GameWindow extends JFrame {
             expression = "neutral";
         }
 
-        // Tired is the visual baseline for Adrian and Mayor Roberto.
         if (expression.equals("neutral")
                 && (characterName.equals("Adrian Cruz")
                 || characterName.equals("Mayor Roberto Salcedo"))) {
@@ -553,14 +524,12 @@ public class GameWindow extends JFrame {
         String requestedPath = folder + prefix + expression + ".png";
         File requestedFile = new File(requestedPath);
 
-        // Fall back to neutral if a requested expression is unavailable.
         if (!requestedFile.isFile()) {
             requestedPath = folder + prefix + "neutral.png";
             if (!new File(requestedPath).isFile()) {
                 return null;
             }
         }
-
         return requestedPath;
     }
 
@@ -593,8 +562,7 @@ public class GameWindow extends JFrame {
             repaint();
         }
 
-        public void showCharacters(List<String> onstage,
-                String speakerName, String speakerExpression) {
+        public void showCharacters(List<String> onstage, String speakerName, String speakerExpression) {
             visibleCharacters.clear();
 
             List<String> cast = new ArrayList<>();
@@ -602,9 +570,7 @@ public class GameWindow extends JFrame {
                 cast.addAll(onstage);
             }
 
-            // Older story files may not have onstage metadata.
-            if (cast.isEmpty() && speakerName != null
-                    && !speakerName.equals("Narrator")) {
+            if (cast.isEmpty() && speakerName != null && !speakerName.equals("Narrator")) {
                 cast.add(speakerName);
             }
 
@@ -627,17 +593,13 @@ public class GameWindow extends JFrame {
                     if (isSpeaker) {
                         int expressionSeparator = path.lastIndexOf('_');
                         if (expressionSeparator >= 0) {
-                            String talkingPath = path.substring(0, path.length() - 4)
-                                    + "_talk.png";
+                            String talkingPath = path.substring(0, path.length() - 4) + "_talk.png";
                             talkingImage = loadImage(talkingPath);
                         }
                     }
-
-                    visibleCharacters.add(new StageCharacter(
-                            image, talkingImage, isSpeaker));
+                    visibleCharacters.add(new StageCharacter(image, talkingImage, isSpeaker));
                 }
             }
-
             repaint();
         }
 
@@ -645,8 +607,7 @@ public class GameWindow extends JFrame {
             if (first == null || second == null) {
                 return false;
             }
-            return normalizeCharacterName(first)
-                    .equals(normalizeCharacterName(second));
+            return normalizeCharacterName(first).equals(normalizeCharacterName(second));
         }
 
         private String normalizeCharacterName(String name) {
@@ -682,9 +643,8 @@ public class GameWindow extends JFrame {
             }
 
             Graphics2D g2 = (Graphics2D) graphics.create();
-            g2.setRenderingHint(
-                    RenderingHints.KEY_INTERPOLATION,
-                    RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                                RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 
             int characterCount = visibleCharacters.size();
             for (int i = 0; i < characterCount; i++) {
@@ -699,22 +659,13 @@ public class GameWindow extends JFrame {
                 int originalWidth = image.getWidth();
                 int originalHeight = image.getHeight();
 
-                // Keep the sprite large but leave room for another character.
-                double maximumWidth = characterCount == 1
-                        ? 540.0
-                        : Math.max(180.0, getWidth() / (characterCount + 0.6));
-                // The dialogue panel covers the lower portion of the sprite.
-                // Increase the rendered height so the character remains visible
-                // from head through torso above the dialogue panel.
-                double scale = Math.min(
-                        650.0 / originalHeight,
-                        maximumWidth / originalWidth);
+                double maximumWidth = characterCount == 1 ? 540.0 : Math.max(180.0, getWidth() / (characterCount + 0.6));
+                double scale = Math.min(650.0 / originalHeight, maximumWidth / originalWidth);
 
                 int drawWidth = Math.max(1, (int) (originalWidth * scale));
                 int drawHeight = Math.max(1, (int) (originalHeight * scale));
 
-                int centerX = (int) ((i + 1.0) * getWidth()
-                        / (characterCount + 1.0));
+                int centerX = (int) ((i + 1.0) * getWidth() / (characterCount + 1.0));
                 int x = centerX - drawWidth / 2;
                 int talkingOffset = 0;
                 if (talking && character.isSpeaker) {
@@ -726,17 +677,12 @@ public class GameWindow extends JFrame {
                 }
                 int y = getHeight() - drawHeight + talkingOffset;
 
-                // The source sprites face left; flip the left-side character
-                // so both participants face toward the center of the scene.
                 if (characterCount > 1 && i < characterCount / 2) {
-                    g2.drawImage(image,
-                            x + drawWidth, y,
-                            -drawWidth, drawHeight, this);
+                    g2.drawImage(image,x + drawWidth, y, -drawWidth, drawHeight, this);
                 } else {
                     g2.drawImage(image, x, y, drawWidth, drawHeight, this);
                 }
             }
-
             g2.dispose();
         }
     }
@@ -766,7 +712,6 @@ public class GameWindow extends JFrame {
             displayCurrentScene();
             return;
         }
-
         controller.setPlayerName(enteredName);
     }
 
@@ -787,26 +732,21 @@ public class GameWindow extends JFrame {
             try {
                 if (imageFile != null) {
                     backgroundImage = ImageIO.read(imageFile);
-                    // Keep successful image loads quiet; only failures are logged.
                 } else {
                     backgroundImage = null;
                 }
             } catch (java.io.IOException exception) {
                 backgroundImage = null;
-                System.err.println("Could not read background image: "
-                        + imageFile.getAbsolutePath());
+                System.err.println("Could not read background image: " + imageFile.getAbsolutePath());
                 exception.printStackTrace();
             }
 
             if (backgroundImage == null) {
                 System.err.println("BACKGROUND IMAGE NOT LOADED: " + path);
-                System.err.println("Working directory: "
-                        + new File("").getAbsolutePath());
+                System.err.println("Working directory: " + new File("").getAbsolutePath());
                 System.err.println("GameWindow class location: "
-                        + GameWindow.class.getProtectionDomain()
-                                .getCodeSource().getLocation());
+                                    + GameWindow.class.getProtectionDomain().getCodeSource().getLocation());
             }
-
             repaint();
         }
 
@@ -820,8 +760,6 @@ public class GameWindow extends JFrame {
                 return directFile.getAbsoluteFile();
             }
 
-            // Search from both the working directory and compiled class
-            // directory. This also works when launched through VS Code.
             File workingDirectory = new File("").getAbsoluteFile();
             File found = searchParents(workingDirectory, path);
             if (found != null) {
@@ -829,16 +767,13 @@ public class GameWindow extends JFrame {
             }
 
             try {
-                File classLocation = new File(
-                        GameWindow.class.getProtectionDomain()
-                                .getCodeSource().getLocation().toURI());
+                File classLocation = new File(GameWindow.class.getProtectionDomain().getCodeSource().getLocation().toURI());
                 if (classLocation.isFile()) {
                     classLocation = classLocation.getParentFile();
                 }
                 return searchParents(classLocation, path);
             } catch (Exception exception) {
-                System.err.println("Could not resolve application location: "
-                        + exception.getMessage());
+                System.err.println("Could not resolve application location: " + exception.getMessage());
                 return null;
             }
         }
@@ -858,17 +793,15 @@ public class GameWindow extends JFrame {
         protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
             Graphics2D g2 = (Graphics2D) graphics.create();
-            g2.setRenderingHint(
-                    RenderingHints.KEY_INTERPOLATION,
-                    RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                                RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 
             if (backgroundImage != null) {
                 int imageWidth = backgroundImage.getWidth();
                 int imageHeight = backgroundImage.getHeight();
 
-                double scale = Math.max(
-                        (double) getWidth() / imageWidth,
-                        (double) getHeight() / imageHeight);
+                double scale = Math.max((double) getWidth() / imageWidth,
+                                        (double) getHeight() / imageHeight);
                 int drawWidth = (int) (imageWidth * scale);
                 int drawHeight = (int) (imageHeight * scale);
                 int x = (getWidth() - drawWidth) / 2;
@@ -876,7 +809,6 @@ public class GameWindow extends JFrame {
                 g2.drawImage(backgroundImage, x, y, drawWidth, drawHeight, this);
             }
 
-            // A subtle overlay keeps the foreground readable.
             g2.setColor(new Color(0, 0, 0, 24));
             g2.fillRect(0, 0, getWidth(), getHeight());
             g2.dispose();

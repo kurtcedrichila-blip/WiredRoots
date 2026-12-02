@@ -15,6 +15,8 @@ import wiredroots.model.StoryNode;
 public class GameWindow extends JFrame {
     private static final String DEFAULT_BACKGROUND =
             "assets/backgrounds/Sunlit Anime Countryside Village Street.png";
+    private static final String TITLE_BACKGROUND =
+            "assets/backgrounds/Wired Roots_ Sunset Valley Village.png";
 
     private final GameController controller;
     private final CardLayout cardLayout;
@@ -59,19 +61,14 @@ public class GameWindow extends JFrame {
 
     private JPanel createTitleScreen() {
         BackgroundPanel titlePanel = new BackgroundPanel();
-        titlePanel.setBackgroundImage(DEFAULT_BACKGROUND);
+        titlePanel.setBackgroundImage(TITLE_BACKGROUND);
         titlePanel.setLayout(new BorderLayout());
 
         JPanel shade = new JPanel();
         shade.setOpaque(true);
-        shade.setBackground(new Color(9, 20, 15, 155));
+        shade.setBackground(new Color(9, 20, 15, 95));
         shade.setLayout(new BoxLayout(shade, BoxLayout.Y_AXIS));
         shade.setBorder(BorderFactory.createEmptyBorder(90, 30, 70, 30));
-
-        JLabel title = new JLabel("WIRED ROOTS");
-        title.setFont(new Font("Serif", Font.BOLD, 76));
-        title.setForeground(new Color(246, 239, 215));
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel subtitle = new JLabel("A story about technology, community, and the environment");
         subtitle.setFont(new Font("SansSerif", Font.PLAIN, 19));
@@ -89,8 +86,6 @@ public class GameWindow extends JFrame {
         exitButton.addActionListener(e -> dispose());
 
         shade.add(Box.createVerticalGlue());
-        shade.add(title);
-        shade.add(Box.createVerticalStrut(12));
         shade.add(subtitle);
         shade.add(Box.createVerticalStrut(55));
         shade.add(startButton);

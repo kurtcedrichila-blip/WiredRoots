@@ -70,10 +70,10 @@ public class GameWindow extends JFrame {
         shade.setLayout(new BoxLayout(shade, BoxLayout.Y_AXIS));
         shade.setBorder(BorderFactory.createEmptyBorder(90, 30, 70, 30));
 
-        JLabel subtitle = new JLabel("A story about technology, community, and the environment");
-        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 19));
-        subtitle.setForeground(new Color(229, 231, 215));
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // JLabel subtitle = new JLabel("A story about technology, community, and the environment");
+        // subtitle.setFont(new Font("SansSerif", Font.PLAIN, 19));
+        // subtitle.setForeground(new Color(229, 231, 215));
+        // subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JButton startButton = createMenuButton("START GAME");
         startButton.addActionListener(e -> {
@@ -86,7 +86,7 @@ public class GameWindow extends JFrame {
         exitButton.addActionListener(e -> dispose());
 
         shade.add(Box.createVerticalGlue());
-        shade.add(subtitle);
+        // shade.add(subtitle);
         shade.add(Box.createVerticalStrut(55));
         shade.add(startButton);
         shade.add(Box.createVerticalStrut(14));

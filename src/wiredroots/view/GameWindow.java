@@ -82,9 +82,10 @@ public class GameWindow extends JFrame {
         exitButton.addActionListener(e -> dispose());
 
         shade.add(Box.createVerticalGlue());
-        shade.add(Box.createVerticalStrut(20));
+        // This spacer shifts the menu group approximately 90 px below center.
+        shade.add(Box.createVerticalStrut(180));
         shade.add(startButton);
-        shade.add(Box.createVerticalStrut(14));
+        shade.add(Box.createVerticalStrut(18));
         shade.add(exitButton);
         shade.add(Box.createVerticalGlue());
 
@@ -94,16 +95,38 @@ public class GameWindow extends JFrame {
 
     private JButton createMenuButton(String text) {
         JButton button = new JButton(text);
-        button.setFont(new Font("SansSerif", Font.BOLD, 17));
+
+        // Keep the title menu as text only: no button fill, border, or focus box.
+        button.setFont(new Font("Serif", Font.BOLD, 22));
         button.setForeground(new Color(247, 242, 225));
-        button.setBackground(new Color(57, 83, 57));
+        button.setContentAreaFilled(false);
+        button.setOpaque(false);
+        button.setBorderPainted(false);
         button.setFocusPainted(false);
-        button.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(190, 177, 126), 1),
-                BorderFactory.createEmptyBorder(12, 45, 12, 45)));
+        button.setFocusable(true);
+        button.setMargin(new Insets(4, 12, 4, 12));
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.setMaximumSize(new Dimension(260, 52));
+        button.setPreferredSize(new Dimension(280, 42));
+        button.setMaximumSize(new Dimension(280, 42));
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+
+        Color normalColor = new Color(247, 242, 225);
+        Color hoverColor = new Color(231, 195, 112);
+
+        button.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent event) {
+                button.setForeground(hoverColor);
+                button.setFont(new Font("Serif", Font.BOLD, 24));
+            }
+
+            @Override
+            public void mouseExited(MouseEvent event) {
+                button.setForeground(normalColor);
+                button.setFont(new Font("Serif", Font.BOLD, 22));
+            }
+        });
+
         return button;
     }
 

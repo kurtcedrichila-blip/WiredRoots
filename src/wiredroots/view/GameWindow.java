@@ -70,11 +70,6 @@ public class GameWindow extends JFrame {
         shade.setLayout(new BoxLayout(shade, BoxLayout.Y_AXIS));
         shade.setBorder(BorderFactory.createEmptyBorder(90, 30, 70, 30));
 
-        // JLabel subtitle = new JLabel("A story about technology, community, and the environment");
-        // subtitle.setFont(new Font("SansSerif", Font.PLAIN, 19));
-        // subtitle.setForeground(new Color(229, 231, 215));
-        // subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-
         JButton startButton = createMenuButton("START GAME");
         startButton.addActionListener(e -> {
             cardLayout.show(rootPanel, "GAME");
@@ -86,8 +81,7 @@ public class GameWindow extends JFrame {
         exitButton.addActionListener(e -> dispose());
 
         shade.add(Box.createVerticalGlue());
-        // shade.add(subtitle);
-        shade.add(Box.createVerticalStrut(55));
+        shade.add(Box.createVerticalStrut(20));
         shade.add(startButton);
         shade.add(Box.createVerticalStrut(14));
         shade.add(exitButton);
@@ -760,23 +754,44 @@ public class GameWindow extends JFrame {
         }
 
         public void setBackgroundImage(String path) {
-            File imageFile = path == null || path.trim().isEmpty()
-                    ? new File(DEFAULT_BACKGROUND)
-                    : new File(path);
+            File imageFile = findAssetFile(path);
 
-            // Story data currently references a background filename that is
-            // not present in the repository. Use the available village art.
-            if (!imageFile.isFile()) {
-                imageFile = new File(DEFAULT_BACKGROUND);
+            if (imageFile == null) {
+                imageFile = findAssetFile(DEFAULT_BACKGROUND);
             }
 
-            if (imageFile.isFile()) {
+            if (imageFile != null) {
                 ImageIcon icon = new ImageIcon(imageFile.getPath());
                 backgroundImage = icon.getImage();
             } else {
                 backgroundImage = null;
+                System.err.println("Unable to locate background image: " + path);
             }
             repaint();
+        }
+
+        private File findAssetFile(String path) {
+            if (path == null || path.trim().isEmpty()) {
+                return null;
+            }
+
+            File directFile = new File(path);
+            if (directFile.isFile()) {
+                return directFile;
+            }
+
+            // Resolve asset paths even when the program is launched from
+            // the project root, src/, or a nested working directory.
+            File directory = new File("").getAbsoluteFile();
+            for (int depth = 0; directory != null && depth < 6; depth++) {
+                File candidate = new File(directory, path);
+                if (candidate.isFile()) {
+                    return candidate;
+                }
+                directory = directory.getParentFile();
+            }
+
+            return null;
         }
 
         @Override

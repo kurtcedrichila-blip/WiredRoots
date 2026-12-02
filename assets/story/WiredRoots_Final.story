@@ -50,7 +50,7 @@ next=S01_SELECT
 id=S01_SELECT
 background=assets/backgrounds/Sunlit Anime Countryside Village Street.png
 character=Protagonist
-expression=thinking
+expression=amazed
 onstage=Protagonist
 dialogue<<
 Before the journey begins, decide how I will be presented.

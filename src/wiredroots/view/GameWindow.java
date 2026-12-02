@@ -7,6 +7,7 @@ import java.io.File;
 import java.util.*;
 import java.util.List;
 import javax.swing.*;
+import javax.imageio.ImageIO;
 import javax.swing.Timer;
 import wiredroots.controller.GameController;
 import wiredroots.model.Choice;
@@ -65,7 +66,7 @@ public class GameWindow extends JFrame {
         titlePanel.setLayout(new BorderLayout());
 
         JPanel shade = new JPanel();
-        shade.setOpaque(true);
+        shade.setOpaque(false);
         shade.setBackground(new Color(9, 20, 15, 95));
         shade.setLayout(new BoxLayout(shade, BoxLayout.Y_AXIS));
         shade.setBorder(BorderFactory.createEmptyBorder(90, 30, 70, 30));
@@ -747,26 +748,45 @@ public class GameWindow extends JFrame {
     }
 
     private class BackgroundPanel extends JPanel {
-        private Image backgroundImage;
+        private BufferedImage backgroundImage;
 
         public BackgroundPanel() {
             setOpaque(true);
+            setBackground(new Color(35, 45, 38));
         }
 
         public void setBackgroundImage(String path) {
             File imageFile = findAssetFile(path);
-
             if (imageFile == null) {
                 imageFile = findAssetFile(DEFAULT_BACKGROUND);
             }
 
-            if (imageFile != null) {
-                ImageIcon icon = new ImageIcon(imageFile.getPath());
-                backgroundImage = icon.getImage();
-            } else {
+            try {
+                if (imageFile != null) {
+                    backgroundImage = ImageIO.read(imageFile);
+                    if (backgroundImage != null) {
+                        System.out.println("Loaded background image: "
+                                + imageFile.getAbsolutePath());
+                    }
+                } else {
+                    backgroundImage = null;
+                }
+            } catch (java.io.IOException exception) {
                 backgroundImage = null;
-                System.err.println("Unable to locate background image: " + path);
+                System.err.println("Could not read background image: "
+                        + imageFile.getAbsolutePath());
+                exception.printStackTrace();
             }
+
+            if (backgroundImage == null) {
+                System.err.println("BACKGROUND IMAGE NOT LOADED: " + path);
+                System.err.println("Working directory: "
+                        + new File("").getAbsolutePath());
+                System.err.println("GameWindow class location: "
+                        + GameWindow.class.getProtectionDomain()
+                                .getCodeSource().getLocation());
+            }
+
             repaint();
         }
 
@@ -777,20 +797,40 @@ public class GameWindow extends JFrame {
 
             File directFile = new File(path);
             if (directFile.isFile()) {
-                return directFile;
+                return directFile.getAbsoluteFile();
             }
 
-            // Resolve asset paths even when the program is launched from
-            // the project root, src/, or a nested working directory.
-            File directory = new File("").getAbsoluteFile();
-            for (int depth = 0; directory != null && depth < 6; depth++) {
+            // Search from both the working directory and compiled class
+            // directory. This also works when launched through VS Code.
+            File workingDirectory = new File("").getAbsoluteFile();
+            File found = searchParents(workingDirectory, path);
+            if (found != null) {
+                return found;
+            }
+
+            try {
+                File classLocation = new File(
+                        GameWindow.class.getProtectionDomain()
+                                .getCodeSource().getLocation().toURI());
+                if (classLocation.isFile()) {
+                    classLocation = classLocation.getParentFile();
+                }
+                return searchParents(classLocation, path);
+            } catch (Exception exception) {
+                System.err.println("Could not resolve application location: "
+                        + exception.getMessage());
+                return null;
+            }
+        }
+
+        private File searchParents(File directory, String path) {
+            for (int depth = 0; directory != null && depth < 8; depth++) {
                 File candidate = new File(directory, path);
                 if (candidate.isFile()) {
-                    return candidate;
+                    return candidate.getAbsoluteFile();
                 }
                 directory = directory.getParentFile();
             }
-
             return null;
         }
 
@@ -803,28 +843,20 @@ public class GameWindow extends JFrame {
                     RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 
             if (backgroundImage != null) {
-                int imageWidth = backgroundImage.getWidth(this);
-                int imageHeight = backgroundImage.getHeight(this);
+                int imageWidth = backgroundImage.getWidth();
+                int imageHeight = backgroundImage.getHeight();
 
-                if (imageWidth > 0 && imageHeight > 0) {
-                    double scale = Math.max(
-                            (double) getWidth() / imageWidth,
-                            (double) getHeight() / imageHeight);
-                    int drawWidth = (int) (imageWidth * scale);
-                    int drawHeight = (int) (imageHeight * scale);
-                    int x = (getWidth() - drawWidth) / 2;
-                    int y = (getHeight() - drawHeight) / 2;
-                    g2.drawImage(backgroundImage, x, y, drawWidth, drawHeight, this);
-                }
-            } else {
-                GradientPaint gradient = new GradientPaint(
-                        0, 0, new Color(67, 91, 64),
-                        0, getHeight(), new Color(20, 35, 29));
-                g2.setPaint(gradient);
-                g2.fillRect(0, 0, getWidth(), getHeight());
+                double scale = Math.max(
+                        (double) getWidth() / imageWidth,
+                        (double) getHeight() / imageHeight);
+                int drawWidth = (int) (imageWidth * scale);
+                int drawHeight = (int) (imageHeight * scale);
+                int x = (getWidth() - drawWidth) / 2;
+                int y = (getHeight() - drawHeight) / 2;
+                g2.drawImage(backgroundImage, x, y, drawWidth, drawHeight, this);
             }
 
-            // Slightly darken the scene so foreground elements remain legible.
+            // A subtle overlay keeps the foreground readable.
             g2.setColor(new Color(0, 0, 0, 24));
             g2.fillRect(0, 0, getWidth(), getHeight());
             g2.dispose();

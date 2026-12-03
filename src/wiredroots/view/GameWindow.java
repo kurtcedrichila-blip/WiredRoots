@@ -229,7 +229,7 @@ public class GameWindow extends JFrame {
                         JOptionPane.INFORMATION_MESSAGE);
             } catch (IOException exception) {
                 JOptionPane.showMessageDialog(this,
-                        "Unable to save your game:\\n" + exception.getMessage(),
+                        "Unable to save your game:\n" + exception.getMessage(),
                         "Save Error",
                         JOptionPane.ERROR_MESSAGE);
             }

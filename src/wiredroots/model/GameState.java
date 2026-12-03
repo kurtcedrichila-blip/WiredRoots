@@ -64,4 +64,13 @@ public class GameState {
     public boolean hasDecision(String id) {
         return decisionsMade.contains(id);
     }
+
+    // Return copies so other classes cannot modify the internal lists.
+    public ArrayList<String> getEvidenceCollected() {
+        return new ArrayList<>(evidenceCollected);
+    }
+
+    public ArrayList<String> getDecisionsMade() {
+        return new ArrayList<>(decisionsMade);
+    }
 }

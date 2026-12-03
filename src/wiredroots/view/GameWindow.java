@@ -212,6 +212,8 @@ public class GameWindow extends JFrame {
         saveButton.setForeground(new Color(247, 244, 231));
         saveButton.setBackground(new Color(54, 79, 57));
         saveButton.setFocusPainted(false);
+        // Keep the save control mouse-clickable without stealing Space from dialogue advancement.
+        saveButton.setFocusable(false);
         saveButton.setBorder(BorderFactory.createLineBorder(
                 new Color(190, 177, 126)));
         saveButton.setBounds(1080, 18, 170, 42);

@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 import java.util.*;
 import java.util.List;
 import javax.imageio.ImageIO;
@@ -76,12 +77,27 @@ public class GameWindow extends JFrame {
                                     gameBackground.requestFocusInWindow();
         });
 
+        JButton loadButton = createMenuButton("LOAD GAME");
+        loadButton.addActionListener(e -> {
+            try {
+                controller.loadGame();
+                cardLayout.show(rootPanel, "GAME");
+                displayCurrentScene();
+                gameBackground.requestFocusInWindow();
+            } catch (IOException exception) {
+                JOptionPane.showMessageDialog(this, exception.getMessage(),
+                        "Unable to Load Game", JOptionPane.WARNING_MESSAGE);
+            }
+        });
+
         JButton exitButton = createMenuButton("EXIT");
         exitButton.addActionListener(e -> dispose());
 
         shade.add(Box.createVerticalGlue());
         shade.add(Box.createVerticalStrut(200));
         shade.add(startButton);
+        shade.add(Box.createVerticalStrut(20));
+        shade.add(loadButton);
         shade.add(Box.createVerticalStrut(20));
         shade.add(exitButton);
         shade.add(Box.createVerticalGlue());
@@ -191,6 +207,35 @@ public class GameWindow extends JFrame {
         genderChoicesPanel.setOpaque(false);
         genderChoicesPanel.setBounds(0, 220, 1280, 245);
         gameLayer.add(genderChoicesPanel, Integer.valueOf(300));
+        JButton saveButton = new JButton("SAVE GAME");
+        saveButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        saveButton.setForeground(new Color(247, 244, 231));
+        saveButton.setBackground(new Color(54, 79, 57));
+        saveButton.setFocusPainted(false);
+        saveButton.setBorder(BorderFactory.createLineBorder(
+                new Color(190, 177, 126)));
+        saveButton.setBounds(1080, 18, 170, 42);
+        saveButton.setCursor(java.awt.Cursor.getPredefinedCursor(
+                java.awt.Cursor.HAND_CURSOR));
+        saveButton.addActionListener(e -> {
+            if (isTyping) {
+                finishTypewriter();
+            }
+            try {
+                controller.saveGame();
+                JOptionPane.showMessageDialog(this,
+                        "Your progress has been saved!",
+                        "Save Successful",
+                        JOptionPane.INFORMATION_MESSAGE);
+            } catch (IOException exception) {
+                JOptionPane.showMessageDialog(this,
+                        "Unable to save your game:\\n" + exception.getMessage(),
+                        "Save Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        });
+        gameLayer.add(saveButton, Integer.valueOf(400));
+
 
         addAdvanceListener(gameLayer);
         addAdvanceListener(gameBackground);

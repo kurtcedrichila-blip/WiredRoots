@@ -4,6 +4,8 @@ import wiredroots.model.Choice;
 import wiredroots.model.GameState;
 import wiredroots.model.StoryData;
 import wiredroots.model.StoryNode;
+import wiredroots.model.SaveManager;
+import java.io.IOException;
 
 public class GameController {
     private StoryData storyData;
@@ -119,5 +121,19 @@ public class GameController {
         }
         gameState.setCurrentSceneId(id);
         return true;
+    }
+
+    public void saveGame() throws IOException {
+        SaveManager.save(gameState, pendingChoiceDialogue,
+                pendingDestinationId, storyData);
+    }
+
+    public void loadGame() throws IOException {
+        SaveManager.LoadedSave loaded = SaveManager.load(storyData);
+
+        // Replace the active playthrough only after the file is fully validated.
+        gameState = loaded.getGameState();
+        pendingChoiceDialogue = loaded.getPendingDialogue();
+        pendingDestinationId = loaded.getPendingDestination();
     }
 }
